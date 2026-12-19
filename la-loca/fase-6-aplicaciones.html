@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Aplicaciones — La Loca · La Productora (Fase 6)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#ffffff; --ink:#141412; --ink2:#4c4c47; --muted:#74746c;
+  --line:#141412; --line-soft:#d9d9d2; --soft:#f4f4f0; --card:#ffffff;
+  --red:#e8420c; --orange:#ff6b1a; --yellow:#ffc800; --blue:#2438d6;
+  --green:#0e7a3e; --pink:#ff8fb1; --lime:#cde000;
+  --radius:14px; --bottom-padding:0px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#131311; --ink:#f4f4ee; --ink2:#c6c6bc; --muted:#a3a39a;
+    --line:#f4f4ee; --line-soft:#33332f; --soft:#1d1d1a; --card:#181816; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:16px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased}
+::selection{background:var(--red);color:#fff}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+.mono{font-family:"IBM Plex Mono",monospace}
+.display{font-family:"Anton",sans-serif;text-transform:uppercase;line-height:.92;font-weight:400;letter-spacing:.01em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+@media(min-width:760px){.wrap{padding:0 32px}}
+button,[role="button"],summary,select{min-height:2.75rem}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-color-scheme: dark){:focus-visible{outline-color:#9db0ff}}
+.small{font-size:13.5px;color:var(--ink2)}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:5px;vertical-align:2px;white-space:normal;max-width:100%;border:1px solid var(--line-soft);background:var(--soft);color:var(--ink2)}
+.tag.est{border-color:var(--orange);color:var(--ink)}
+.tag.inv{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag.pend{background:var(--red);color:#fff;border-color:var(--red)}
+.note{border:1.5px solid var(--line);padding:14px 16px;font-size:14.5px;background:var(--soft)}
+.note p{margin:0}
+h3{font-family:"Anton",sans-serif;text-transform:uppercase;font-weight:400;font-size:21px;line-height:1.05;margin:0 0 8px}
+h4{font-family:"IBM Plex Mono",monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;margin:0 0 7px;color:var(--muted)}
+
+/* ---------- portada ---------- */
+.topbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:16px 0 12px;border-bottom:2px solid var(--line);font-family:"IBM Plex Mono",monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+.topbar strong{background:var(--ink);color:var(--bg);padding:3px 8px}
+.cover{padding:30px 0 6px}
+.cover .doc-tag{display:inline-block;background:var(--red);color:#fff;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:12px;padding:7px 11px}
+.cover h1{font-size:clamp(58px,13vw,150px);margin:14px 0 0}
+.cover h1 .r{color:var(--red)}
+.cover h1 .outline{-webkit-text-stroke:2.5px var(--ink);color:transparent}
+.cover .lema-big{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(23px,4.4vw,42px);line-height:1.05;margin:18px 0 0}
+.cover .lema-big span{background:var(--yellow);color:#111;padding:2px 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.cover .sub{font-size:clamp(16px,2.1vw,19.5px);font-weight:600;max-width:54em;margin:16px 0 0;line-height:1.45;color:var(--ink2)}
+.cover .sub strong{color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin:20px 0 0;font-family:"IBM Plex Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+.meta span b{background:var(--yellow);color:#111;padding:1px 5px}
+.howto{border:2px solid var(--line);padding:16px 18px;margin:24px 0 0;font-size:15px}
+.howto b{color:var(--red)}
+
+/* ---------- nav ---------- */
+.doc-nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 94%, transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-soft);margin-top:26px}
+.doc-nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+.doc-nav .wrap::-webkit-scrollbar{display:none}
+.doc-nav a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:38px;padding:6px 12px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink2);text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.doc-nav a .n{font-family:"IBM Plex Mono",monospace;font-size:11px;margin-right:6px;color:var(--muted)}
+.doc-nav a:hover{color:var(--ink);border-color:var(--line-soft)}
+.doc-nav a.active{background:var(--ink);color:var(--bg)}
+.doc-nav a.active .n{color:var(--muted)}
+
+/* ---------- secciones ---------- */
+section{padding:52px 0 6px;scroll-margin-top:74px}
+.sec-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:22px}
+.sec-num{font-family:"Anton",sans-serif;font-size:26px;background:var(--ink);color:var(--bg);width:50px;height:50px;flex:none;display:grid;place-items:center}
+.sec-num.red{background:var(--red);color:#fff}
+.sec-head h2{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(26px,4.2vw,40px);line-height:.98;margin:2px 0 6px;font-weight:400}
+.sec-head p{margin:0;color:var(--ink2);max-width:58em;font-size:15.5px}
+.grid2{display:grid;grid-template-columns:1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:repeat(3,1fr)}}
+.card{border:1.5px solid var(--line);background:var(--card);padding:18px}
+.card p{font-size:14.5px;color:var(--ink2);margin:0 0 8px}
+.card p b,.card li b{color:var(--ink)}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:14.5px;color:var(--ink2)}
+.card li{margin-bottom:5px}
+ul.tight{margin:6px 0 0;padding-left:18px;font-size:14.5px;color:var(--ink2)}
+ul.tight li{margin-bottom:5px}
+ul.tight li b{color:var(--ink)}
+
+/* tablas */
+.tblwrap{border:1.5px solid var(--line);overflow:hidden}
+table.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.tbl caption{text-align:left;font-family:"IBM Plex Mono",monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:12px 14px 4px}
+.tbl th{text-align:left;font-size:11.5px;font-family:"IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);border-bottom:2px solid var(--line);padding:10px 12px;vertical-align:top}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--line-soft);vertical-align:top;color:var(--ink2)}
+.tbl td b{color:var(--ink)}
+.tbl tr:last-child td{border-bottom:none}
+@media(max-width:700px){
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tr{border-bottom:2px solid var(--line);padding:6px 0}
+  .tbl tr:last-child{border-bottom:none}
+  .tbl td{border-bottom:none;padding:5px 14px}
+  .tbl td::before{content:attr(data-th);display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:2px}
+}
+
+/* copy blocks */
+.copyblock{border:2px solid var(--line);background:var(--card);margin:0 0 16px}
+.copyblock .cb-head{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1.5px solid var(--line);background:var(--soft);font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.07em}
+.copybtn{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;min-height:36px;padding:7px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.copybtn:hover{background:var(--ink);color:var(--bg)}
+.copyblock .cb-body{padding:16px 18px;font-size:15px}
+.copyblock .cb-body p{margin:0 0 9px;color:var(--ink2)}
+.copyblock .cb-body p b{color:var(--ink)}
+.copyblock .cb-body .big{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(23px,4.2vw,36px);line-height:1.02;margin:0 0 10px;color:var(--ink)}
+.copyblock .cb-body .verbatim{white-space:pre-line;color:var(--ink);font-size:15px}
+
+/* ficha */
+.ficha-switch{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.ficha-switch button{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:700;min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.ficha-switch button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.ficha{border:3px solid var(--line);background:#fff;color:#141412;overflow:hidden}
+.ficha-top{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center;background:#141412;color:#fff;padding:12px 18px;font-family:"IBM Plex Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.07em}
+.ficha-top b{background:var(--red);padding:3px 8px}
+.ficha-name{padding:22px 18px 6px}
+.ficha-name .display{font-size:clamp(36px,7vw,70px)}
+.ficha-name .display span{color:var(--red)}
+.ficha-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;padding:10px 18px 6px}
+@media(max-width:640px){.ficha-grid{grid-template-columns:1fr}}
+.f-field{border-top:1.5px solid #d9d9d2;padding:8px 0}
+.f-field .fl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:#74746c;display:block;margin-bottom:2px}
+.f-field .fv{font-weight:600;font-size:15px}
+.ficha-moments{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid #141412;margin-top:10px}
+@media(max-width:640px){.ficha-moments{grid-template-columns:1fr}}
+.ficha-moments div{padding:14px 18px;border-right:1.5px solid #d9d9d2;font-size:14px}
+.ficha-moments div:last-child{border-right:none}
+.ficha-moments .mn{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:17px;display:block;margin-bottom:4px}
+.ficha-close{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;background:var(--yellow);color:#111;padding:14px 18px}
+.ficha-close .display{font-size:clamp(18px,2.8vw,26px)}
+.ficha-close .mono{font-size:12px;font-weight:700}
+
+/* mocks genéricos */
+.mock{border:2px solid var(--line);background:var(--card);overflow:hidden}
+.mock-head{font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.07em;padding:10px 16px;border-bottom:1.5px solid var(--line);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--soft)}
+.mock-body{padding:16px}
+.mock-note{padding:0 16px 16px;font-size:13.5px;color:var(--ink2)}
+.mock-note b{color:var(--ink)}
+
+/* tienda mock */
+.store-hero{background:var(--red);color:#fff;padding:22px 18px}
+.store-hero .display{font-size:clamp(30px,5.6vw,52px)}
+.store-hero p{margin:8px 0 0;font-size:14.5px;max-width:36em}
+.trustbar{display:flex;flex-wrap:wrap;gap:0;border-bottom:2px solid var(--line)}
+.trustbar div{flex:1 1 150px;padding:10px 14px;border-right:1.5px solid var(--line-soft);font-family:"IBM Plex Mono",monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+.trustbar div:last-child{border-right:none}
+.trustbar b{display:block;font-family:"Anton",sans-serif;font-size:16px;letter-spacing:.02em;color:var(--red)}
+.anatomy{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:760px){.anatomy{grid-template-columns:repeat(2,1fr)}}
+.anatomy .an{padding:14px 16px;border-bottom:1.5px solid var(--line-soft)}
+.anatomy .an b.n{font-family:"Anton",sans-serif;font-size:22px;color:var(--red);display:block}
+.anatomy .an h4{color:var(--ink);font-size:12px;margin-top:4px}
+.anatomy .an p{font-size:14px;color:var(--ink2);margin:0}
+
+/* modalidades */
+.mod-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.mod-tabs button{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:700;min-height:44px;padding:10px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.mod-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.mod-panel{border:2px solid var(--line);padding:20px;background:var(--card)}
+.mod-panel .display{font-size:clamp(26px,4.6vw,40px)}
+.mod-panel .display span{color:var(--red)}
+.steps{counter-reset:st;display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(5,1fr)}}
+.step{border-top:3px solid var(--red);padding-top:8px;font-size:13.5px;color:var(--ink2)}
+.step b{display:block;color:var(--ink);font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+
+/* marketplace */
+.mkt-photo{background:var(--red);color:#fff;padding:22px 16px}
+.mkt-photo .display{font-size:clamp(26px,5vw,44px)}
+.mkt-photo .mono{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+.mkt-photo .fichamini{background:#fff;color:#141412;margin-top:14px;padding:12px 14px;font-family:"IBM Plex Mono",monospace;font-size:12px;line-height:1.65}
+.mkt-photo .fichamini b{background:#141412;color:#fff;padding:2px 6px}
+
+/* whatsapp */
+.wa-phone{border:2.5px solid var(--line);border-radius:22px;overflow:hidden;background:#ece5dd;max-width:400px}
+@media (prefers-color-scheme: dark){.wa-phone{background:#0e1a14}}
+.wa-head{background:#075e54;color:#fff;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.wa-avatar{width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:"Anton",sans-serif;font-size:15px;flex:none;text-align:center;line-height:1}
+.wa-head .nm{font-weight:800;font-size:15px}
+.wa-head .st{font-size:12px;opacity:.85}
+.wa-body{padding:14px;display:flex;flex-direction:column;gap:9px;min-height:180px}
+.wa-msg{background:#fff;color:#141412;border-radius:10px;padding:10px 12px;font-size:14px;max-width:92%;box-shadow:0 1px 1px rgba(0,0,0,.12);white-space:pre-line}
+.wa-msg.me{background:#dcf8c6;align-self:flex-end}
+.wa-msg .tm{display:block;text-align:right;font-size:10.5px;color:#8a8a80;margin-top:4px;font-family:"IBM Plex Mono",monospace}
+.wa-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.wa-tabs button{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;min-height:40px;padding:8px 13px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.wa-tabs button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+
+/* caja */
+.boxlabel{border:3px solid #141412;background:#fff;color:#141412;padding:16px}
+.boxlabel .bl-top{display:flex;justify-content:space-between;gap:8px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid #141412;padding-bottom:8px}
+.boxlabel .bl-name{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(28px,5.2vw,44px);line-height:.95;margin:12px 0 4px}
+.boxlabel .bl-name span{color:var(--red)}
+.boxlabel .bl-rows{font-family:"IBM Plex Mono",monospace;font-size:12px;line-height:1.7}
+.boxlabel .bl-close{background:var(--red);color:#fff;font-family:"Anton",sans-serif;text-transform:uppercase;font-size:17px;padding:8px 10px;margin-top:12px;text-align:center}
+.hand{font-family:"Archivo",sans-serif;font-weight:700;border-bottom:2px dashed var(--red);padding:0 4px}
+.boxin{border:2px dashed var(--line);padding:18px;background:var(--soft)}
+.boxin .display{font-size:clamp(22px,4vw,34px)}
+
+/* tarjetas */
+.kcard{border:2px solid #141412;background:#fff;color:#141412;padding:18px}
+.kcard .kc-top{font-family:"IBM Plex Mono",monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:#74746c;display:flex;justify-content:space-between;gap:8px}
+.kcard .display{font-size:clamp(24px,4.4vw,38px);margin:10px 0 6px}
+.kcard .display span{color:var(--red)}
+.kcard p{font-size:14px;margin:0 0 6px}
+.envelope{padding:18px;color:#fff}
+.envelope .display{font-size:clamp(22px,4vw,34px)}
+.envelope p{font-size:13.5px;margin:6px 0 0}
+
+/* totes */
+.tote{padding:28px 16px 22px;text-align:center;position:relative;border:2px solid #141412}
+.tote::before,.tote::after{content:"";position:absolute;top:-2px;width:52px;height:26px;border:3px solid #141412;border-bottom:none;border-radius:60px 60px 0 0;background:transparent}
+.tote::before{left:22%}
+.tote::after{right:22%}
+.tote .display{font-size:clamp(21px,3.6vw,30px)}
+.tote .mono{font-size:11px;text-transform:uppercase;letter-spacing:.07em;display:block;margin-top:8px}
+.tote-wrap p{font-size:13.5px;color:var(--ink2);margin:8px 2px 0}
+.tote-wrap p b{color:var(--ink)}
+
+/* stickers */
+.stkrow{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0 4px}
+.stk{font-family:"Anton",sans-serif;text-transform:uppercase;line-height:1;padding:13px 15px;font-size:17px;border:2.5px solid #141412;background:#fff;color:#141412}
+.stk.red{background:var(--red);color:#fff;border-color:var(--red)}
+.stk.yel{background:var(--yellow);color:#111;border-color:#141412}
+.stk.blu{background:var(--blue);color:#fff;border-color:var(--blue)}
+.stk.grn{background:var(--green);color:#fff;border-color:var(--green)}
+.stk.blk{background:#141412;color:#fff}
+.stk.pnk{background:var(--pink);color:#141412}
+.stk.org{background:var(--orange);color:#fff;border-color:var(--orange)}
+.stk small{display:block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.08em;margin-top:4px;text-transform:uppercase}
+
+/* papel china */
+.tissue{border:2px solid #141412;padding:20px 16px;overflow:hidden;background:#fff;color:#141412}
+.tissue .pat{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(19px,3.6vw,30px);line-height:1.25;word-break:break-word}
+.tissue .pat .r{color:var(--red)} .tissue .pat .b{color:var(--blue)} .tissue .pat .y{background:var(--yellow);padding:0 6px} .tissue .pat .g{color:var(--green)}
+.blocks{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:2px solid #141412;margin-top:14px}
+.blocks div{height:54px}
+.blocks .b1{background:var(--red)} .blocks .b2{background:var(--yellow)} .blocks .b3{background:var(--blue)} .blocks .b4{background:var(--green)}
+
+/* redes */
+.social-cover{padding:20px 16px;color:#fff}
+.social-cover .display{font-size:clamp(26px,5vw,44px)}
+.social-cover p{margin:8px 0 0;font-size:14px;max-width:38em}
+.profile-row{display:flex;gap:14px;align-items:center;margin:14px 0}
+.avatar{width:74px;height:74px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:"Anton",sans-serif;color:#fff;text-align:center;line-height:1;font-size:17px;border:3px solid #141412}
+
+/* viaje */
+.journey{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.journey{grid-template-columns:1fr 1fr}}
+.jstep{border:1.5px solid var(--line);padding:16px 18px;background:var(--card)}
+.jstep .jn{font-family:"Anton",sans-serif;font-size:24px;color:var(--red)}
+.jstep h3{margin:2px 0 6px}
+.jstep p{font-size:14px;color:var(--ink2);margin:0 0 7px}
+.jstep p b{color:var(--ink)}
+.jstep .cap{border-top:1.5px dashed var(--line-soft);padding-top:8px;font-size:13.5px}
+.jstep .cap .mono{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:block;margin-bottom:2px}
+
+/* costos */
+.cost-total{display:flex;flex-wrap:wrap;gap:0;border:2.5px solid var(--line);margin:18px 0}
+.cost-total div{flex:1 1 180px;padding:16px;border-right:1.5px solid var(--line-soft)}
+.cost-total div:last-child{border-right:none}
+.cost-total .display{font-size:30px}
+.cost-total .mono{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:block;margin-top:3px}
+
+.foot{margin:48px 0 54px;background:var(--red);color:#fff;padding:28px 20px;text-align:center}
+.foot .display{font-size:clamp(26px,5vw,44px)}
+.foot p{margin:8px auto 0;max-width:44em;font-size:15px}
+.sources{font-size:12.5px;color:var(--muted);border-top:2px solid var(--line);margin-top:40px;padding-top:16px}
+.sources a{word-break:break-word}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);background:#141412;color:#fff;font-family:"IBM Plex Mono",monospace;font-size:13px;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><span><strong>La Loca</strong> · La Productora</span><span>Fase 6 de 7 · Sistema de aplicaciones</span><span class="mono">Diciembre 2026</span></div>
+
+  <header class="cover">
+    <span class="doc-tag">Fase 6 · Aplicaciones — textos finales cerrados</span>
+    <h1 class="display">La Loca<br /><span class="r">produce</span> <span class="outline">todo</span></h1>
+    <p class="lema-big">«Tú celebra. <span>La Loca produce.»</span></p>
+    <p class="sub">El sistema completo de aplicaciones de <strong>La Productora</strong>: las 11 piezas que una clienta toca — de la tienda al sticker en su vaso — diseñadas sobre <strong>una sola pieza madre: la ficha de producción</strong>. Cada aplicación trae su diseño aplicado, su texto final en español de México listo para usar, su costo y su lugar en el plan de arranque de <strong>$2,000 MXN revolventes</strong>.</p>
+    <div class="meta">
+      <span>Dirección · <b>La Productora (Fase 5, aprobada)</b></span>
+      <span>Nichos · <b>Despedida de soltera + cumpleaños de mascota</b></span>
+      <span>Precios de kit · <b>Por definir — fase comercial</b></span>
+    </div>
+    <div class="howto"><b>Cómo se lee este documento.</b> Donde una aplicación necesita precio, la ficha dice <b>«precio cerrado por definir»</b>: ningún precio de venta está inventado; se fija en la fase comercial. Los <b>costos de producción</b> de la §12 son <span class="tag est">Estimación</span> sin cotización verificada y se marcan así en cada renglón; los <b>precios de mercado</b> citados de la Fase 1 llevan su fuente y su etiqueta <span class="tag inv">Investigado · Fase 1</span>. Todo lo demás — textos, diseños tipo, flujos — está cerrado y se puede ejecutar tal cual.</div>
+  </header>
+</div>
+
+<nav class="doc-nav" aria-label="Índice de aplicaciones"><div class="wrap">
+  <a href="#tienda"><span class="n">01</span>Tienda</a>
+  <a href="#marketplace"><span class="n">02</span>Marketplace</a>
+  <a href="#whatsapp"><span class="n">03</span>WhatsApp</a>
+  <a href="#caja"><span class="n">04</span>Caja y etiqueta</a>
+  <a href="#tarjetas"><span class="n">05</span>Tarjetas y sobres</a>
+  <a href="#totes"><span class="n">06</span>Totebags</a>
+  <a href="#stickers"><span class="n">07</span>Stickers</a>
+  <a href="#cotillon"><span class="n">08</span>Cotillón</a>
+  <a href="#kits"><span class="n">09</span>Los dos kits</a>
+  <a href="#papel"><span class="n">10</span>Papel china</a>
+  <a href="#redes"><span class="n">11</span>Redes</a>
+  <a href="#experiencia"><span class="n">12</span>Experiencia</a>
+  <a href="#costos"><span class="n">13</span>Costos</a>
+  <a href="#arranque"><span class="n">14</span>Arranque $2,000</a>
+  <a href="#cierre"><span class="n">15</span>Cierre · Fase 7</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ================= 01 TIENDA ================= -->
+<section id="tienda">
+  <div class="sec-head"><div class="sec-num red">01</div><div>
+    <h2>Tienda en línea: la ficha manda</h2>
+    <p>La página de producto no es un catálogo: es una ficha de producción que se va llenando. La clienta no «compra un kit», <b>abre una producción</b> — y al pagar, la ficha queda cerrada con precio y fecha. Esa es la diferencia frente a los talleres que cotizan por WhatsApp en 10–30 días <span class="tag inv">Investigado · Fase 1</span>.</p>
+  </div></div>
+
+  <div class="mock" style="margin-bottom:16px">
+    <div class="mock-head"><span>Vista tipo · Cabecera de tienda + ficha de producto</span><span>loca.customerhouse.mx</span></div>
+    <div class="store-hero">
+      <p class="display">Tú celebra.<br />La Loca produce.</p>
+      <p>Kits de despedida de soltera y cumpleaños de mascota, producidos contra ficha: sabes qué incluye, cuánto cuesta cerrado y qué día lo tienes. Sin cotizaciones eternas.</p>
+    </div>
+    <div class="trustbar">
+      <div><b>Precio cerrado</b>El que ves al cerrar tu ficha es el que pagas</div>
+      <div><b>Fecha en la ficha</b>Entrega antes de tu evento, por escrito</div>
+      <div><b>Menos de 1 semana</b>Producción estándar: 5 días hábiles</div>
+      <div><b>Nombre real</b>La festejada o tu mascota, impresos</div>
+    </div>
+    <div class="mock-body">
+      <h4>Textos de cabecera — cerrados</h4>
+      <ul class="tight">
+        <li><b>Titular de tienda:</b> «Tú celebra. La Loca produce.»</li>
+        <li><b>Bajada:</b> «Kits para los eventos que dan alegría y cero tiempo de resolverlos. Tú pones la fecha y el motivo; La Loca produce el kit completo, con nombre, y te lo entrega antes del evento.»</li>
+        <li><b>Encabezado de categoría despedida:</b> «Ella se casa. Ustedes festejan. La Loca produce.»</li>
+        <li><b>Encabezado de categoría mascota:</b> «Cumple años el de la casa. La fiesta también se produce.»</li>
+        <li><b>Texto de confianza (bajo el botón de pago, siempre visible):</b> «Precio cerrado: sin cargos sorpresa ni cotización posterior. Fecha de entrega confirmada en tu ficha antes de pagar. Si tu evento es en menos de 5 días hábiles, escríbenos por WhatsApp antes de comprar y te decimos en el momento si alcanzamos a producirlo.»</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:26px">Anatomía de la página de producto / kit</h3>
+  <div class="mock"><div class="anatomy">
+    <div class="an"><b class="n">1</b><h4>Foto principal</h4><p>La caja cerrada con su etiqueta-ficha a cuadro completo: se lee el nombre de la festejada o del festejado antes que cualquier pieza (regla de foto de la Fase 5).</p></div>
+    <div class="an"><b class="n">2</b><h4>Nombre del kit en Anton</h4><p>«KIT DESPEDIDA — VALERIA SE CASA» / «KIT CUMPLEAÑOS — ROCKY CUMPLE 4». El nombre del kit ES el evento, no un SKU.</p></div>
+    <div class="an"><b class="n">3</b><h4>Selector de modalidad</h4><p>Las 3 modalidades en un solo control (ver flujo abajo). Cambiar de modalidad no cambia de página: actualiza la misma ficha en vivo.</p></div>
+    <div class="an"><b class="n">4</b><h4>La ficha en vivo</h4><p>Panel que se llena conforme elige: evento, fecha, festejada/o, invitados, color de evento, contenido por momentos, precio cerrado y fecha de entrega. Es el resumen del pedido y el documento que recibirá impreso.</p></div>
+    <div class="an"><b class="n">5</b><h4>Contenido por momentos</h4><p>01 La previa · 02 La fiesta · 03 El día después / El recuerdo. Nada se lista como «piezas sueltas»: todo tiene momento de uso.</p></div>
+    <div class="an"><b class="n">6</b><h4>Precio cerrado + fecha</h4><p>Bloque fijo en Rojo Loca: «Precio cerrado: <b>por definir</b>» hasta la fase comercial, y «Entrega: [fecha calculada, siempre anterior a la fecha del evento]». Sin fecha de evento no se puede pagar: el campo es obligatorio.</p></div>
+    <div class="an"><b class="n">7</b><h4>Datos del evento (captura)</h4><p>Tipo de evento, fecha, nombre de la festejada o la mascota, quién organiza. Se piden como parte de la ficha, no como encuesta posterior: sin ellos no hay producción.</p></div>
+    <div class="an"><b class="n">8</b><h4>Cierre</h4><p>Botón: «Cerrar mi ficha y pagar». Confirmación inmediata con el Nº de ficha: «Tu producción quedó registrada. Ficha Nº ___». Ese folio sigue al pedido en caja, WhatsApp y registro de recompra.</p></div>
+  </div></div>
+
+  <h3 style="margin-top:26px">Un solo flujo, tres modalidades</h3>
+  <p class="small" style="max-width:62em">Nadie elige modalidad en una página de «planes»: elige <b>qué tanto quiere decidir</b>, dentro de la misma ficha. Las tres rutas comparten los pasos 1 y 5; solo cambia el paso 3.</p>
+  <div class="mod-tabs" role="group" aria-label="Modalidad">
+    <button type="button" data-mod="m1" aria-pressed="true">1 · Listo para festejar — Prearmado</button>
+    <button type="button" data-mod="m2" aria-pressed="false">2 · A tu medida — Semipersonalizable</button>
+    <button type="button" data-mod="m3" aria-pressed="false">3 · Producido desde cero</button>
+  </div>
+  <div class="mod-panel" id="modPanel" aria-live="polite"></div>
+</section>
+
+<!-- ================= 02 MARKETPLACE ================= -->
+<section id="marketplace">
+  <div class="sec-head"><div class="sec-num red">02</div><div>
+    <h2>Facebook Marketplace: la ficha, resumida</h2>
+    <p>Marketplace es el canal de descubrimiento: ahí la competencia es el importado genérico de $165–$399 sin personalización <span class="tag inv">Investigado · Fase 1</span>. La publicación de La Loca gana por lo contrario: nombre real, fecha y precio cerrado. Una publicación por kit (no por pieza), con la ficha resumida como segunda imagen y el texto completo abajo, listo para copiar.</p>
+  </div></div>
+
+  <div class="grid2">
+    <div class="mock">
+      <div class="mock-head"><span>Foto de portada tipo · publicación de kit</span><span>Foto 1 de 5</span></div>
+      <div class="mkt-photo">
+        <span class="mono">La Loca produce · Kit despedida</span>
+        <p class="display">Valeria<br />se casa</p>
+        <div class="fichamini"><b>FICHA RESUMIDA</b><br />EVENTO · DESPEDIDA DE SOLTERA<br />INCLUYE · STICKERS CON ROL PARA 8 · COTILLÓN · TARJETAS · TOTE DE LA NOVIA<br />PRECIO CERRADO · POR DEFINIR<br />ENTREGA · ANTES DE TU EVENTO, EN MENOS DE 1 SEMANA</div>
+      </div>
+      <div class="mock-body">
+        <h4>Serie de 5 fotos — orden fijo</h4>
+        <ul class="tight">
+          <li><b>Foto 1 · Portada:</b> caja cerrada sobre bloque del color de evento, etiqueta-ficha legible, titular en Anton. Sin manos, sin props, sin rosa/dorado de catálogo.</li>
+          <li><b>Foto 2 · La ficha resumida</b> (la tarjeta de arriba, como imagen).</li>
+          <li><b>Foto 3 · Contenido abierto</b> en orden de momentos 01 → 02 → 03.</li>
+          <li><b>Foto 4 · El nombre en grande:</b> detalle de la pieza personalizada (tote o sticker de la novia / del festejado).</li>
+          <li><b>Foto 5 · Las 3 modalidades:</b> «¿Lo quieres listo, a tu medida o desde cero? La misma ficha, tú eliges cuánto decides.»</li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <div class="copyblock">
+        <div class="cb-head"><span>Plantilla de publicación · Kit despedida</span><button class="copybtn" type="button" data-copy="mkt-desp">Copiar texto</button></div>
+        <div class="cb-body"><p class="verbatim" id="mkt-desp">KIT DE DESPEDIDA DE SOLTERA — PRODUCIDO PARA TU EVENTO
+
+Tú celebra. La Loca produce.
+
+No es un kit genérico: se produce contra ficha, con el nombre de la novia y la fecha de tu evento.
+
+LA FICHA
+· Evento: despedida de soltera
+· La festejada: su nombre, en grande
+· Incluye: stickers con rol en español para las invitadas, cotillón coordinado, tarjetas, sobres y tote de la novia (contenido según modalidad)
+· Precio cerrado: por definir — el precio se fija al cerrar tu ficha, sin cotización abierta
+· Entrega: antes de tu evento, en menos de una semana
+
+3 MODALIDADES, UNA SOLA FICHA
+1. Listo para festejar — prearmado, solo pones nombre y fecha
+2. A tu medida — eliges tema y color, ponemos nombre, fecha y roles
+3. Producido desde cero — armas el contenido pieza por pieza
+
+PARA CERRAR TU FICHA necesito 4 datos: fecha del evento, nombre de la novia, número de invitadas y modalidad. Mándamelos por mensaje y tu producción queda registrada con folio.
+
+Tu idea, bien loca.</p></div>
+      </div>
+      <div class="copyblock">
+        <div class="cb-head"><span>Plantilla de publicación · Kit cumpleaños de mascota</span><button class="copybtn" type="button" data-copy="mkt-masc">Copiar texto</button></div>
+        <div class="cb-body"><p class="verbatim" id="mkt-masc">KIT DE CUMPLEAÑOS PARA TU MASCOTA — LA FIESTA, SIN EL PASTEL DE SIEMPRE
+
+Tú celebra. La Loca produce.
+
+El kit no comestible que nadie más produce en México: decoración, papelería y stickers con el nombre y la edad de tu mascota. El pastel lo pones tú (o tu pastelería de confianza); la fiesta la produce La Loca.
+
+LA FICHA
+· Evento: cumpleaños de mascota (perro o gato)
+· El festejado: su nombre y su edad, en grande
+· Incluye: banderín con nombre, gorro del festejado, stickers del evento, tarjetas para invitados y papel china coordinado (contenido según modalidad)
+· Precio cerrado: por definir — se fija al cerrar tu ficha
+· Entrega: antes del cumpleaños, en menos de una semana
+
+3 MODALIDADES, UNA SOLA FICHA
+1. Listo para festejar — prearmado, solo pones nombre, edad y fecha
+2. A tu medida — eliges color de evento y piezas con nombre
+3. Producido desde cero — armas el contenido pieza por pieza
+
+PARA CERRAR TU FICHA necesito 4 datos: fecha, nombre de tu mascota, edad que cumple y si es perro o gato. Mándamelos por mensaje y queda registrado: el próximo cumpleaños ya tiene fecha con nosotros.
+
+Tu idea, bien loca.</p></div>
+      </div>
+      <div class="note"><p><b>Reglas del canal.</b> Título de publicación = «KIT [EVENTO] — [NOMBRE] · LA LOCA PRODUCE» (nunca «Team Bride», nunca «kit de fiesta bonito»). Precio del anuncio: el campo queda como <b>precio cerrado por definir</b> hasta la fase comercial — no se publica cifra provisional. Cada venta cerrada en Marketplace se migra a WhatsApp con su Nº de ficha: Marketplace descubre, la ficha registra.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 WHATSAPP ================= -->
+<section id="whatsapp">
+  <div class="sec-head"><div class="sec-num red">03</div><div>
+    <h2>WhatsApp: la guía de Muse</h2>
+    <p>WhatsApp no cotiza: <b>confirma producción</b>. Esta sección es la guía operativa del asistente Muse: foto de perfil, mensaje de bienvenida y las respuestas base, en la voz de la marca — sistema exacto en la ficha, superficie libre fuera de ella. Ninguna respuesta promete un precio o una fecha que no estén en la ficha.</p>
+  </div></div>
+
+  <div class="grid2">
+    <div>
+      <div class="wa-phone">
+        <div class="wa-head">
+          <div class="wa-avatar">LA<br />LOCA</div>
+          <div><div class="nm">La Loca · La Productora</div><div class="st">Tú celebra. La Loca produce.</div></div>
+        </div>
+        <div class="wa-body" id="waBody" aria-live="polite"></div>
+      </div>
+      <p class="small" style="margin-top:12px"><b>Foto de perfil:</b> círculo Rojo Loca #E8420C, «LA LOCA» en Anton blanco en dos líneas, sin lema (no se lee a ese tamaño). <b>Foto de portada del perfil comercial:</b> la ficha de producción a cuadro completo. <b>Descripción del perfil:</b> «Kits de despedida y cumpleaños de mascota producidos contra ficha. Precio cerrado y fecha de entrega, en menos de una semana. Tú celebra. La Loca produce.» <b>Horario declarado:</b> lunes a sábado, 9:00–19:00 (CDMX). Fuera de horario responde el mensaje de bienvenida y Muse retoma al abrir el horario.</p>
+      <div class="note" style="margin-top:12px"><p><b>Reglas de voz para Muse (no negociables).</b> 1) Español de México, frases cortas, cero diminutivos de venta. 2) Nunca «Team Bride», «perrijo» ni «consentido». 3) Precio y fecha solo salen de la ficha; si no hay ficha, se piden los 4 datos. 4) Una decisión por mensaje: primero se cierra el tema abierto, después se propone el siguiente paso. 5) La firma «Tu idea, bien loca» cierra la conversación, no cada mensaje.</p></div>
+    </div>
+    <div>
+      <div class="wa-tabs" role="group" aria-label="Respuesta base">
+        <button type="button" data-wa="bienvenida" aria-pressed="true">Bienvenida</button>
+        <button type="button" data-wa="disponibilidad" aria-pressed="false">Disponibilidad</button>
+        <button type="button" data-wa="personaliza" aria-pressed="false">Cómo se personaliza</button>
+        <button type="button" data-wa="tiempos" aria-pressed="false">Tiempos</button>
+        <button type="button" data-wa="precio" aria-pressed="false">Precio cerrado</button>
+        <button type="button" data-wa="cierre" aria-pressed="false">Cierre con ficha</button>
+      </div>
+      <div class="copyblock">
+        <div class="cb-head"><span id="waTitle">Respuesta base · Bienvenida</span><button class="copybtn" type="button" id="waCopy">Copiar texto</button></div>
+        <div class="cb-body"><p class="verbatim" id="waText"></p></div>
+      </div>
+      <p class="small">Toca cada pestaña para ver el texto íntegro tal como Muse debe enviarlo. Los campos entre [corchetes] se llenan desde la ficha; si un campo no existe todavía, Muse pide ese dato y nada más.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 CAJA ================= -->
+<section id="caja">
+  <div class="sec-head"><div class="sec-num red">04</div><div>
+    <h2>Caja de envío y etiqueta: la ficha sale a la calle</h2>
+    <p>La caja no lleva «una etiqueta»: lleva <b>la ficha de producción impresa como etiqueta exterior</b>. Es a la vez guía interna de armado, documento para la clienta y la foto principal de todos los canales. Sin precios visibles dentro de la caja — quien compra y quien disfruta pueden ser personas distintas, y el regalo no trae la cuenta.</p>
+  </div></div>
+
+  <div class="grid2">
+    <div class="boxlabel" role="img" aria-label="Etiqueta exterior de la caja: ficha de producción de la despedida de Valeria">
+      <div class="bl-top"><span>La Loca · Ficha de producción</span><span>Nº 014</span></div>
+      <p class="bl-name">Valeria <span>se casa</span></p>
+      <div class="bl-rows">EVENTO · DESPEDIDA DE SOLTERA — SÁB 20 · DIC · 2026<br />ORGANIZA · [NOMBRE DE QUIEN COMPRA]<br />CONTENIDO · 01 PREVIA / 02 FIESTA / 03 DÍA DESPUÉS<br />ENTREGA · VIE 18 · DIC · 2026 ✓ ANTES DEL EVENTO<br />PRECIO CERRADO · POR DEFINIR — PAGADO AL CERRAR LA FICHA</div>
+      <div class="bl-close">Listo para festejar · Abre en orden 01 → 02 → 03</div>
+    </div>
+    <div>
+      <div class="boxin">
+        <h4>Interior de la tapa — impreso</h4>
+        <p class="display">Esto ya está producido.<br />Tú solo festeja.</p>
+        <p style="font-size:14.5px;margin:8px 0 0">Orden de apertura: <b>01 La previa</b> (tarjetas y stickers con rol) · <b>02 La fiesta</b> (cotillón y piezas del evento) · <b>03 El día después</b> (tarjeta de cierre). Cada momento viene separado en su sobre o su pliego de papel china.</p>
+      </div>
+      <div class="grid2" style="margin-top:16px">
+        <div class="card"><h4>Se imprime (siempre igual)</h4>
+          <ul>
+            <li>Marco de la ficha, folio y campos</li>
+            <li>Nombre de la festejada o del festejado en Anton</li>
+            <li>Evento, fecha del evento y fecha de entrega</li>
+            <li>Contenido por momentos y orden de apertura</li>
+            <li>Interior de tapa y cierre «Listo para festejar»</li>
+          </ul></div>
+        <div class="card"><h4>Se escribe a mano (siempre distinto)</h4>
+          <ul>
+            <li>Nombre de <span class="hand">quien organiza</span> en la ficha exterior</li>
+            <li>Una línea en la tarjeta de quien compra: <span class="hand">«Gracias por confiar la producción, [nombre]»</span></li>
+            <li>El ✓ de «producido y revisado» junto a la fecha de entrega</li>
+            <li>Nada más: lo manuscrito es gesto, no sistema — si todo es a mano, nada se ve producido</li>
+          </ul></div>
+      </div>
+      <p class="small" style="margin-top:12px"><b>Especificación:</b> caja de cartón kraft sin imprimir (la identidad la pone la etiqueta, no la caja: caja neutra = caja reutilizable para cualquier evento). Etiqueta-ficha en papel adhesivo mate tamaño media carta (14 × 21.5 cm), impresión digital a color, una por caja, pegada centrada en la tapa. Cierre con una tira de papel china del color de evento bajo la tapa (ver §10).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 TARJETAS ================= -->
+<section id="tarjetas">
+  <div class="sec-head"><div class="sec-num red">05</div><div>
+    <h2>Sobres y tarjetas: dos destinatarias, dos tarjetas</h2>
+    <p>Regla de oro del sistema: <b>quien compra y quien disfruta no siempre son la misma persona</b>. Por eso cada kit trae dos tarjetas con trabajos distintos — la de la festejada celebra; la de quien compra agradece y siembra la recompra — y los sobres de damas e invitados llevan el rol en español, nunca códigos importados.</p>
+  </div></div>
+
+  <div class="grid3">
+    <div>
+      <div class="kcard">
+        <div class="kc-top"><span>Tarjeta A · Para la festejada</span><span>Va dentro · Momento 02</span></div>
+        <p class="display">Valeria,<br /><span>hoy se festeja</span></p>
+        <p>Todo esto se produjo con tu nombre. Tú no organices nada hoy: para eso está La Loca… y tus damas.</p>
+        <p class="mono" style="font-size:11.5px">DESPEDIDA · SÁB 20 · DIC · 2026 · FICHA Nº 014</p>
+      </div>
+      <p class="small" style="margin-top:10px"><b>Versión mascota:</b> «ROCKY, HOY SE FESTEJA» — «Cuatro años de ser el de la casa. La fiesta también se produjo con tu nombre.» La tarjeta de la mascota la lee su humano en voz alta: es foto y video del evento, por eso trae la fecha y el folio impresos.</p>
+    </div>
+    <div>
+      <div class="kcard" style="border-color:var(--red)">
+        <div class="kc-top"><span>Tarjeta B · Para quien compra</span><span>Va encima · Se lee primero</span></div>
+        <p class="display">Tú lo<br /><span>resolviste</span></p>
+        <p>Gracias por confiar la producción, <span class="hand">[nombre a mano]</span>. La ficha Nº 014 quedó registrada con la fecha de Valeria: cuando venga el próximo evento del grupo — la boda, otro cumpleaños, lo que sigue — ya tenemos los datos y producimos más rápido.</p>
+        <p class="mono" style="font-size:11.5px">TU IDEA, BIEN LOCA · LA LOCA</p>
+      </div>
+      <p class="small" style="margin-top:10px"><b>Por qué va encima:</b> es la primera pieza que se lee al abrir. Agradece a quien pagó (la festejada nunca ve precios ni esta tarjeta si el kit se entrega directo a ella: en ese caso la Tarjeta B viaja en sobre cerrado marcado «Para quien organiza»).</p>
+    </div>
+    <div>
+      <div class="envelope" style="background:var(--blue)">
+        <span class="mono" style="font-size:11px;letter-spacing:.07em">SOBRE · DAMA / INVITADO</span>
+        <p class="display">Para la que<br />organiza todo</p>
+        <p>Contiene: tu sticker con rol, tu tarjeta de la previa y el orden del día. Un sobre por persona, en el color de evento, con el rol en Anton blanco.</p>
+      </div>
+      <p class="small" style="margin-top:10px"><b>Sobres:</b> papel color sólido del color de evento (nunca impresos por fuera más allá del rol), tamaño media carta para tarjetas y stickers. Roles de despedida: La novia · La que organiza · La testigo · La que llega tarde · La que llora · La que baila · La que pide otra · La que toma las fotos. Roles de mascota: El festejado · Su humano · Los invitados de dos patas · Los invitados de cuatro patas.</p>
+    </div>
+  </div>
+  <div class="note" style="margin-top:16px"><p><b>Especificación común:</b> tarjetas en cartulina couché 300 g, 10 × 14 cm, impresión digital por ambas caras (frente: nombre en Anton sobre bloque de color; reverso: texto en Archivo + datos de ficha en mono). Sobres de papel bond de color, sin impresión interior. Lo único manuscrito en todo el set es el nombre de quien compra en la Tarjeta B (§04).</p></div>
+</section>
+
+<!-- ================= 06 TOTES ================= -->
+<section id="totes">
+  <div class="sec-head"><div class="sec-num red">06</div><div>
+    <h2>Totebags: frases de la casa, nunca de internet</h2>
+    <p>Toda frase de tote sale del vocabulario propio (ficha · producir · listo · festejar) o del evento concreto. Prohibido el diseño genérico descargado: si la frase podría venderla cualquier tienda, no es de La Loca. La tote es <b>add-on bajo pedido, no stock inicial</b> — el benchmark la ubica en $190–$400 MXN de venta en México <span class="tag inv">Investigado · Fase 1</span> y el presupuesto de arranque no alcanza para inventariarla.</p>
+  </div></div>
+
+  <div class="grid3">
+    <div class="tote-wrap"><div class="tote" style="background:var(--blue);color:#fff;border-color:#141412"><p class="display">Yo solo vine<br />a festejar</p><span class="mono">La Loca · Modalidad 1 · Prearmada</span></div>
+      <p><b>Despedida · Prearmada.</b> Frase de catálogo de la casa, una sola tinta blanca sobre tote de color o negra sobre tote cruda. Es la tote de la novia en el kit prearmado.</p></div>
+    <div class="tote-wrap"><div class="tote" style="background:#fff;color:#141412"><p class="display" style="color:var(--red)">Valeria se casa</p><p class="display" style="font-size:19px">20 · Dic · 2026</p><span class="mono">La Loca · Modalidad 2 · A tu medida</span></div>
+      <p><b>Despedida · A tu medida.</b> Nombre + verbo del evento + fecha, en Anton Rojo Loca sobre cruda. La personalización es tipográfica: no requiere ilustración ni foto.</p></div>
+    <div class="tote-wrap"><div class="tote" style="background:var(--yellow);color:#111"><p class="display">La última<br />y nos vamos</p><p class="display" style="font-size:17px">(mentira)</p><span class="mono">La Loca · Modalidad 3 · Desde cero</span></div>
+      <p><b>Despedida · Desde cero.</b> La clienta propone su frase; La Loca la compone en Anton a dos tamaños (la gracia está en la jerarquía, no en el dibujo). Toda frase pasa por la regla de vocabulario antes de imprimirse.</p></div>
+    <div class="tote-wrap"><div class="tote" style="background:var(--green);color:#fff"><p class="display">Rocky<br />cumple 4</p><span class="mono">La Loca · Mascota · A tu medida</span></div>
+      <p><b>Mascota · A tu medida.</b> Nombre + edad en gigante. Es la tote de su humano: la que se usa diario después de la fiesta y sigue anunciando la marca.</p></div>
+    <div class="tote-wrap"><div class="tote" style="background:#141412;color:#fff"><p class="display">El festejado<br />no carga</p><span class="mono">La Loca · Mascota · Prearmada</span></div>
+      <p><b>Mascota · Prearmada.</b> Frase de catálogo para perro o gato, sin huellitas: el humor es para el humano que festeja, no infantiliza a la mascota.</p></div>
+    <div class="tote-wrap"><div class="tote" style="background:var(--pink);color:#141412"><p class="display">Fiesta<br />producida</p><p class="display" style="font-size:17px">Ficha Nº ___</p><span class="mono">La Loca · Ambos nichos · Cierre de kit</span></div>
+      <p><b>La tote-ficha.</b> Rosa Bloque como un bloque más (nunca identidad total): lleva el folio real del pedido. Es la pieza que convierte el kit en recuerdo fechado y el folio en conversación.</p></div>
+  </div>
+
+  <div class="note" style="margin-top:16px"><p><b>Especificación de impresión de bajo costo <span class="tag est">Estimación</span>:</b> tote de manta cruda o loneta de color, 35 × 40 cm, comprada en blanco por mayoreo (mercerías y mayoristas textiles del Centro, CDMX). Estampado en <b>serigrafía a 1 tinta</b> para lotes de 12+ (marco reutilizable por frase de catálogo) o <b>vinil textil / DTF por pieza</b> para nombre y fecha en modalidad 2 y 3 (sin mínimo, se produce contra ficha). Regla: máximo 2 tintas por diseño, siempre tipografía Anton, nunca fotografía en la tote de arranque. Costo estimado por pieza terminada: <b>$55–$85 MXN</b> según técnica y lote — estimación sin cotización verificada, ver §13.</p></div>
+</section>
+
+<!-- ================= 07 STICKERS ================= -->
+<section id="stickers">
+  <div class="sec-head"><div class="sec-num red">07</div><div>
+    <h2>Stickers por evento: la marca se pega en todo</h2>
+    <p>El sticker es el activo central de La Loca: barato de producir, personalizable por impresión corta y — clave — <b>es la pieza que sale del kit y se queda en el evento</b>: en vasos, botellas, celulares, coches y fotos. Cada sticker lleva rol, nombre o frase en Anton sobre bloque de color; el evento entero termina «brandeado» sin pagar un solo letrero.</p>
+  </div></div>
+
+  <div class="card" style="margin-bottom:16px">
+    <h4>Set despedida · 8 roles en español (sin «Team Bride»)</h4>
+    <div class="stkrow">
+      <span class="stk red">La novia<small>Valeria · 20·Dic</small></span>
+      <span class="stk">La que organiza<small>Trae la ficha</small></span>
+      <span class="stk yel">La testigo<small>Firma y festeja</small></span>
+      <span class="stk blu">La que llega tarde<small>Pero llega</small></span>
+      <span class="stk pnk">La que llora<small>Desde la previa</small></span>
+      <span class="stk blk">La que baila<small>No se sienta</small></span>
+      <span class="stk org">La que pide otra<small>Ronda de la casa</small></span>
+      <span class="stk grn">La que toma las fotos<small>Que salgan todas</small></span>
+    </div>
+    <p>Set de 8 (uno por invitada estándar) + 2 de frase libre del set: «TÚ CELEBRA» y «LISTO PARA FESTEJAR». Cada rol se asigna en la ficha: por eso la modalidad 2 pide los nombres — el sticker llega con rol <i>y</i> nombre impreso debajo.</p>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <h4>Set cumpleaños de mascota · sin huellitas pastel</h4>
+    <div class="stkrow">
+      <span class="stk grn">El festejado<small>Rocky · Cumple 4</small></span>
+      <span class="stk red">Su humano<small>El que produce la fiesta</small></span>
+      <span class="stk yel">Vino a comer<small>Invitado de honor</small></span>
+      <span class="stk blu">De cuatro patas<small>Invitado</small></span>
+      <span class="stk">De dos patas<small>Invitado</small></span>
+      <span class="stk org">Cumple 4<small>20 · Dic · 2026</small></span>
+    </div>
+    <p>Set de 6 diseños en cantidades por ficha (el del festejado, en grande, va en su bandana o su gorro; los de invitados, en vasos y recuerdos). La edad en Anton gigante sustituye a la huellita como código: <b>el número ES el diseño</b>. Versión gato sin cambios de lenguaje: «De cuatro patas» y «El festejado» funcionan igual — el mercado casi solo habla de perros <span class="tag inv">Investigado · Fase 1</span>.</p>
+  </div>
+
+  <div class="grid3">
+    <div class="card"><h4>Cómo «brandean» el evento</h4><p>Regla de cobertura: <b>un sticker por superficie visible</b> — vaso, botella, caja de recuerdo, espejo del baño, coche de salida. La ficha incluye la «ruta de pegado» impresa: dónde va cada rol para que las fotos del evento salgan con la marca sin posarla.</p></div>
+    <div class="card"><h4>En las fotos</h4><p>Los stickers de rol son el pie de foto anticipado: cada invitada se identifica en las historias sin que nadie escriba «Team» nada. El sticker del festejado (novia o mascota) va al centro del encuadre del Momento 02.</p></div>
+    <div class="card"><h4>Especificación <span class="tag est">Estimación</span></h4><p>Papel adhesivo mate o vinil blanco, impresión digital por hoja carta (8–12 stickers por hoja según tamaño 6–8 cm), troquelado recto o con plotter local. Sin laminado en arranque: el sticker vive un evento, no un año. Costo estimado por hoja: <b>$12–$18 MXN</b> — ver §13.</p></div>
+  </div>
+</section>
+
+<!-- ================= 08 COTILLÓN ================= -->
+<section id="cotillon">
+  <div class="sec-head"><div class="sec-num red">08</div><div>
+    <h2>Cotillón: genérico por dentro, La Loca por fuera</h2>
+    <p>El cotillón se compra neutro y barato (es insumo de fiesta, no diseño) y se marca con <b>una sola intervención por pieza</b>: un sticker, un cintillo de papel o una tarjeta. Así la identidad cubre todo el evento sin imprimir pieza por pieza — la diferencia entre marcar y encarecer.</p>
+  </div></div>
+
+  <div class="tblwrap"><table class="tbl">
+    <caption>Contenido tipo del cotillón por evento y su marca — la intervención es siempre la misma: papel y sticker propios</caption>
+    <thead><tr><th>Pieza (se compra neutra)</th><th>Despedida</th><th>Mascota</th><th>Marca La Loca (1 intervención)</th></tr></thead>
+    <tbody>
+      <tr><td data-th="Pieza"><b>Vasos / copas de papel o plástico</b></td><td data-th="Despedida">1 por invitada + 2 extra</td><td data-th="Mascota">Para invitados humanos</td><td data-th="Marca">Sticker de rol o de frase en cada vaso</td></tr>
+      <tr><td data-th="Pieza"><b>Servilletas de color</b></td><td data-th="Despedida">Color de evento</td><td data-th="Mascota">Color de evento</td><td data-th="Marca">Cintillo de papel china impreso con la repetición tipográfica (§10)</td></tr>
+      <tr><td data-th="Pieza"><b>Globos lisos</b></td><td data-th="Despedida">6–10 en color de evento + ancla</td><td data-th="Mascota">6–10 + el número de la edad en globo o cartón</td><td data-th="Marca">Tarjeta de la ficha colgando del ramo de globos</td></tr>
+      <tr><td data-th="Pieza"><b>Banderín / guirnalda</b></td><td data-th="Despedida">«VALERIA SE CASA» en cartulina por letra</td><td data-th="Mascota">«ROCKY CUMPLE 4»</td><td data-th="Marca">Es la pieza impresa propia: Anton, bloque de color, se produce con la ficha</td></tr>
+      <tr><td data-th="Pieza"><b>Confeti de papel</b></td><td data-th="Despedida">Recortes del papel china del kit</td><td data-th="Mascota">Recortes del papel china del kit</td><td data-th="Marca">Sale del desperdicio del §10: costo cero, color exacto del evento</td></tr>
+      <tr><td data-th="Pieza"><b>Pieza de la festejada/o</b></td><td data-th="Despedida">Diadema o banda lisa + sticker «LA NOVIA» grande</td><td data-th="Mascota">Gorro o bandana lisa + sticker «EL FESTEJADO» grande</td><td data-th="Marca">Nunca pieza impresa importada: la base es lisa y barata, el sticker pone el nombre</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small" style="margin-top:12px">Compra de insumos neutros: mayoristas de fiesta y papelería del Centro de CDMX y tiendas de manualidades por cadena (Fantasías Miguel opera como proveedor de insumos DIY, no como kit curado <span class="tag inv">Investigado · Fase 1</span>). Regla de compra: solo colores de la paleta rotativa + ancla; nada de surtido «por si acaso» — el stock de cotillón se ata a los colores de evento, no a motivos.</p>
+</section>
+
+<!-- ================= 09 KITS ================= -->
+<section id="kits">
+  <div class="sec-head"><div class="sec-num red">09</div><div>
+    <h2>Los dos kits, con su ficha</h2>
+    <p>Contenido tipo de arranque de cada kit en sus tres modalidades. La modalidad no cambia el evento: cambia <b>cuánto decide la clienta y cuánto nombre lleva impreso</b>. Cambia el ejemplo para ver cada kit presentado con su ficha, tal como llega a la clienta.</p>
+  </div></div>
+
+  <div class="ficha-switch" role="group" aria-label="Ejemplo de kit">
+    <button type="button" data-kit="desp" aria-pressed="true">Kit despedida · Valeria se casa</button>
+    <button type="button" data-kit="masc" aria-pressed="false">Kit mascota · Rocky cumple 4</button>
+  </div>
+  <div id="kitFicha"></div>
+
+  <div class="tblwrap" style="margin-top:18px"><table class="tbl">
+    <caption>Contenido tipo por modalidad — ambos kits comparten estructura de momentos; cambia el grado de personalización</caption>
+    <thead><tr><th></th><th>1 · Listo para festejar (prearmado)</th><th>2 · A tu medida (semipersonalizable)</th><th>3 · Producido desde cero</th></tr></thead>
+    <tbody>
+      <tr><td data-th=""><b>Kit despedida</b></td>
+        <td data-th="Prearmado">Base cerrada para 8: stickers de rol en español, cotillón en color de evento a elegir de paleta, tarjetas y sobres, tote de la novia con frase de catálogo. Solo se imprimen nombre de la novia y fecha.</td>
+        <td data-th="A tu medida">La base + tema y color elegidos, stickers con rol <i>y nombre</i> de cada invitada, tote de la novia con su nombre y fecha, banderín con nombre.</td>
+        <td data-th="Desde cero">La clienta arma contenido y cantidades pieza por pieza del catálogo base (stickers, tarjetas, totes, cotillón), con frase propia validada en las totes. Una sola ficha, un solo encargo.</td></tr>
+      <tr><td data-th=""><b>Kit cumpleaños de mascota</b></td>
+        <td data-th="Prearmado">Base cerrada: banderín con nombre, gorro del festejado, set de stickers del evento, tarjetas para invitados, papel china coordinado. Solo se imprimen nombre, edad y fecha. Sin comida: el pastel lo pone la clienta.</td>
+        <td data-th="A tu medida">La base + color de evento, stickers con nombre de invitados frecuentes, tote de su humano con nombre y edad, tarjeta del festejado con su foto impresa (la manda la clienta).</td>
+        <td data-th="Desde cero">Contenido a la carta: más invitados de cuatro patas, versión gato, aniversario de adopción («gotcha day») en lugar de cumpleaños, cantidades por pieza. Una sola ficha.</td></tr>
+      <tr><td data-th=""><b>Qué NO incluye (siempre)</b></td><td data-th="Prearmado" colspan="3">Comida y pastel (en mascotas, por higiene y cadena de frío: se recomienda pastelería local aliada — en CDMX hay paquetes de fiesta comestibles de $350–$550 listos en 24 h <span class="tag inv">Investigado · Fase 1 · Mister Lukas</span>), bebidas, y cualquier pieza con marcas o frases de terceros.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= 10 PAPEL CHINA ================= -->
+<section id="papel">
+  <div class="sec-head"><div class="sec-num red">10</div><div>
+    <h2>Papel china y empaque interior: el patrón es la tipo</h2>
+    <p>El interior de la caja no se rellena: se <b>produce</b>. El patrón de repetición tipográfica del tablero del fundador — la palabra repetida como textura — se traduce directo al papel china, el insumo más barato del kit, y convierte cada pliego en marca reconocible antes de ver una sola pieza.</p>
+  </div></div>
+
+  <div class="tissue" role="img" aria-label="Patrón de papel china: repetición tipográfica de Tú celebra, La Loca produce, con el nombre de la festejada">
+    <div class="pat"><span class="r">Tú celebra</span> · La Loca produce · <span class="y">Valeria se casa</span> · Tú celebra · <span class="b">La Loca produce</span> · Valeria se casa · <span class="g">Tú celebra</span> · La Loca produce · <span class="r">Valeria se casa</span> · Tú celebra · La Loca produce</div>
+    <div class="blocks" aria-hidden="true"><div class="b1"></div><div class="b2"></div><div class="b3"></div><div class="b4"></div></div>
+  </div>
+
+  <div class="grid3" style="margin-top:16px">
+    <div class="card"><h4>El patrón · 2 versiones</h4><p><b>Genérico de casa:</b> «TÚ CELEBRA · LA LOCA PRODUCE» repetido en Anton, tinta Tinta Producción sobre papel china blanco, con una palabra en Rojo Loca por pliego. Sirve para cualquier kit y se puede imprimir en lote.</p><p><b>Del evento (modalidad 2 y 3):</b> se suma el nombre — «VALERIA SE CASA» / «ROCKY CUMPLE 4» — en el color de evento. Se imprime por pedido, en pliegos contados.</p></div>
+    <div class="card"><h4>Los bloques de color</h4><p>Cada momento viaja envuelto en su pliego: <b>01 previa</b> en blanco con patrón, <b>02 fiesta</b> en el color de evento (papel china de color liso, sin imprimir: el color ya es el código), <b>03 cierre</b> en pliego con la franja de los 4 bloques rotativos. Al abrir, el orden se entiende por color antes de leer nada.</p></div>
+    <div class="card"><h4>Producción de bajo costo <span class="tag est">Estimación</span></h4><p>Arranque: papel china blanco por pliego + <b>sello tipográfico grande</b> (o serigrafía casera a 1 tinta) para el patrón genérico — inversión única en el sello, costo por pliego casi el del papel solo (<b>$2–$4 MXN</b> estimado). Escalable: impresión offset/rotativa del patrón cuando el volumen lo pague. Los recortes sobrantes se guardan: son el confeti del §08.</p></div>
+  </div>
+</section>
+
+<!-- ================= 11 REDES ================= -->
+<section id="redes">
+  <div class="sec-head"><div class="sec-num red">11</div><div>
+    <h2>Redes sociales: una cuenta, dos fichas</h2>
+    <p>Una sola cuenta para ambos nichos — la marca es La Productora, no el motivo — con portada, avatar y descripción cerrados, y una línea de contenido de arranque por nicho que se alimenta de las fichas reales: cada entrega es contenido, con permiso de la clienta.</p>
+  </div></div>
+
+  <div class="mock" style="margin-bottom:16px">
+    <div class="mock-head"><span>Portada tipo · Facebook e Instagram</span><span>Se lee en 3 segundos</span></div>
+    <div class="social-cover" style="background:var(--red)">
+      <p class="display">Tú celebra.<br />La Loca produce.</p>
+      <p>Kits de despedida de soltera y cumpleaños de mascota · Precio cerrado · Fecha en la ficha · Entrega en menos de una semana</p>
+    </div>
+    <div class="mock-body">
+      <div class="profile-row">
+        <div class="avatar" style="background:var(--red)">LA<br />LOCA</div>
+        <div>
+          <p style="margin:0"><b>La Loca · La Productora</b> <span class="mono" style="font-size:12px;color:var(--muted)">@laloca.produce</span></p>
+          <p style="margin:4px 0 0;font-size:14.5px;color:var(--ink2)"><b>Descripción cerrada (bio):</b> «Kits para eventos que dan alegría y cero tiempo de resolverlos. Despedidas de soltera y cumpleaños de mascota, producidos contra ficha: precio cerrado y fecha de entrega. Tú celebra. La Loca produce. ↓ Abre tu ficha por WhatsApp»</p>
+        </div>
+      </div>
+      <p class="small"><b>Avatar:</b> el mismo círculo de WhatsApp (§03) — Rojo Loca, «LA LOCA» en Anton blanco. Una sola cara en todos los canales. <b>Portada:</b> bloque Rojo Loca con el lema; en temporada se suma, a la derecha y sin tocar el lema, la ficha del evento más reciente (nombre y fecha reales, con permiso).</p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h4>Línea de arranque · Despedida</h4>
+      <ul>
+        <li><b>La ficha de la semana:</b> foto de la etiqueta-caja del evento real (nombre y fecha), con el texto «Producida en [X] días. Precio cerrado desde la ficha.»</li>
+        <li><b>Roles en español:</b> carrusel del set de stickers con el rol asignado a cada dama — el contenido que se comparte entre amigas.</li>
+        <li><b>La previa / la fiesta / el día después:</b> el contenido del kit abierto por momentos, en el color del evento.</li>
+        <li><b>Frase de la casa:</b> pieza tipográfica Anton con frase de tote («Yo solo vine a festejar») — se guarda, se repostea, no se explica.</li>
+        <li><b>Próximas fechas:</b> recordatorio de temporada (verano y diciembre = pico de bodas) con la regla «si tu evento es en menos de una semana, abre tu ficha hoy».</li>
+      </ul></div>
+    <div class="card"><h4>Línea de arranque · Mascota</h4>
+      <ul>
+        <li><b>El festejado de la semana:</b> foto del festejado con su banderín y su edad en Anton — nombre y número, sin huellitas.</li>
+        <li><b>Cumpleaños vs. «gotcha day»:</b> contenido que abre el segundo motivo (aniversario de adopción) y duplica las fechas por mascota.</li>
+        <li><b>La fiesta sin pastel de La Loca:</b> cómo se combina el kit con la pastelería local de la clienta — honestidad como contenido.</li>
+        <li><b>Versión gato:</b> una de cada cuatro publicaciones, deliberado: el nicho que el mercado casi no atiende <span class="tag inv">Investigado · Fase 1</span>.</li>
+        <li><b>El próximo cumpleaños:</b> a cada festejado publicado se le abre su cuenta regresiva anual en el registro (§12): la recompra se anuncia sola.</li>
+      </ul></div>
+  </div>
+  <p class="small" style="margin-top:12px"><b>Ritmo de arranque:</b> 3 publicaciones por semana (1 por nicho + 1 de sistema/ficha), todas producidas con material de pedidos reales o de las muestras del plan de arranque. Nada de banco de imágenes de fiesta: si no salió de una ficha, no se publica.</p>
+</section>
+
+<!-- ================= 12 EXPERIENCIA ================= -->
+<section id="experiencia">
+  <div class="sec-head"><div class="sec-num red">12</div><div>
+    <h2>Experiencia completa: cada paso captura, cada dato regresa</h2>
+    <p>El recorrido tiene 8 pasos y una sola base de datos: <b>el registro de fichas</b>. En cada paso se captura un dato del evento — tipo, fecha, nombre de la festejada o la mascota, quién organiza — y cada dato tiene un uso concreto de recompra o referido. Sin registro no hay recompra: por eso la captura vive dentro de la ficha, no en una encuesta.</p>
+  </div></div>
+
+  <div class="journey">
+    <div class="jstep"><span class="jn">01</span><h3>Descubrimiento</h3>
+      <p>Marketplace, redes o referido: la primera imagen es siempre la ficha (nombre + fecha + «listo»). El contenido de redes sale de fichas reales (§11).</p>
+      <p class="cap"><span class="mono">Captura</span><b>Canal de origen</b> y nicho (despedida/mascota) en el registro de la ficha cuando se abre. Alimenta: qué canal convierte, por nicho.</p></div>
+    <div class="jstep"><span class="jn">02</span><h3>Consideración</h3>
+      <p>Compara contra el importado genérico y el taller de cotización opaca. La Loca responde con lo único comparable: contenido por momentos, precio cerrado y fecha — antes de pedir un solo dato personal.</p>
+      <p class="cap"><span class="mono">Captura</span><b>Modalidad explorada</b> (prearmado / a tu medida / desde cero). Alimenta: qué modalidad vende por nicho y qué contenido mostrar primero.</p></div>
+    <div class="jstep"><span class="jn">03</span><h3>Compra</h3>
+      <p>Tienda o WhatsApp: la ficha se llena en 4 datos y se cierra con pago. Confirmación inmediata con Nº de ficha, precio cerrado y fecha de entrega.</p>
+      <p class="cap"><span class="mono">Captura · el dato madre</span><b>Tipo de evento, fecha del evento, nombre de la festejada o la mascota, quién organiza.</b> Sin estos 4 no hay ficha: son el registro completo de recompra.</p></div>
+    <div class="jstep"><span class="jn">04</span><h3>Personalización</h3>
+      <p>Mensaje de producción con Naranja Salida: «Tu ficha Nº ___ entró a producción». Si la modalidad lo pide, se confirma la lista de nombres y roles antes de imprimir — una sola confirmación, por escrito.</p>
+      <p class="cap"><span class="mono">Captura</span><b>Nombres y roles de invitadas/os</b> y color de evento. Alimenta: el grupo completo queda identificado para el próximo evento (la boda sigue a la despedida; el grupo se repite).</p></div>
+    <div class="jstep"><span class="jn">05</span><h3>Entrega</h3>
+      <p>Antes del evento, con la etiqueta-ficha en la tapa. Mensaje de salida: «Tu producción sale hoy. Llega [fecha]». La Tarjeta B agradece a quien compró; la caja no trae precios.</p>
+      <p class="cap"><span class="mono">Captura</span><b>Fecha real de entrega vs. fecha prometida.</b> Alimenta: el indicador de cumplimiento — la promesa de la marca se mide ficha por ficha.</p></div>
+    <div class="jstep"><span class="jn">06</span><h3>Uso en el evento</h3>
+      <p>Apertura en orden 01 → 02 → 03, ruta de pegado de stickers, fotos con roles. La clienta comparte fotos; con su permiso, la ficha se publica en redes (§11).</p>
+      <p class="cap"><span class="mono">Captura</span><b>Permiso de foto y etiqueta de la cuenta de la organizadora.</b> Alimenta: contenido real y referidos orgánicos del grupo — cada invitada vio la marca pegada en su vaso.</p></div>
+    <div class="jstep"><span class="jn">07</span><h3>Recompra</h3>
+      <p>El registro avisa solo: cumpleaños de la mascota = <b>anual y predecible</b>; aniversario de adopción = segunda fecha anual; la despedida deriva en boda y baby shower del mismo grupo.</p>
+      <p class="cap"><span class="mono">Captura</span><b>Fecha del próximo ciclo</b> (cumpleaños +1 año, fecha de adopción, fecha de boda si se conoce). Alimenta: mensaje de reactivación 3 semanas antes — «La ficha de Rocky ya tiene fecha: ¿producimos la de sus 5?»</p></div>
+    <div class="jstep"><span class="jn">08</span><h3>Recomendación</h3>
+      <p>La Tarjeta B y el mensaje post-evento piden una sola cosa: «Si otra festeja pronto, pásale nuestra ficha». El referido llega con el Nº de ficha de origen.</p>
+      <p class="cap"><span class="mono">Captura</span><b>Ficha de origen del referido.</b> Alimenta: saber qué evento trae qué evento (la despedida trae la boda; el cumpleaños trae al amigo con mascota) y agradecer a quien recomendó, por nombre.</p></div>
+  </div>
+
+  <div class="note" style="margin-top:16px"><p><b>Mensajes de ciclo de vida (textos cerrados, los envía Muse por WhatsApp):</b></p>
+    <ul class="tight" style="margin-top:8px">
+      <li><b>Post-evento (2 días después):</b> «¿Cómo les fue en [el evento de Valeria / el cumpleaños de Rocky]? Su ficha quedó registrada con nosotros. Cuando venga el próximo festejo del grupo, ya tenemos los datos: se produce más rápido. — Tu idea, bien loca»</li>
+      <li><b>Reactivación mascota (3 semanas antes del cumpleaños):</b> «Rocky cumple [edad] el [fecha] — lo tenemos en su ficha desde el año pasado. Si quieres su kit de este año, confirmamos hoy y llega antes de la fecha. Precio cerrado al cerrar la ficha, como siempre.»</li>
+      <li><b>Reactivación despedida → boda:</b> «Producimos la despedida de Valeria con ustedes. Si para la boda necesitan papelería y kits con la misma ficha, los datos del grupo ya están: nombres, roles y color. Solo falta la fecha.»</li>
+    </ul></div>
+</section>
+
+<!-- ================= 13 COSTOS ================= -->
+<section id="costos">
+  <div class="sec-head"><div class="sec-num red">13</div><div>
+    <h2>Costos y viabilidad por aplicación</h2>
+    <p>Regla de lectura: <b>todo costo de producción en esta tabla es <span class="tag est">Estimación</span> sin cotización verificada</b> — rangos de trabajo para decidir el arranque, a confirmar con cotización real antes de comprar (decisión pendiente, §15). Los únicos precios con fuente son los de mercado de la Fase 1, citados como referencia de venta, no de costo.</p>
+  </div></div>
+
+  <div class="tblwrap"><table class="tbl">
+    <caption>Costos estimados por aplicación física · MXN · Estimación sin cotización verificada</caption>
+    <thead><tr><th>Aplicación</th><th>Unitario est.</th><th>Lote est.</th><th>Material y método en México</th><th>Económica / Recomendada / Escalable</th></tr></thead>
+    <tbody>
+      <tr><td data-th="Aplicación"><b>Etiqueta-ficha exterior</b> (§04)</td><td data-th="Unitario">$10–$16</td><td data-th="Lote">50 pzs · $450–$650</td><td data-th="Material y método">Papel adhesivo mate media carta, impresión digital en imprenta local o centro de copiado/impresión por volumen</td><td data-th="Alternativas"><b>E:</b> imprimir en casa/oficina en papel normal y pegar con cinta ancha. <b>R:</b> adhesivo mate en imprenta digital local. <b>S:</b> offset por millar cuando haya 20+ pedidos/mes.</td></tr>
+      <tr><td data-th="Aplicación"><b>Caja de envío</b> (§04)</td><td data-th="Unitario">$16–$24</td><td data-th="Lote">50 pzs · $700–$1,000</td><td data-th="Material y método">Cartón kraft liso 25 × 20 × 10 cm aprox., mayorista de empaques (Centro CDMX / venta en línea por lote)</td><td data-th="Alternativas"><b>E:</b> caja reciclada limpia + etiqueta grande que la cubre. <b>R:</b> kraft liso por lote de 50. <b>S:</b> caja con interior impreso — solo cuando el volumen lo pague; la etiqueta sigue mandando.</td></tr>
+      <tr><td data-th="Aplicación"><b>Tarjetas A y B</b> (§05)</td><td data-th="Unitario">$5–$9 c/u</td><td data-th="Lote">100 pzs · $280–$450</td><td data-th="Material y método">Couché 300 g, 10 × 14 cm, digital ambas caras; el nombre y la fecha se imprimen por pedido en la misma corrida</td><td data-th="Alternativas"><b>E:</b> cartulina opalina en impresora propia. <b>R:</b> digital local por ciento. <b>S:</b> plantilla base preimpresa en offset + sobreimpresión del nombre por pedido.</td></tr>
+      <tr><td data-th="Aplicación"><b>Sobres de rol</b> (§05)</td><td data-th="Unitario">$6–$10</td><td data-th="Lote">50 pzs · $250–$400</td><td data-th="Material y método">Sobre de papel bond de color sólido (colores rotativos de paleta), rol impreso en etiqueta pequeña o sello</td><td data-th="Alternativas"><b>E:</b> sobre blanco + sticker de rol como cierre. <b>R:</b> sobre de color por lote. <b>S:</b> sobre impreso a 1 tinta con el rol en Anton.</td></tr>
+      <tr><td data-th="Aplicación"><b>Totebag terminada</b> (§06)</td><td data-th="Unitario">$55–$85</td><td data-th="Lote">12 pzs · $600–$900</td><td data-th="Material y método">Manta cruda o loneta 35 × 40 en blanco por mayoreo textil; serigrafía 1 tinta (lote) o DTF/vinil por pieza (nombre y fecha)</td><td data-th="Alternativas"><b>E:</b> solo bajo pedido con DTF por pieza, cero stock. <b>R:</b> frases de catálogo en serigrafía por docena + personalización en DTF. <b>S:</b> confección propia por color de evento.</td></tr>
+      <tr><td data-th="Aplicación"><b>Stickers por hoja</b> (§07)</td><td data-th="Unitario">$12–$18 / hoja (8–12 stickers)</td><td data-th="Lote">50 hojas · $500–$750</td><td data-th="Material y método">Papel adhesivo mate o vinil blanco carta, impresión digital, troquel recto propio o plotter local</td><td data-th="Alternativas"><b>E:</b> papel adhesivo + corte a tijera/guillotina en diseños rectangulares (el formato Anton es rectangular: no necesita troquel). <b>R:</b> vinil con plotter local. <b>S:</b> troquel metálico propio por diseño de catálogo.</td></tr>
+      <tr><td data-th="Aplicación"><b>Cotillón neutro por evento</b> (§08)</td><td data-th="Unitario">$90–$160 / evento</td><td data-th="Lote">Insumo por evento, sin lote</td><td data-th="Material y método">Vasos, servilletas, globos y bases lisas en mayorista de fiesta; la marca la ponen sticker, cintillo y banderín propios</td><td data-th="Alternativas"><b>E:</b> comprar por evento contra ficha cerrada, cero stock. <b>R:</b> stock mínimo de neutros en colores rotativos. <b>S:</b> vasos y servilletas impresos propios — descartado en arranque: encarece sin vender más.</td></tr>
+      <tr><td data-th="Aplicación"><b>Banderín con nombre</b> (§08–09)</td><td data-th="Unitario">$25–$45</td><td data-th="Lote">Por pedido</td><td data-th="Material y método">Cartulina de color por letra, Anton impreso o en vinil de corte, cordón de papel</td><td data-th="Alternativas"><b>E:</b> letras impresas en cartulina y corte propio. <b>R:</b> vinil de corte local por nombre. <b>S:</b> banderín de tela reutilizable como pieza premium.</td></tr>
+      <tr><td data-th="Aplicación"><b>Papel china impreso</b> (§10)</td><td data-th="Unitario">$2–$4 / pliego</td><td data-th="Lote">Sello único · $250–$450 (inversión)</td><td data-th="Material y método">Papel china blanco por pliego + sello tipográfico grande o serigrafía casera 1 tinta; color de evento en pliego liso sin imprimir</td><td data-th="Alternativas"><b>E:</b> sello + tinta, patrón genérico. <b>R:</b> serigrafía por lote de pliegos. <b>S:</b> impresión rotativa del patrón con nombre — solo con volumen probado.</td></tr>
+      <tr><td data-th="Aplicación"><b>Aplicaciones digitales</b> (§01–03, §11)</td><td data-th="Unitario">$0 marginal</td><td data-th="Lote">—</td><td data-th="Material y método">Tienda en la infraestructura ya existente de la casa (compartir plataforma es infraestructura invisible permitida; la identidad no se comparte), WhatsApp Business y redes sin costo</td><td data-th="Alternativas"><b>R:</b> operar con lo ya pagado. <b>S:</b> dominio y herramientas propias cuando la fase comercial defina precios y volumen.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="note" style="margin-top:16px"><p><b>Referencias de mercado (no son costos):</b> el kit de emergencia de ENGAGED se vende en $400 MXN y su tote personalizada en $400 <span class="tag inv">Investigado · Fase 1, verificado en vivo 19-dic-2026</span>; la tote con foto de mascota de Suhuellita en $190–$250 sobre pedido <span class="tag inv">Fase 1 · índice</span>; los paquetes comestibles de fiesta para mascota, $350–$550 <span class="tag inv">Fase 1 · Mister Lukas, en vivo</span>. Sirven para ubicar el hueco de precio en la fase comercial — <b>no fijan ningún precio de La Loca</b>.</p></div>
+</section>
+
+<!-- ================= 14 ARRANQUE ================= -->
+<section id="arranque">
+  <div class="sec-head"><div class="sec-num red">14</div><div>
+    <h2>Arranque con $2,000 MXN revolventes</h2>
+    <p>La regla del plan: <b>papelería primero, textil bajo pedido, nada de inventario que no salga en la primera ficha</b>. Todo lo que se compra en la vuelta 1 sirve para cualquier evento de cualquier nicho — ningún peso queda atrapado en un motivo. Cifras: <span class="tag est">Estimación</span> con los rangos de la §13.</p>
+  </div></div>
+
+  <div class="cost-total" role="img" aria-label="Distribución de los 2,000 pesos de arranque">
+    <div><span class="display">$600</span><span class="mono">Papelería base · tarjetas, sobres, etiquetas-ficha</span></div>
+    <div><span class="display">$350</span><span class="mono">Stickers · hojas adhesivas e impresión</span></div>
+    <div><span class="display">$350</span><span class="mono">Cajas kraft · 20 piezas</span></div>
+    <div><span class="display">$300</span><span class="mono">Cotillón neutro · colores rotativos</span></div>
+    <div><span class="display">$200</span><span class="mono">Papel china + sello tipográfico</span></div>
+    <div><span class="display">$200</span><span class="mono">Muestras de tote · 4 piezas (foto y tienda)</span></div>
+  </div>
+  <p class="small">Total: <b>$2,000 MXN</b>. Las muestras de tote son herramienta de venta (foto principal, tienda, Marketplace), no stock: las totes se venden bajo pedido contra ficha (§06).</p>
+
+  <div class="grid3" style="margin-top:18px">
+    <div class="card"><h4>Stock base mínimo · promesa &lt; 1 semana</h4>
+      <ul>
+        <li>20 cajas kraft + 50 etiquetas-ficha</li>
+        <li>100 tarjetas (base genérica) y 50 sobres en colores rotativos</li>
+        <li>30 hojas de stickers impresas o imprimibles en 24 h</li>
+        <li>Papel china blanco y de colores + sello listo</li>
+        <li>Cotillón neutro para 2 eventos simultáneos</li>
+        <li>Imprenta digital local identificada con entrega 24–48 h para nombre/fecha (a confirmar: decisión pendiente §15)</li>
+      </ul>
+      <p>Con esto, cualquier ficha estándar se produce en <b>3–5 días hábiles</b>: la personalización es impresión corta sobre base ya hecha, no fabricación desde cero.</p></div>
+    <div class="card"><h4>Qué se repone con la primera venta</h4>
+      <ul>
+        <li>Cajas y etiquetas consumidas por esa ficha (1 a 1)</li>
+        <li>Hojas de stickers del color y roles de ese evento</li>
+        <li>Cotillón neutro usado — se repone por evento vendido, no por anticipado</li>
+        <li>La venta 2 financia las primeras totes en serigrafía por docena (frases de catálogo)</li>
+      </ul>
+      <p>Lo revolvente se respeta por diseño: <b>ningún insumo de la vuelta 1 caduca ni depende de un solo evento</b>.</p></div>
+    <div class="card"><h4>Segunda vuelta (no se compra hoy)</h4>
+      <ul>
+        <li>Stock de totes por frase de catálogo y color</li>
+        <li>Papel china con patrón impreso en lote (adiós sello)</li>
+        <li>Sobres impresos a 1 tinta con el rol en Anton</li>
+        <li>Banderín de tela y piezas premium del kit</li>
+        <li>Caja con interior impreso</li>
+        <li>Versión «gotcha day» y kit de boda como tercera ficha del sistema</li>
+      </ul>
+      <p>Entran cuando la primera vuelta demuestre qué modalidad y qué nicho venden — no antes.</p></div>
+  </div>
+</section>
+
+<!-- ================= 15 CIERRE ================= -->
+<section id="cierre">
+  <div class="sec-head"><div class="sec-num red">15</div><div>
+    <h2>Cierre: sigue la Fase 7, el expediente maestro</h2>
+    <p>Con esta fase, el sistema queda aplicable: cualquier colaborador, proveedor o Muse puede producir una pieza de La Loca usando solo la lámina base (Fase 5) y este documento. Lo que falta no es diseño: es <b>documentación total y decisiones comerciales</b>.</p>
+  </div></div>
+
+  <div class="grid2">
+    <div class="card"><h4>Fase 7 · Expediente maestro — qué documenta</h4>
+      <ul>
+        <li>Las 7 fases en un solo expediente estructurado, con índice: investigación, diagnóstico, territorios, recomendación, lámina base, aplicaciones y el propio expediente</li>
+        <li><b>El sistema comercial y de precios</b> — la pieza que falta: precio cerrado de cada kit por modalidad, construido con los costos estimados de la §13 ya cotizados y los precios de mercado de la Fase 1, <b>definido con el fundador</b></li>
+        <li>Archivos maestros y especificaciones de producción por aplicación (esta fase, §04–§10)</li>
+        <li>La guía de WhatsApp de Muse (§03) como documento operativo vivo</li>
+        <li>Reglas de uso, restricciones e historial de evolución de la marca</li>
+        <li>Publicación del expediente en el repositorio de desarrollos de marca y su índice, como los demás proyectos de la casa</li>
+      </ul></div>
+    <div class="card"><h4>Decisiones pendientes del fundador</h4>
+      <ul>
+        <li><b>Precios cerrados por kit y modalidad</b> — la decisión central de la fase comercial; hasta entonces, toda ficha dice «precio cerrado por definir» <span class="tag pend">Pendiente</span></li>
+        <li><b>Cotizaciones reales</b> de imprenta digital, cajas y totes para convertir las estimaciones de la §13 en costos firmes <span class="tag pend">Pendiente</span></li>
+        <li><b>Proveedor local confirmado</b> de impresión 24–48 h (sostiene la promesa de menos de una semana) <span class="tag pend">Pendiente</span></li>
+        <li><b>Plazo estándar publicado:</b> la propuesta de esta fase es 5 días hábiles; falta su confirmación <span class="tag pend">Por confirmar</span></li>
+        <li><b>Alianza de pastelería para mascotas</b> (referir el pastel sin venderlo): candidata natural por evidencia de Fase 1, sin contacto iniciado <span class="tag pend">Pendiente</span></li>
+        <li><b>Tablero de Pinterest y materiales previos:</b> ya integrados como referencia visual en fases anteriores; el póster v1 y los stickers «Team Bride» quedan eliminados del sistema (Fase 2) y no se producen</li>
+      </ul></div>
+  </div>
+
+  <div class="foot">
+    <p class="display">Tú celebra.<br />La Loca produce.</p>
+    <p>Fase 6 cerrada: 11 aplicaciones con diseño aplicado y texto final, experiencia completa con captura de datos en los 8 pasos, costos estimados marcados y plan de arranque de $2,000 MXN revolventes. Sigue la Fase 7: el expediente maestro y, con el fundador, los precios.</p>
+  </div>
+
+  <div class="sources">
+    <p><b>Fuentes y trazabilidad.</b> Precios de mercado citados de la Fase 1 (benchmark, diciembre 2026): ENGAGED, kit de emergencia $400 MXN y tote personalizada $400 — <a href="https://engaged.mx/products/kit-bride-must-have-21813">engaged.mx</a> (verificado en vivo, 19-dic-2026); Mister Lukas, paquetes de fiesta $350–$550 y pastel $299, listos en 24 h — <a href="https://www.pastelesparaperros.com/">pastelesparaperros.com</a> (en vivo, 19-dic-2026); Amazon MX, kits genéricos de despedida $165–$399 — <a href="https://www.amazon.com.mx/despedida-de-soltera-kit/s?k=despedida+de+soltera+kit">amazon.com.mx</a> (índice, dic-2026); Suhuellita, tote con foto de mascota $190–$250 sobre pedido (índice, Fase 1). Dirección de identidad, paleta, tipografía, ficha de producción, modalidades y lemas: lámina base de la Fase 5 (aprobada). Todos los costos de producción de la §13 son estimaciones de trabajo sin cotización verificada, marcadas como tales. Ningún precio de venta de La Loca aparece en este documento: se define en la fase comercial.</p>
+  </div>
+</section>
+</main>
+
+<div class="toast" id="toast" role="status">Copiado</div>
+
+<script>
+(function(){
+  "use strict";
+  /* ---------- toast + copiar ---------- */
+  var toast=document.getElementById('toast'), toastT=null;
+  function showToast(msg){ toast.textContent=msg; toast.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(function(){toast.classList.remove('show');},1800); }
+  function copyText(txt,msg){
+    function done(){ showToast(msg||'Texto copiado — listo para pegar'); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,function(){ fallback(); }); } else { fallback(); }
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); done(); }
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click',function(){ var el=document.getElementById(btn.getAttribute('data-copy')); if(el){ copyText(el.textContent.trim()); } });
+  });
+
+  /* ---------- modalidades (§01) ---------- */
+  var MODS={
+    m1:{name:'Listo para <span>festejar</span>',tag:'Modalidad 1 · Prearmado',desc:'El kit ya existe como base producida: contenido cerrado para 8 invitadas o para el festejado y sus invitados. La clienta solo aporta nombre y fecha; la personalización es una impresión, no una fabricación. Es la modalidad de la promesa más corta.',
+      steps:[['Paso 1','Elige el kit y el color de evento de la paleta rotativa'],['Paso 2','Escribe nombre de la festejada/o y fecha del evento'],['Paso 3','La ficha muestra la base cerrada, pieza por pieza'],['Paso 4','Precio cerrado y fecha de entrega en pantalla'],['Paso 5','Paga: la ficha queda registrada con folio']]},
+    m2:{name:'A tu <span>medida</span>',tag:'Modalidad 2 · Semipersonalizable',desc:'Sobre la misma base, la clienta elige tema y color, y La Loca imprime nombre, fecha y roles con los nombres reales de las invitadas o invitados. Es el corazón del territorio: personalización real sin tiempos de taller (los talleres cotizan en 10–30 días; aquí la base ya está hecha).',
+      steps:[['Paso 1','Elige el kit, el tema y el color de evento'],['Paso 2','Datos del evento: nombre, fecha, quién organiza'],['Paso 3','Lista de invitadas/os con su rol — la ficha la valida'],['Paso 4','La ficha se actualiza en vivo: contenido, precio cerrado, entrega'],['Paso 5','Paga: producción contra ficha, confirmación por WhatsApp']]},
+    m3:{name:'Producido <span>desde cero</span>',tag:'Modalidad 3 · Armado por la clienta',desc:'La clienta arma contenido y cantidades pieza por pieza sobre el catálogo base (stickers, tarjetas, sobres, totes, cotillón). La Loca lo produce como un solo encargo con ficha, precio cerrado y fecha — nunca como cotización abierta por mensaje.',
+      steps:[['Paso 1','Elige el evento y abre una ficha en blanco'],['Paso 2','Suma piezas y cantidades del catálogo base'],['Paso 3','Escribe nombres, fecha y frase propia (pasa la regla de vocabulario)'],['Paso 4','La ficha calcula precio cerrado y fecha posibles antes de pagar'],['Paso 5','Paga: si una pieza no alcanza en plazo, la ficha lo dice antes, no después']]}
+  };
+  var modPanel=document.getElementById('modPanel');
+  function renderMod(k){
+    var m=MODS[k]; if(!m||!modPanel) return;
+    var h='<span class="mono" style="font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)">'+m.tag+'</span><p class="display" style="margin:8px 0">'+m.name+'</p><p style="margin:0;color:var(--ink2);max-width:60em">'+m.desc+'</p><div class="steps">';
+    m.steps.forEach(function(s){ h+='<div class="step"><b>'+s[0]+'</b>'+s[1]+'</div>'; });
+    modPanel.innerHTML=h+'</div>';
+  }
+  document.querySelectorAll('[data-mod]').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('[data-mod]').forEach(function(x){x.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true'); renderMod(b.getAttribute('data-mod'));
+    });
+  });
+  renderMod('m1');
+
+  /* ---------- WhatsApp (§03) ---------- */
+  var WA={
+    bienvenida:{t:'Respuesta base · Bienvenida (primer mensaje)',cliente:'Hola, ¿me das información de los kits?',txt:'Hola, soy Muse, el asistente de La Loca. Tú celebra, La Loca produce: armamos kits de despedida de soltera y cumpleaños de mascota producidos contra ficha, con precio cerrado y fecha de entrega en menos de una semana.\n\nPara abrir tu ficha necesito 4 datos: ¿qué evento es, en qué fecha, cómo se llama la festejada o tu mascota, y para cuántas personas? Con eso te confirmo contenido, precio cerrado y día de entrega en el momento.'},
+    disponibilidad:{t:'Respuesta base · Disponibilidad',cliente:'¿Todavía tienes kits disponibles?',txt:'Sí. La Loca produce contra ficha, no vende de un stock fijo: mientras tu evento sea dentro de 5 días hábiles o más, alcanzamos a producirlo.\n\n¿Me pasas la fecha de tu evento y qué celebran? Con eso abro tu ficha y te confirmo la fecha exacta de entrega antes de que pagues nada.'},
+    personaliza:{t:'Respuesta base · Cómo se personaliza',cliente:'¿Qué tanto se puede personalizar?',txt:'Hay 3 modalidades, y las tres salen de la misma ficha:\n\n1. Listo para festejar: kit prearmado, solo imprimimos el nombre de la festejada o de tu mascota y la fecha.\n2. A tu medida: eliges tema y color, e imprimimos nombre, fecha y los roles con el nombre de cada invitada o invitado.\n3. Producido desde cero: armas el contenido pieza por pieza y hasta con frase propia.\n\nEn todas, la personalización es con nombres y fechas reales, impresos — nada de diseños genéricos. ¿Cuál modalidad te late más?'},
+    tiempos:{t:'Respuesta base · Tiempos',cliente:'¿En cuánto tiempo lo entregan?',txt:'La producción estándar es de 5 días hábiles y la entrega siempre queda antes de la fecha de tu evento — esa fecha va impresa en tu ficha, no es un «más o menos».\n\nSi tu evento es en menos de 5 días hábiles, dime la fecha exacta y reviso en el momento si alcanzamos a producirlo. No te prometo una fecha que no pueda cumplir: lo que diga tu ficha es lo que pasa.'},
+    precio:{t:'Respuesta base · Precio cerrado',cliente:'¿Cuánto cuesta?',txt:'En La Loca el precio es cerrado: se fija al cerrar tu ficha, según el kit, la modalidad y el número de invitadas o invitados — y ese precio no cambia después. Nada de cotización abierta ni cargos sorpresa.\n\nEl precio final de cada kit se está fijando en este momento, así que no te voy a inventar una cifra: pásame los 4 datos de tu evento (qué es, fecha, nombre de la festejada o tu mascota y cuántas personas) y en cuanto tu ficha tenga precio cerrado te lo confirmo por aquí, antes de cualquier pago.'},
+    cierre:{t:'Respuesta base · Cierre de pedido con ficha',cliente:'Va, lo quiero. ¿Qué sigue?',txt:'Listo: tu ficha quedó registrada.\n\nFICHA Nº [___] · LA LOCA\nEvento: [despedida de soltera / cumpleaños de mascota]\nFestejada/o: [nombre]\nFecha del evento: [fecha]\nOrganiza: [tu nombre]\nModalidad: [lista para festejar / a tu medida / desde cero]\nPrecio cerrado: [el de la ficha — sin cambios]\nEntrega: [fecha, antes de tu evento]\n\nEn cuanto entre a producción te aviso por aquí, y otra vez cuando salga. Tú celebra. — Tu idea, bien loca'}
+  };
+  var waText=document.getElementById('waText'), waTitle=document.getElementById('waTitle'), waBody=document.getElementById('waBody'), waCur='bienvenida';
+  function renderWa(k){
+    var w=WA[k]; if(!w) return; waCur=k;
+    waTitle.textContent=w.t; waText.textContent=w.txt;
+    waBody.innerHTML='<div class="wa-msg me">'+w.cliente.replace(/</g,'&lt;')+'<span class="tm">9:41 ✓✓</span></div><div class="wa-msg">'+w.txt.replace(/</g,'&lt;')+'<span class="tm">9:41</span></div>';
+  }
+  document.querySelectorAll('[data-wa]').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('[data-wa]').forEach(function(x){x.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true'); renderWa(b.getAttribute('data-wa'));
+    });
+  });
+  document.getElementById('waCopy').addEventListener('click',function(){ copyText(WA[waCur].txt,'Respuesta copiada — lista para WhatsApp'); });
+  renderWa('bienvenida');
+
+  /* ---------- Kits y ficha (§09) ---------- */
+  var KITS={
+    desp:{top:'LA LOCA · Nº 014',mod:'Modalidad · A tu medida',label:'La festejada',name:'Valeria <span>se casa</span>',
+      fields:[['Evento','Despedida de soltera'],['Fecha del evento','SÁB 20 · DIC · 2026'],['Organiza (quien compra)','La dama que encarga — su nombre va a mano en la Tarjeta B'],['Invitadas','8 · CON ROL Y NOMBRE EN ESPAÑOL'],['Color de evento','Amarillo Fiesta + ancla Rojo Loca'],['Precio cerrado','POR DEFINIR — SE FIJA AL CERRAR LA FICHA'],['Fecha de entrega','VIE 18 · DIC · 2026 — ANTES DEL EVENTO ✓'],['Contenido','Stickers de rol · cotillón · tarjetas y sobres · tote de la novia · papel china del evento']],
+      moments:[['Momento 01 · La previa','Sobres por dama con su sticker de rol y su tarjeta.'],['Momento 02 · La fiesta','Cotillón coordinado, banderín con nombre y la tote de la novia.'],['Momento 03 · El día después','Tarjeta de cierre y la ficha registrada para la boda.']],
+      close:'ABRE EN ORDEN · 01 → 02 → 03'},
+    masc:{top:'LA LOCA · Nº 015',mod:'Modalidad · A tu medida',label:'El festejado',name:'Rocky <span>cumple 4</span>',
+      fields:[['Evento','Cumpleaños de mascota · Perro'],['Fecha del evento','SÁB 20 · DIC · 2026'],['Organiza (quien compra)','Su humano — su nombre va a mano en la Tarjeta B'],['Invitados','6 de dos patas · 2 de cuatro patas'],['Color de evento','Verde Listo + ancla Rojo Loca'],['Precio cerrado','POR DEFINIR — SE FIJA AL CERRAR LA FICHA'],['Fecha de entrega','VIE 18 · DIC · 2026 — ANTES DEL EVENTO ✓'],['Contenido','Banderín con nombre · gorro del festejado · stickers del evento · tarjetas · papel china coordinado · sin comida']],
+      moments:[['Momento 01 · La llegada','Banderín montado y gorro listo: la primera foto sale con nombre y edad.'],['Momento 02 · La fiesta','Stickers en vasos y recuerdos; tarjeta del festejado al centro.'],['Momento 03 · El recuerdo','La ficha queda registrada: el próximo cumpleaños ya tiene fecha.']],
+      close:'SIN PASTEL OBLIGATORIO · LA FIESTA ES EL KIT'}
+  };
+  var kitBox=document.getElementById('kitFicha');
+  function renderKit(k){
+    var f=KITS[k]; if(!f||!kitBox) return;
+    var h='<div class="ficha"><div class="ficha-top"><span><b>Ficha de producción</b></span><span>'+f.top+'</span><span>'+f.mod+'</span></div><div class="ficha-name"><span class="mono small" style="color:#74746c">'+f.label+'</span><p class="display">'+f.name+'</p></div><div class="ficha-grid">';
+    f.fields.forEach(function(x){ h+='<div class="f-field"><span class="fl">'+x[0]+'</span><span class="fv">'+x[1]+'</span></div>'; });
+    h+='</div><div class="ficha-moments">';
+    f.moments.forEach(function(x){ h+='<div><span class="mn">'+x[0]+'</span>'+x[1]+'</div>'; });
+    h+='</div><div class="ficha-close"><span class="display">Listo para festejar</span><span class="mono">'+f.close+'</span></div></div>';
+    kitBox.innerHTML=h;
+  }
+  document.querySelectorAll('[data-kit]').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('[data-kit]').forEach(function(x){x.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true'); renderKit(b.getAttribute('data-kit'));
+    });
+  });
+  renderKit('desp');
+
+  /* ---------- nav activa ---------- */
+  var links=document.querySelectorAll('.doc-nav a');
+  var secs=Array.prototype.map.call(links,function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y=window.scrollY+120, cur=0;
+    secs.forEach(function(s,i){ if(s&&s.offsetTop<=y) cur=i; });
+    links.forEach(function(a,i){ a.classList.toggle('active',i===cur); });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>
