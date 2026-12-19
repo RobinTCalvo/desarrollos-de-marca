@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Benchmarking — El Cuarto de al Lado (Fase 1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#ffffff; --bg2:#f4f4f1; --panel:#ffffff; --ink:#111110; --ink2:#4c4c47;
+    --line:#111110; --line-soft:#dcdcd4;
+    --signal:#ffd400; --signal-ink:#111110;
+    --red:#e33224; --teal:#007782; --pale:#dce8d2;
+    --chip:#111110; --chip-ink:#ffffff;
+    --ok:#0c6b3a; --warn:#8a5a00;
+    --bottom-padding:0px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#131311; --bg2:#1b1b18; --panel:#1b1b18; --ink:#f2f2ec; --ink2:#b9b9ae;
+      --line:#f2f2ec; --line-soft:#3a3a34;
+      --signal:#ffd400; --signal-ink:#111110;
+      --chip:#f2f2ec; --chip-ink:#111110;
+      --ok:#5ec98b; --warn:#e8b34b;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Archivo", system-ui, sans-serif; font-size:16px; line-height:1.5;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .mono{font-family:"IBM Plex Mono", ui-monospace, monospace}
+  a{color:inherit}
+  button, [role="button"], select, summary{ min-height:2.25rem; }
+
+  /* ---------- HERO ---------- */
+  .hero{border-bottom:3px solid var(--line); background:var(--bg)}
+  .hero-top{
+    display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:center; justify-content:space-between;
+    padding:.9rem clamp(1rem,4vw,3rem); border-bottom:1px solid var(--line-soft);
+    font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase;
+  }
+  .hero-main{padding:clamp(1.6rem,5vw,3.4rem) clamp(1rem,4vw,3rem) clamp(1.4rem,4vw,2.6rem)}
+  .fase-tag{
+    display:inline-block; background:var(--signal); color:var(--signal-ink);
+    font-weight:800; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase;
+    padding:.45rem .8rem; border:2px solid var(--line);
+  }
+  h1{
+    margin:.7rem 0 .4rem; font-weight:900; letter-spacing:-.02em; line-height:.95;
+    font-size:clamp(2.4rem,8.5vw,5.6rem); text-transform:uppercase;
+  }
+  h1 .thin{display:block; font-weight:500; font-size:.38em; letter-spacing:.02em; text-transform:none; line-height:1.15; margin-top:.6rem; max-width:34ch}
+  .hero-meta{display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.2rem}
+  .hero-meta span{
+    border:1.5px solid var(--line); padding:.4rem .7rem; font-size:.8rem; font-weight:600;
+    font-family:"IBM Plex Mono",monospace;
+  }
+  .hero-meta span b{background:var(--ink); color:var(--bg); padding:.05rem .35rem; margin-right:.35rem}
+
+  /* ---------- NAV ---------- */
+  nav.toc{
+    position:sticky; top:0; z-index:20; background:var(--bg);
+    border-bottom:2px solid var(--line); display:flex; flex-wrap:wrap; gap:.2rem;
+    padding:.45rem clamp(.6rem,3vw,2rem);
+  }
+  nav.toc a{
+    white-space:nowrap; text-decoration:none; font-weight:700; font-size:.82rem;
+    padding:.55rem .7rem; min-height:2.25rem; display:flex; align-items:center;
+  }
+  nav.toc a:hover, nav.toc a:focus-visible{background:var(--signal); color:var(--signal-ink)}
+
+  main{max-width:1240px; margin:0 auto; padding:0 clamp(1rem,4vw,3rem)}
+  section{padding:clamp(1.8rem,4vw,3rem) 0; border-bottom:1px solid var(--line-soft)}
+  section:last-of-type{border-bottom:none}
+  .sec-head{display:flex; align-items:baseline; gap:1rem; flex-wrap:wrap; margin-bottom:1.4rem}
+  .sec-num{
+    font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:.8rem;
+    background:var(--ink); color:var(--bg); padding:.3rem .55rem;
+  }
+  h2{margin:0; font-size:clamp(1.6rem,4.5vw,2.6rem); font-weight:900; letter-spacing:-.015em; line-height:1.02; text-transform:uppercase}
+  .sec-sub{color:var(--ink2); max-width:68ch; margin:.4rem 0 0; font-size:1rem}
+  h3{font-size:1.05rem; font-weight:800; margin:0 0 .4rem}
+
+  /* ---------- RESUMEN ---------- */
+  .findings{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:0; border:2px solid var(--line)}
+  .finding{padding:1.1rem; border-right:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); background:var(--panel)}
+  .finding .n{font-family:"IBM Plex Mono",monospace; font-size:1.6rem; font-weight:600; display:block; margin-bottom:.4rem}
+  .finding p{margin:0; font-size:.92rem}
+  .finding p b{display:block; font-size:1rem; margin-bottom:.25rem}
+  .hueco{
+    margin-top:1.4rem; background:var(--signal); color:var(--signal-ink);
+    border:2.5px solid var(--line); padding:clamp(1.1rem,3vw,1.8rem);
+  }
+  .hueco h3{font-size:clamp(1.15rem,3vw,1.5rem); text-transform:uppercase; letter-spacing:-.01em; margin-bottom:.5rem}
+  .hueco p{margin:0; max-width:75ch; font-size:1rem}
+  .hueco p + p{margin-top:.6rem}
+
+  /* ---------- LEYENDA ---------- */
+  .legend{display:flex; flex-wrap:wrap; gap:.5rem; margin:0 0 1.2rem}
+  .badge{
+    display:inline-flex; align-items:center; gap:.35rem; font-family:"IBM Plex Mono",monospace;
+    font-size:.68rem; font-weight:600; letter-spacing:.05em; text-transform:uppercase;
+    border:1.5px solid var(--line); padding:.28rem .5rem; max-width:100%;
+  }
+  .badge.live{background:var(--signal); color:var(--signal-ink)}
+  .badge.nv{border-style:dashed; color:var(--ink2)}
+  .badge.hex{background:var(--bg2)}
+  .method{font-size:.9rem; color:var(--ink2); max-width:78ch}
+  .method b{color:var(--ink)}
+
+  /* ---------- FILTROS ---------- */
+  .filters{display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.2rem}
+  .filters button{
+    font-family:"Archivo",sans-serif; font-weight:700; font-size:.85rem; cursor:pointer;
+    background:var(--panel); color:var(--ink); border:2px solid var(--line); padding:.5rem .9rem;
+  }
+  .filters button[aria-pressed="true"]{background:var(--chip); color:var(--chip-ink)}
+  .filters button:focus-visible{outline:3px solid var(--signal); outline-offset:2px}
+
+  /* ---------- FICHAS ---------- */
+  .cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr)); gap:1.1rem}
+  .cards > *, .numlist > *, .opps > *, .stats > *, .findings > *{min-width:0}
+  .card{border:2px solid var(--line); background:var(--panel); display:flex; flex-direction:column; overflow-wrap:break-word}
+  .card[hidden]{display:none}
+  .card-head{padding:1rem 1.1rem .8rem; border-bottom:1px solid var(--line-soft)}
+  .card-head .origin{font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink2)}
+  .card-head h3{font-size:1.45rem; font-weight:900; letter-spacing:-.01em; margin:.15rem 0 .3rem; text-transform:uppercase}
+  .card-head .pos{font-size:.92rem; margin:0}
+  .card-head .badges{display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.6rem}
+  .swatches{display:flex; gap:.4rem; align-items:center; padding:.7rem 1.1rem; border-bottom:1px solid var(--line-soft)}
+  .sw{width:2rem; height:2rem; border:1.5px solid var(--line); flex:none}
+  .swatches .sw-label{font-family:"IBM Plex Mono",monospace; font-size:.68rem; color:var(--ink2); line-height:1.35}
+  dl.spec{margin:0; padding:.9rem 1.1rem; display:grid; grid-template-columns:6.6rem 1fr; row-gap:.45rem; column-gap:.7rem; font-size:.86rem; flex:1}
+  dl.spec dt{font-family:"IBM Plex Mono",monospace; font-size:.66rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--ink2); padding-top:.15rem}
+  dl.spec dd{margin:0}
+  dl.spec dd .nv{color:var(--warn); font-weight:600}
+  .card-foot{border-top:2px solid var(--line); padding:.7rem 1.1rem; font-size:.78rem; display:flex; flex-wrap:wrap; gap:.4rem 1rem}
+  .card-foot a{font-weight:700; text-underline-offset:3px}
+  .lesson{border-top:1px dashed var(--line-soft); padding:.75rem 1.1rem; font-size:.86rem; background:var(--bg2)}
+  .lesson b{text-transform:uppercase; font-size:.72rem; letter-spacing:.08em; display:block; margin-bottom:.2rem}
+
+  /* ---------- MATRIZ ---------- */
+  .matrix-wrap{border:2px solid var(--line); background:var(--panel)}
+  table.matrix{border-collapse:collapse; width:100%; font-size:.74rem}
+  table.matrix th, table.matrix td{border-bottom:1px solid var(--line-soft); border-right:1px solid var(--line-soft); padding:.5rem .55rem; text-align:left; vertical-align:top}
+  table.matrix th{background:var(--ink); color:var(--bg); font-family:"IBM Plex Mono",monospace; font-size:.64rem; letter-spacing:.05em; text-transform:uppercase; position:sticky; top:0}
+  table.matrix td.brand{font-weight:800; font-size:.85rem; white-space:nowrap}
+  table.matrix tr td:last-child, table.matrix tr th:last-child{border-right:none}
+  @media (max-width:820px){
+    .matrix-wrap{border:none; background:transparent}
+    table.matrix, table.matrix tbody, table.matrix tr, table.matrix td{display:block; width:100%}
+    table.matrix thead{display:none}
+    table.matrix tr{border:2px solid var(--line); background:var(--panel); margin-bottom:1rem}
+    table.matrix td{border:none; border-bottom:1px solid var(--line-soft); display:grid; grid-template-columns:7.2rem 1fr; gap:.6rem; font-size:.85rem}
+    table.matrix td::before{content:attr(data-l); font-family:"IBM Plex Mono",monospace; font-size:.62rem; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:var(--ink2); padding-top:.2rem}
+    table.matrix td.brand{font-size:1.15rem; background:var(--bg2)}
+    table.matrix td.brand::before{content:"Marca"}
+  }
+
+  /* ---------- LISTAS NUMERADAS ---------- */
+  .numlist{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.1rem}
+  .numitem{border:2px solid var(--line); background:var(--panel); padding:1.1rem}
+  .numitem .big{font-family:"IBM Plex Mono",monospace; font-size:2rem; font-weight:600; line-height:1; display:block; margin-bottom:.5rem}
+  .numitem h3{font-size:1.02rem}
+  .numitem p{margin:0; font-size:.9rem; color:var(--ink2)}
+  .numitem p b{color:var(--ink)}
+  .numitem.avoid{background:var(--bg2)}
+
+  /* ---------- OPORTUNIDADES ---------- */
+  .opps{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.1rem}
+  .opp{border:2.5px solid var(--line); background:var(--panel); padding:1.15rem; position:relative}
+  .opp .tag{
+    position:absolute; top:-0.85rem; left:1rem; background:var(--signal); color:var(--signal-ink);
+    border:2px solid var(--line); font-family:"IBM Plex Mono",monospace; font-size:.66rem; font-weight:600;
+    letter-spacing:.07em; text-transform:uppercase; padding:.2rem .5rem;
+  }
+  .opp h3{margin-top:.35rem; font-size:1.08rem}
+  .opp p{margin:0; font-size:.92rem; color:var(--ink2)}
+  .opp p b{color:var(--ink)}
+
+  /* ---------- TENDENCIAS ---------- */
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.1rem; margin-bottom:1.4rem}
+  .stat{border:2px solid var(--line); padding:1.1rem; background:var(--panel)}
+  .stat .v{font-size:clamp(2rem,5vw,2.9rem); font-weight:900; letter-spacing:-.02em; line-height:1; display:block}
+  .stat p{margin:.45rem 0 0; font-size:.86rem; color:var(--ink2)}
+  .trend-list{margin:0; padding:0; list-style:none}
+  .trend-list li{padding:.85rem 0; border-bottom:1px solid var(--line-soft); font-size:.98rem; max-width:82ch}
+  .trend-list li:last-child{border-bottom:none}
+  .trend-list b{display:block}
+  .src{font-family:"IBM Plex Mono",monospace; font-size:.7rem; color:var(--ink2)}
+
+  /* ---------- DOS COLUMNAS RECURSOS ---------- */
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:1.1rem}
+  @media (max-width:820px){ .two{grid-template-columns:1fr} .cards{grid-template-columns:1fr} dl.spec{grid-template-columns:6rem 1fr} }
+  .rtable{border:2px solid var(--line); background:var(--panel)}
+  .rtable h3{padding:.9rem 1.1rem; margin:0; border-bottom:2px solid var(--line); text-transform:uppercase; font-size:.95rem; letter-spacing:.03em}
+  .rtable h3.good{background:var(--signal); color:var(--signal-ink)}
+  .rtable ul{margin:0; padding:0; list-style:none}
+  .rtable li{padding:.8rem 1.1rem; border-bottom:1px solid var(--line-soft); font-size:.9rem}
+  .rtable li:last-child{border-bottom:none}
+  .rtable li b{display:block; font-size:.92rem}
+  .rtable li span{color:var(--ink2)}
+  .rtable li .from{font-family:"IBM Plex Mono",monospace; font-size:.66rem; text-transform:uppercase; letter-spacing:.05em; color:var(--ink2)}
+
+  /* ---------- CONTEXTO / CIERRE ---------- */
+  .ctx{border:2px solid var(--line); background:var(--panel); padding:1.2rem}
+  .ctx ul{margin:.4rem 0 0; padding-left:1.2rem}
+  .ctx li{margin-bottom:.45rem; font-size:.95rem}
+  .next{
+    margin-top:1.4rem; border:2.5px solid var(--line); background:var(--ink); color:var(--bg); padding:clamp(1.1rem,3vw,1.8rem);
+  }
+  .next h3{color:var(--signal); text-transform:uppercase; font-size:1.15rem}
+  .next p{margin:0; max-width:78ch}
+  .next ol{margin:.7rem 0 0; padding-left:1.3rem}
+  .next li{margin-bottom:.35rem}
+
+  /* ---------- FUENTES ---------- */
+  .fuentes{columns:2; column-gap:2.5rem; font-size:.85rem}
+  @media (max-width:820px){ .fuentes{columns:1} }
+  .fuentes p{break-inside:avoid; margin:0 0 .9rem}
+  .fuentes b{display:block; font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.07em; text-transform:uppercase; margin-bottom:.25rem}
+  .fuentes a{word-break:break-all; text-underline-offset:2px}
+  footer{border-top:3px solid var(--line); padding:1.4rem clamp(1rem,4vw,3rem) 2.2rem; font-size:.82rem; color:var(--ink2); display:flex; flex-wrap:wrap; gap:.5rem 2rem; justify-content:space-between}
+  footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-top">
+    <span>El Cuarto de al Lado · Tienda de segunda mano · CDMX</span>
+    <span>Investigación · 18 de diciembre de 2026</span>
+  </div>
+  <div class="hero-main">
+    <span class="fase-tag">Fase 1 · Investigación</span>
+    <h1>Benchmarking
+      <span class="thin">Identidades reales de reventa y retail accesible, analizadas para replantear El Cuarto de al Lado desde cero: sin puerta, sin ladrillo, sin crema — y sin parecerse a ninguna otra marca.</span>
+    </h1>
+    <div class="hero-meta">
+      <span><b>17</b>marcas analizadas</span>
+      <span><b>11</b>puntos por marca</span>
+      <span><b>3</b>verificadas en vivo</span>
+      <span><b>8</b>oportunidades detectadas</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contenido">
+  <a href="#resumen">Resumen</a>
+  <a href="#reventa">A · Reventa</a>
+  <a href="#retail">B · Retail accesible</a>
+  <a href="#descubrimiento">C · Descubrimiento</a>
+  <a href="#matriz">Matriz</a>
+  <a href="#saturados">Códigos saturados</a>
+  <a href="#oportunidades">Oportunidades</a>
+  <a href="#tendencias">Tendencias</a>
+  <a href="#recursos">Recursos</a>
+  <a href="#contexto">Contexto y límites</a>
+  <a href="#fuentes">Fuentes</a>
+</nav>
+
+<main>
+
+<!-- ============ RESUMEN ============ -->
+<section id="resumen">
+  <div class="sec-head"><span class="sec-num">01</span><h2>Resumen ejecutivo</h2></div>
+  <div class="findings">
+    <div class="finding"><span class="n">1</span><p><b>La reventa ganadora ya no se ve «de segunda mano».</b>ThredUp se rebrandeó en septiembre de 2025 hacia un look «más limpio, equilibrado y elevado, a la altura de una experiencia moderna de compra online». Depop y Vinted ordenan fotos de usuarios con una ficha ultra-consistente: foto + marca + talla + estado normalizado + precio + precio total con tarifa.</p></div>
+    <div class="finding"><span class="n">2</span><p><b>El retail accesible es casi monocromo + 1 acento racionado.</b>Uniqlo (rojo sobre blanco), H&amp;M (rojo solo en logo y precio de oferta), Zara (blanco/negro), Primark (azul). La fotografía hace el color; la interfaz no compite.</p></div>
+    <div class="finding"><span class="n">3</span><p><b>La confianza es un sistema visible en la ficha.</b>Estado con vocabulario cerrado, protección al comprador con plazo concreto (48 h / 2 días en Vinted y GoTrendier), autenticación nombrada (Vestiaire, Troquer, The RealReal) y precio total sin sorpresa.</p></div>
+    <div class="finding"><span class="n">4</span><p><b>La recompra se diseña, no se espera.</b>Daily Edit de 100 piezas renovado cada 24 h y Trend Report semanal (ThredUp); drops y novedades diarias (Depop: 1.1M+ piezas nuevas al día, verificado en vivo); Posh Parties y shows en vivo (Poshmark); crédito interno reutilizable (Troquer, Vopero, GoTrendier).</p></div>
+    <div class="finding"><span class="n">5</span><p><b>El retail accesible se está elevando visualmente.</b>Lefties pasó a mayúsculas sobrias (2025), Primark hizo un refresh pensado primero para digital (2024), C&amp;A eliminó su óvalo (2020). Una segunda mano con look de bazar quedará por debajo del estándar visual de su propia clienta.</p></div>
+  </div>
+  <div class="hueco">
+    <h3>El hueco en CDMX</h3>
+    <p>Ninguna referente mexicana accesible combina a la vez: <b>(a)</b> foto propia estandarizada tipo retail, <b>(b)</b> estado + medidas + defectos en formato fijo, <b>(c)</b> precio final transparente y <b>(d)</b> drops semanales con nombre propio, vendiendo por catálogo propio <i>y</i> por Marketplace.</p>
+    <p>GoTrendier es C2C con foto de cada vendedora; Troquer y Vestiaire/The RealReal son lujo; Vopero es consignación pero con discurso sustentable muy marcado. <b>Ese hueco es la oportunidad de El Cuarto de al Lado.</b></p>
+  </div>
+</section>
+
+<!-- ============ MÉTODO ============ -->
+<section id="metodo">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Cómo leer este informe</h2></div>
+  <p class="method">Investigación realizada el <b>18 de diciembre de 2026 (CST)</b> con búsqueda en índice web y verificación en vivo de Vinted, Depop y ThredUp. GoTrendier bloqueó la verificación en vivo (Cloudflare); sus datos provienen del índice —fichas oficiales de su app y de Google Play— y se marcan como <b>Índice</b>. Cuando un dato no pudo verificarse, se marca <b>No verificado</b> y no se afirma. Los códigos hex marcados con <b>*</b> son mediciones de terceros (Brandfetch, LogoLabs, Brandkit) sobre el archivo del logo, <b>no</b> especificaciones oficiales de la marca.</p>
+  <div class="legend" style="margin-top:1rem">
+    <span class="badge live">● Verificado en vivo</span>
+    <span class="badge">Índice · fuente citada</span>
+    <span class="badge nv">No verificado</span>
+    <span class="badge hex">Hex * = medición de terceros</span>
+  </div>
+  <p class="method">Cada ficha analiza los mismos 11 puntos: posicionamiento, personalidad, logotipo, paleta, tipografía, sistema gráfico, fotografía, packaging, experiencia digital, confianza y recompra/recomendación.</p>
+</section>
+
+<!-- ============ A · REVENTA ============ -->
+<section id="reventa">
+  <div class="sec-head"><span class="sec-num">03</span><h2>A · Segunda mano y reventa</h2></div>
+  <p class="sec-sub">Nueve referentes: plataformas C2C, consignación gestionada y lujo autenticado. La lección transversal: en C2C la consistencia la pone la ficha; en consignación gestionada la pone la foto — y eso es exactamente lo que una tienda con inventario propio puede copiar.</p>
+
+  <div class="filters" role="group" aria-label="Filtrar fichas por grupo" style="margin-top:1.2rem">
+    <button type="button" data-filter="all" aria-pressed="true">Todas las fichas</button>
+    <button type="button" data-filter="reventa" aria-pressed="false">Reventa</button>
+    <button type="button" data-filter="retail" aria-pressed="false">Retail accesible</button>
+    <button type="button" data-filter="desc" aria-pressed="false">Descubrimiento</button>
+  </div>
+
+  <div class="cards" id="cards-reventa">
+
+    <article class="card" data-group="reventa">
+      <div class="card-head">
+        <span class="origin">Europa · C2C</span>
+        <h3>Vinted</h3>
+        <p class="pos">Marketplace C2C líder de moda de segunda mano en Europa. Misión declarada: «make second-hand first choice worldwide».</p>
+        <div class="badges"><span class="badge live">● Verificado en vivo</span></div>
+      </div>
+      <div class="swatches"><span class="sw" style="background:#007782"></span><span class="sw" style="background:#ffffff"></span><span class="sw" style="background:#111110"></span><span class="sw-label">Teal del logo y botones sobre blanco, texto negro.<br>Hex oficial: no verificado.</span></div>
+      <dl class="spec">
+        <dt>Personalidad</dt><dd>Práctica, comunitaria, sin fricción; tono directo («Ready to clear out your space?»).</dd>
+        <dt>Logotipo</dt><dd>Wordmark en teal, letras con gesto manuscrito/redondeado, sin símbolo separado. Detalle tipográfico exacto: <span class="nv">no verificado</span>.</dd>
+        <dt>Tipografía</dt><dd>Sans funcional en interfaz (observación en vivo). Nombre de la fuente: <span class="nv">no verificado</span>.</dd>
+        <dt>Sistema</dt><dd>Retícula densa y uniforme. La ficha es el sistema: foto cuadrada del usuario, marca, talla · estado, precio, precio con tarifa incluida, corazón + nº de favoritos.</dd>
+        <dt>Fotografía</dt><dd>Fotos de los vendedores, heterogéneas; la consistencia la pone la ficha, no la foto.</dd>
+        <dt>Packaging</dt><dd>Envío entre particulares; Vinted Go (lockers / puntos de entrega) es su unidad logística. Packaging de marca propio: <span class="nv">no verificado</span>.</dd>
+        <dt>Digital</dt><dd>Buscador central + búsqueda por imagen, categorías, favoritos, «Sell now» siempre visible.</dd>
+        <dt>Confianza</dt><dd>Pago retenido; reembolso si no llega, llega dañado o es significativamente distinto a lo descrito; ventana de <b>2 días</b> para reportar; verificación para artículos de diseñador.</dd>
+        <dt>Recompra</dt><dd>Favoritos con prueba social (nº de usuarios), paquetes (bundles), saldo reutilizable y notificaciones. Programa de referidos concreto: <span class="nv">no verificado</span>.</dd>
+      </dl>
+      <div class="lesson"><b>Lección para El Cuarto</b>La ficha uniforme puede ordenar hasta el inventario más caótico. Y la ventana de reclamo con plazo escrito (2 días) es un recurso de confianza copiable tal cual.</div>
+      <div class="card-foot"><a href="https://www.vinted.es/" target="_blank" rel="noopener">vinted.es</a><a href="https://www.ellenmacarthurfoundation.org/circular-examples/vinted" target="_blank" rel="noopener">Caso Ellen MacArthur</a><a href="https://en.wikipedia.org/wiki/Vinted" target="_blank" rel="noopener">Wikipedia</a></div>
+    </article>
+
+    <article class="card" data-group="reventa">
+      <div class="card-head">
+        <span class="origin">Reino Unido / EE. UU. · C2C social</span>
+        <h3>Depop</h3>
+        <p class="pos">Marketplace social de moda <i>preloved</i> única: descubrimiento por estilo, no por necesidad. Pensado para la generación Z.</p>
+        <div class="badges"><span class="badge live">● Verificado en vivo</span><span class="badge">Rebrand 2017 · DesignStudio</span></div>
+      </div>
+      <div class="swatches"><span class="sw" style="background:#ff2300"></span><span class="sw" style="background:#262626"></span><span class="sw" style="background:#ffffff"></span><span class="sw-label">Rojo vivo principal #FF2300*, #262626 y blanco.<br>En campañas: rojo, verde, morado, amarillo y negro.</span></div>
+      <dl class="spec">
+        <dt>Personalidad</dt><dd>Segura, juvenil, «actitud». El rebrand de DesignStudio (2017) buscó mostrar la «attitude and confidence» de su comunidad, con frases cortas y subversión («unfind yourself»).</dd>
+        <dt>Logotipo</dt><dd>Wordmark en minúsculas, grueso y compacto, en rojo; basado en GT America personalizada.</dd>
+        <dt>Tipografía</dt><dd>GT America en logo y comunicaciones, elegida por poder «estirarse» y ser «bold but not too serious».</dd>
+        <dt>Sistema</dt><dd>Bloques energéticos, foto retrato como fondo, composiciones sueltas / anti-diseño.</dd>
+        <dt>Fotografía</dt><dd>Foto de comunidad, espontánea, liderada por moda; en la home actual conviven editorial de campaña y producto de usuarios.</dd>
+        <dt>Packaging</dt><dd>Envío entre vendedores. Packaging oficial de marca: <span class="nv">no verificado</span>.</dd>
+        <dt>Digital</dt><dd>Buscador tipo red social; cuestionario de 3 preguntas para personalizar; «Shop by style», «Shop by price» (Under $10/20/50/100); «Popular this week» con conteo de búsquedas.</dd>
+        <dt>Confianza</dt><dd>Depop Protection visible en la home como tercer bloque de credibilidad, junto a su escala: 49M+ artículos y 1.1M+ nuevos al día.</dd>
+        <dt>Recompra</dt><dd>Feed personalizado, tendencias semanales y Top Seller Program.</dd>
+      </dl>
+      <div class="lesson"><b>Lección para El Cuarto</b>Descubrir por estilo nombrado y por rango de precio cerrado («menos de $X») funciona mejor que navegar categorías infinitas. Su rojo, en cambio, está tomado: usarlo sería confundirse con Depop en el feed.</div>
+      <div class="card-foot"><a href="https://www.depop.com/" target="_blank" rel="noopener">depop.com</a><a href="https://www.designweek.co.uk/issues/24-30-july-2017/online-shop-depop-rebrands-take-fck-attitude/" target="_blank" rel="noopener">Caso Design Week</a><a href="https://brandfetch.com/depop.com" target="_blank" rel="noopener">Brandfetch</a></div>
+    </article>
+
+    <article class="card" data-group="reventa">
+      <div class="card-head">
+        <span class="origin">México / Colombia · C2C</span>
+        <h3>GoTrendier</h3>
+        <p class="pos">«App de segunda mano líder en México» según su ficha en Google Play. En 2025: 9.1 millones de usuarios registrados en México, 243 mil vendedoras activas y $415.4 MDP generados por vendedoras.</p>
+        <div class="badges"><span class="badge">Índice · sitio bloqueado en vivo (Cloudflare)</span></div>
+      </div>
+      <div class="swatches"><span class="sw-label" style="margin-left:0">Logotipo, paleta y tipografía: <b>no verificados</b> en fuente de identidad. No se afirman colores ni fuente.</span></div>
+      <dl class="spec">
+        <dt>Personalidad</dt><dd>Femenina, cercana, de oportunidad económica: «Prenda, foto, cash», «Convierte tu clóset en dinero», «ahorra hasta 80%».</dd>
+        <dt>Logotipo</dt><dd><span class="nv">No verificado</span> en fuente de identidad.</dd>
+        <dt>Tipografía</dt><dd><span class="nv">No verificada</span>.</dd>
+        <dt>Sistema</dt><dd>Ficha tipo marketplace departamental: foto de la vendedora, marca | talla | estado, precio grande, sello de «Vendido», fecha «Subido hace X días».</dd>
+        <dt>Fotografía</dt><dd>De la vendedora, sin estandarización central: la plataforma no almacena la prenda.</dd>
+        <dt>Packaging</dt><dd>Lo empaca la vendedora; la plataforma genera la guía de envío.</dd>
+        <dt>Digital</dt><dd>App primero; filtros por tipo/estado/color/talla; ofertas entre usuarias; pago con tarjeta/efectivo y <b>Kueski Pay</b> (paga en quincenas) visible en la ficha.</dd>
+        <dt>Confianza</dt><dd><b>Protección GoTrendier</b>: tarifa de $12 en la ficha consultada; si no llega, llega dañado o distinto, devolución notificando en <b>48 h</b>; datos cifrados. Comisión a la vendedora: 18% + $19 MXN por venta, IVA incluido, según centro de ayuda citado por terceros — las comisiones cambian; verificar siempre en la ayuda oficial.</dd>
+        <dt>Recompra</dt><dd>El saldo queda en la app, reutilizable para comprar o retirar a banco ($10 por retiro, según fuentes citadas); primera compra con envío gratis.</dd>
+      </dl>
+      <div class="lesson"><b>Lección para El Cuarto</b>Es el competidor directo en México y su debilidad es visible: cada vendedora fotografía como puede. Una tienda que fotografía todo con una sola plantilla se diferencia en el primer pantallazo. Además, ~6 de cada 10 de sus compras históricas en México son de CDMX: la demanda está aquí.</div>
+      <div class="card-foot"><a href="https://play.google.com/store/apps/details?id=mx.trendier&hl=es_US" target="_blank" rel="noopener">Ficha en Google Play</a><a href="https://www.tiendanube.com/blog/gotrendier-mexico/" target="_blank" rel="noopener">Análisis Tiendanube</a><a href="https://edomexaldia.com/mas-de-243-mil-mexicanas-construyen-una-economia-de-mas-de-22-millones-de-dolares-desde-sus-closets/" target="_blank" rel="noopener">Informe 2026 (Edomex al Día)</a></div>
+    </article>
+
+    <article class="card" data-group="reventa">
+      <div class="card-head">
+        <span class="origin">EE. UU. · Consignación gestionada</span>
+        <h3>ThredUp</h3>
+        <p class="pos">Una de las mayores plataformas de reventa en línea de ropa de mujer y niños. Ellos reciben, fotografían y venden. Rebrand en septiembre de 2025 hacia la reventa <i>mainstream</i>.</p>
+        <div class="badges"><span class="badge live">● Verificado en vivo</span><span class="badge">Rebrand 22 · 09 · 2025</span></div>
+      </div>
+      <div class="swatches"><span class="sw" style="background:#ffffff"></span><span class="sw" style="background:#dce8d2"></span><span class="sw" style="background:#111110"></span><span class="sw-label">En vivo (dic 2026): blanco y verde pálido en bandas y cabecera, texto oscuro.<br>Paleta oficial completa del rebrand: no verificada.</span></div>
+      <dl class="spec">
+        <dt>Personalidad</dt><dd>Confiada, moderna, orgullosa de lo usado: en 2020, «Thrift Loudly» — del estigma al estatus.</dd>
+        <dt>Logotipo</dt><dd>Nuevo emblema «infinity» que forma una T como un hilo: símbolo de circularidad y del hilo que conecta.</dd>
+        <dt>Tipografía</dt><dd>En vivo: titulares en serif editorial y texto funcional sans. Nombres de fuentes: <span class="nv">no verificados</span>.</dd>
+        <dt>Sistema</dt><dd>Limpio, equilibrado, elevado; módulos de descubrimiento con nombre propio (ver Digital).</dd>
+        <dt>Fotografía</dt><dd>Centralizada por la plataforma; tras el rebrand, fichas con más fotos, medidas precisas y ángulos adicionales.</dd>
+        <dt>Packaging</dt><dd>Clean Out: recogida a domicilio para vendedoras, rastreo y desglose de pago mejorados. Diseño del empaque: <span class="nv">no verificado</span>.</dd>
+        <dt>Digital</dt><dd><b>The Daily Edit</b> (100 piezas personalizadas, se renueva cada 24 h), <b>The Trend Report</b> semanal, descubrimiento con IA y búsqueda por imagen; Creator Closets en la home.</dd>
+        <dt>Confianza</dt><dd>Precio con referencia («up to 90% off estimated retail»), medidas y estado estandarizados por la plataforma, no por el vendedor.</dd>
+        <dt>Recompra</dt><dd>50% en la primera orden + envío gratis con código de bienvenida; tarjetas de regalo; edits diarios que obligan a volver cada día.</dd>
+      </dl>
+      <div class="lesson"><b>Lección para El Cuarto</b>El Daily Edit resuelve el problema central de la segunda mano — todo es pieza única y se agota — convirtiendo un inventario infinito en una cita acotada. A escala local: un drop semanal con día, hora y nombre propios.</div>
+      <div class="card-foot"><a href="https://www.thredup.com/" target="_blank" rel="noopener">thredup.com</a><a href="https://newsroom.thredup.com/news/thredup-releases-new-brand-identity" target="_blank" rel="noopener">Newsroom: nueva identidad</a><a href="https://www.adweek.com/commerce/thredup-rebrands-for-the-ai-powered-era-of-thrifting/" target="_blank" rel="noopener">Adweek</a><a href="https://newsroom.thredup.com/news/thredup-13th-resale-report" target="_blank" rel="noopener">Resale Report</a></div>
+    </article>
+
+    <article class="card" data-group="reventa">
+      <div class="card-head">
+        <span class="origin">EE. UU. / Canadá · Comercio social C2C</span>
+        <h3>Poshmark</h3>
+        <p class="pos">Marketplace de comercio social: compra y vende, nuevo y de segunda mano, con capa de red social.</p>
+        <div class="badges"><span class="badge">Índice · fuentes oficiales de soporte</span></div>
+      </div>
+      <div class="swatches"><span class="sw" style="background:#610722"></span><span class="sw" style="background:#ffffff"></span><span class="sw-label">Borgoña profundo como color distintivo.<br>Mediciones de terceros varían (#610722* / #5A2530*): tratar como «borgoña», no como hex oficial.</span></div>
+      <dl class="spec">
+        <dt>Personalidad</dt><dd>Comunitaria, festiva, emprendedora (las «Poshers»).</dd>
+        <dt>Logotipo</dt><dd>Símbolo de doble «P» entrelazada — las dos partes de la compraventa — + wordmark sans. Los agregadores discrepan sobre la forma actual del wordmark (minúsculas redondeadas vs. mayúsculas): <span class="nv">no resuelto; no basar decisiones en ese detalle sin el asset oficial</span>.</dd>
+        <dt>Tipografía</dt><dd>Sans geométrica ligera en el wordmark según archivos de logo. Fuente oficial nombrada: <span class="nv">no verificada</span>.</dd>
+        <dt>Sistema</dt><dd>El «closet» — perfil-tienda de cada vendedora — es la unidad gráfica; compartir (<i>share</i>) es la acción central.</dd>
+        <dt>Fotografía</dt><dd>De las vendedoras, estilo social / feed.</dd>
+        <dt>Packaging</dt><dd>Etiqueta de envío gestionada por la plataforma. Diseño de empaque de marca: <span class="nv">no verificado</span>.</dd>
+        <dt>Digital</dt><dd>Seguir usuarios, compartir fichas, ofertas y negociación, paquetes (bundles).</dd>
+        <dt>Confianza</dt><dd>Calificaciones comunitarias y Posh Ambassador: embajadores que acogen y educan a nuevos usuarios.</dd>
+        <dt>Recompra</dt><dd><b>Posh Parties</b> (4 eventos virtuales temáticos al día) y <b>Posh Shows / Poshmark LIVE</b>: venta en vivo y subastas desde $3.</dd>
+      </dl>
+      <div class="lesson"><b>Lección para El Cuarto</b>Los eventos con horario convierten un catálogo en una cita. Y su borgoña ya ocupa un lugar en la mente de la categoría: otro color que conviene no tocar.</div>
+      <div class="card-foot"><a href="https://support.poshmark.com/s/topic/0TO1I000000kLaCWAU/programs-and-events?language=en_US" target="_blank" rel="noopener">Soporte oficial: programas y eventos</a><a href="https://1000logos.net/poshmark-logo/" target="_blank" rel="noopener">1000Logos</a><a href="https://brandfetch.com/poshmark.com" target="_blank" rel="noopener">Brandfetch</a></div>
+    </article>
+
+    <article class="card" data-group="reventa">
+      <div class="card-head">
+        <span class="origin">Francia / global · Lujo autenticado</span>
+        <h3>Vestiaire Collective</h3>
+        <p class="pos">Marketplace global de moda de lujo y diseñador de segunda mano autenticada. «Long Live Fashion» (2022), con valores de <i>taste and trust</i>.</p>
+        <div class="badges"><span class="badge">Referente a NO imitar en tono</span><span class="badge">Sí en autenticación</span></div>
+      </div>
+      <div class="swatches"><span class="sw" style="background:#000000"></span><span class="sw" style="background:#ffffff"></span><span class="sw" style="background:#ff5b29"></span><span class="sw-label">Blanco/negro dominante.<br>Brandfetch mide además un naranja #FF5B29* como acento digital; uso exacto parcialmente no verificado.</span></div>
+      <dl class="spec">
+        <dt>Personalidad</dt><dd>Aspiracional, editorial, de casa de moda.</dd>
+        <dt>Logotipo</dt><dd>Wordmark sans en mayúsculas, blanco y negro, carácter editorial de moda. Rediseño 2018 con BETC Étoile Rouge, junto a nuevo sitio y packaging.</dd>
+        <dt>Tipografía</dt><dd>Tipografía móvil clara y contenido editorial integrado en el rediseño 2018.</dd>
+        <dt>Sistema</dt><dd>Composición tipo revista, mucho blanco, curaduría de expertos.</dd>
+        <dt>Fotografía</dt><dd>Pulida, editorial, fondos neutros cálidos (descripción de tercero).</dd>
+        <dt>Packaging</dt><dd>Nuevo packaging de materiales reciclados en el rebrand 2018, con el nuevo logo.</dd>
+        <dt>Digital</dt><dd>Contenido editorial integrado al catálogo: inspiración + compra.</dd>
+        <dt>Confianza</dt><dd>Autenticación y curaduría por expertos como promesa central; vocabulario de estado por grados.</dd>
+        <dt>Recompra</dt><dd>Comunidad global de miembros; campañas de comunidad (los 5 personajes «The Collective», 2022).</dd>
+      </dl>
+      <div class="lesson"><b>Lección para El Cuarto</b>Su vocabulario de estado por grados y su autenticación nombrada son el estándar de confianza de la categoría. Su tono de lujo, no: promete un ticket que una tienda accesible no debe prometer.</div>
+      <div class="card-foot"><a href="https://www.prnewswire.co.uk/news-releases/long-live-fashion-vestiaire-collective-relaunches-with-a-daring-new-look-at-future-friendly-fashion-828449500.html" target="_blank" rel="noopener">PR Newswire: Long Live Fashion</a><a href="https://www.marketing-interactive.com/vestiaire-collective-launches-new-global-rebranding-campaign-highlighting-modern-luxury-vibe" target="_blank" rel="noopener">Marketing-Interactive</a><a href="http://brandfetch.com/vestiairecollective.com" target="_blank" rel="noopener">Brandfetch</a></div>
+    </article>
+
+    <article class="card" data-group="reventa">
+      <div class="card-head">
+        <span class="origin">México · Consignación de lujo</span>
+        <h3>Troquer</h3>
+        <p class="pos">Primer e-commerce de moda de lujo <i>preloved</i> en México, según su propia narrativa. Casa Troquer en Arquímedes 26, Polanco (2023) y Troquer Spot en Liverpool Insurgentes.</p>
+        <div class="badges"><span class="badge">El espejo mexicano más cercano en modelo</span><span class="badge">Opuesto en precio y tono</span></div>
+      </div>
+      <div class="swatches"><span class="sw-label" style="margin-left:0">Logotipo, paleta y tipografía: <b>no verificados</b> en fuente de identidad. No se afirman.</span></div>
+      <dl class="spec">
+        <dt>Personalidad</dt><dd>Curada, de confianza entre pares: la «comunidad troquera».</dd>
+        <dt>Logotipo</dt><dd><span class="nv">No verificado</span> en fuente de identidad.</dd>
+        <dt>Tipografía</dt><dd><span class="nv">No verificada</span>.</dd>
+        <dt>Sistema</dt><dd>Showroom + catálogo en línea con el mismo inventario; la cita con curadora como ritual de entrada.</dd>
+        <dt>Fotografía</dt><dd><b>La hace Troquer</b>: la consignante entrega, el equipo autentica, pone precio, fotografía y publica; la pieza sigue siendo de su dueña hasta que se vende.</dd>
+        <dt>Packaging</dt><dd><span class="nv">No verificado</span>.</dd>
+        <dt>Digital</dt><dd>Cita virtual (todo México) o presencial (CDMX/GDL); programa «Hazlo en línea»; app para valuar, vender y consultar el perfil.</dd>
+        <dt>Confianza</dt><dd>Equipo de expertos en autenticación + herramienta Entrupy para piezas de máximo lujo; revisión manual de materiales, puntadas y herrajes. <b>Tabla pública de porcentajes por rango de precio</b> (ejemplo citado: una pieza de $28,000 deja $19,600 a la dueña; tramos altos hasta 78%, datos de nov 2026 citados por NotiPortada — verificar en troquer.com.mx antes de usarlos como referencia comercial).</dd>
+        <dt>Recompra</dt><dd>La ganancia puede quedarse como <b>crédito Troquer</b> para volver a comprar dentro de la plataforma: consumo cíclico vendedora → compradora. Alianza con Liverpool como prueba social física.</dd>
+      </dl>
+      <div class="lesson"><b>Lección para El Cuarto</b>Es el modelo operativo a espejear — valuación, tabla pública de porcentajes, fotografía propia, crédito interno — bajado del lujo al precio accesible. La consignante que cobra en crédito se vuelve compradora y embajadora.</div>
+      <div class="card-foot"><a href="https://notiportada.com/notas/troquer-consignar-bolsa-de-lujo-cuanto-recibe-la-duena" target="_blank" rel="noopener">NotiPortada: cómo consignar</a><a href="https://hotbook.mx/page/124/?__hstc=259582869.99a265337744294b740e0787aea508c4.1574380800587.1574380800588.1574380800589.1&__hssc=259582869.1.1574380800590&__hsfp=3969827736&utm_source=twitter&utm_medium=post&utm_campaign=seokay&utm_term=socialselling&utm_content=knowledge&ref=noggledotcom&pix=kyk_0_0&edition=starter&term=monthly" target="_blank" rel="noopener">Hotbook</a><a href="https://emprendedoresnews.com/emprendedores/la-moda-se-uberiza-con-troquer.html" target="_blank" rel="noopener">Emprendedores News</a></div>
+    </article>
+
+    <article class="card" data-group="reventa">
+      <div class="card-head">
+        <span class="origin">Uruguay · opera en México · Consignación gestionada</span>
+        <h3>Vopero</h3>
+        <p class="pos">Consignación gestionada pura: kit con bolsa QR para ~30 prendas, recolección; ellos inspeccionan, fotografían, sugieren precio, venden, empacan y gestionan devoluciones. La vendedora sigue el proceso en la app.</p>
+        <div class="badges"><span class="badge">Índice</span><span class="badge">Precedente regional más directo de «consignar sin hacer nada»</span></div>
+      </div>
+      <div class="swatches"><span class="sw-label" style="margin-left:0">Logotipo, paleta y tipografía: <b>no verificados</b> en fuente de identidad.</span></div>
+      <dl class="spec">
+        <dt>Personalidad</dt><dd>Sustentable explícita: «RE-circula, RE-vende, RE-voluciona».</dd>
+        <dt>Sistema</dt><dd>Kit QR con el proceso visible paso a paso.</dd>
+        <dt>Fotografía</dt><dd><b>Ellos fotografían</b> tras inspeccionar cada prenda.</dd>
+        <dt>Packaging</dt><dd>Ellos empacan y gestionan devoluciones.</dd>
+        <dt>Digital</dt><dd>App de seguimiento para la vendedora; «productos nuevos todos los días» como motor de retorno.</dd>
+        <dt>Confianza</dt><dd>Control de calidad propio y devolución simple.</dd>
+        <dt>Recompra</dt><dd>Devolución y pago en crédito o dinero; novedades diarias.</dd>
+      </dl>
+      <div class="lesson"><b>Lección para El Cuarto</b>El proceso de consignación puede ser el producto: bolsa con QR, seguimiento y cero trabajo para la dueña. Su discurso sustentable, en cambio, es justo el territorio que esta marca decidió no ocupar.</div>
+      <div class="card-foot"><a href="https://contxto.com/es/startups-es/vopero-revoluciona-mercado-de-reventa-en-latinoamerica/" target="_blank" rel="noopener">Contxto</a></div>
+    </article>
+
+    <article class="card" data-group="reventa">
+      <div class="card-head">
+        <span class="origin">EE. UU. / global · Lujo y plataforma</span>
+        <h3>The RealReal + eBay</h3>
+        <p class="pos">Dos lecciones puntuales. The RealReal (lujo): su producto real es la certeza. eBay: sistema Evo / «Things. People. Love.», tipografía Market Sans, y activación cultural de lo <i>pre-loved</i>.</p>
+        <div class="badges"><span class="badge">Índice</span></div>
+      </div>
+      <dl class="spec">
+        <dt>The RealReal</dt><dd>Toma posesión de la pieza, la autentica con expertos + IA (TRR Vision/Shield), la fotografía, pone precio y responde por ello; garantía de autenticidad con reembolso.</dd>
+        <dt>eBay</dt><dd>Pasarelas comprables en Fashion Week y alianza con Condé Nast como <i>Pre-Loved Partner</i>: el descubrimiento como evento cultural, no solo como buscador.</dd>
+      </dl>
+      <div class="lesson"><b>Lección para El Cuarto</b>Transferible sin el lujo: <b>nombrar el proceso de revisión</b> («revisado por…») y ponerlo en la ficha y en el empaque. La confianza se vuelve contenido imprimible.</div>
+      <div class="card-foot"><a href="https://resources.therealreal.com/should-you-trust-buying-pre-owned-luxury-online/" target="_blank" rel="noopener">The RealReal Resources</a><a href="https://designtaxi.com/news/427261/eBay-Rolls-Out-Playbook-Showcasing-Its-Evolved-Brand-System-Evo/" target="_blank" rel="noopener">DesignTaxi: eBay Evo</a><a href="https://www.ebayinc.com/stories/news/ebay-and-cond%C3%A9-nast-announce-partnership-to-elevate-pre-loved-fashion/" target="_blank" rel="noopener">eBay Inc. × Condé Nast</a></div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ B · RETAIL ============ -->
+<section id="retail">
+  <div class="sec-head"><span class="sec-num">04</span><h2>B · Retail de moda cotidiana accesible</h2></div>
+  <p class="sec-sub">Ocho cadenas que venden ropa cotidiana a precio accesible. El patrón que se repite: identidad casi monocroma, un solo color de acento racionado, retícula estricta y la fotografía cargando todo el color. Es el estándar visual con el que la clienta de segunda mano ya compara cualquier tienda.</p>
+
+  <div class="cards" id="cards-retail" style="margin-top:1.2rem">
+
+    <article class="card" data-group="retail">
+      <div class="card-head">
+        <span class="origin">Japón · LifeWear</span>
+        <h3>Uniqlo</h3>
+        <p class="pos">LifeWear: ropa cotidiana simple y de calidad. Componentes, no tendencias.</p>
+        <div class="badges"><span class="badge">Índice · análisis de sistema</span></div>
+      </div>
+      <div class="swatches"><span class="sw" style="background:#ed1d24"></span><span class="sw" style="background:#ffffff"></span><span class="sw" style="background:#111110"></span><span class="sw-label">Rojo Uniqlo #ED1D24* (Pantone 485 C según terceros) como único acento racionado, blanco, texto casi negro.</span></div>
+      <dl class="spec">
+        <dt>Personalidad</dt><dd>Racional, precisa, japonesa global.</dd>
+        <dt>Logotipo</dt><dd>Cuadrado rojo con wordmark blanco en capitales apiladas + bloque katakana ユニクロ, diseñado por <b>Kashiwa Sato en 2006</b>; eco deliberado de la bandera japonesa.</dd>
+        <dt>Tipografía</dt><dd>Sans geométrica; en web, TT Commons Pro / Helvetica Neue-Arial de respaldo según análisis de terceros (no es especificación oficial pública).</dd>
+        <dt>Sistema</dt><dd>Retícula modular estricta, ángulos rectos heredados del cuadrado del logo, mosaicos de producto uniformes.</dd>
+        <dt>Fotografía</dt><dd>Producto sobre blanco, grillas densas y parejas; el producto es el héroe, la interfaz retrocede.</dd>
+        <dt>Packaging</dt><dd>Sistema controlado por Sato hasta nivel de bolsa/colgador, según TGDS (afirmación de tercero, tratar con cautela).</dd>
+        <dt>Digital</dt><dd>Rigor de catálogo; precio y banderas de oferta en rojo.</dd>
+        <dt>Confianza</dt><dd>Consistencia total durante casi 20 años sin cambiar la identidad; información técnica de tejidos como argumento.</dd>
+        <dt>Recompra</dt><dd>Submarca UT y colaboraciones seriadas dentro del mismo sistema visual.</dd>
+      </dl>
+      <div class="lesson"><b>Lección para El Cuarto</b>Un solo color, usado solo donde vende (precio, oferta, sello), se vuelve firma reconocible sin pintar toda la tienda. Y un cuadrado-sello funciona igual en avatar, etiqueta y bolsa.</div>
+      <div class="card-foot"><a href="https://brandkit.pro/brand/uniqlo/" target="_blank" rel="noopener">Brandkit</a><a href="https://oh-my-design.kr/design-systems/uniqlo" target="_blank" rel="noopener">Design Systems</a><a href="https://www.thegraphicdesignschool.co/design-history/kashiwa-sato/" target="_blank" rel="noopener">TGDS: Kashiwa Sato</a></div>
+    </article>
+
+    <article class="card" data-group="retail">
+      <div class="card-head">
+        <span class="origin">Japón · «Sin marca»</span>
+        <h3>MUJI</h3>
+        <p class="pos">Mujirushi Ryōhin: «productos de calidad sin marca» (1980, línea de Seiyu). Anti-exceso de marca.</p>
+        <div class="badges"><span class="badge">Índice</span><span class="badge nv">Contraste, no modelo</span></div>
+      </div>
+      <div class="swatches"><span class="sw" style="background:#7f0019"></span><span class="sw" style="background:#e8e0cd"></span><span class="sw" style="background:#9a958a"></span><span class="sw-label">Granate #7F0019* solo para el logo — MUJI no publica especificación oficial, advierten las propias fuentes.<br>El resto: los colores del material (kraft, crudo, grises naturales).</span></div>
+      <dl class="spec">
+        <dt>Personalidad</dt><dd>Vacía a propósito (<i>emptiness</i>, Kenya Hara desde 2001): «kore de ii» = «esto es suficiente», no «esto es lo mejor».</dd>
+        <dt>Logotipo</dt><dd>Wordmark MUJI sobrio.</dd>
+        <dt>Tipografía</dt><dd>Helvetica / Helvetica Neue como voz deliberadamente neutra.</dd>
+        <dt>Sistema</dt><dd>Empaque que muestra el producto, etiquetas tipo ficha de museo, cero ornamento.</dd>
+        <dt>Fotografía</dt><dd>Editorial quieta, fondos papel/crudo.</dd>
+        <dt>Packaging</dt><dd><b>Es</b> la identidad: la simplificación del empaque es uno de sus tres pilares fundacionales.</dd>
+        <dt>Digital</dt><dd><span class="nv">No verificado</span> en detalle en esta investigación.</dd>
+        <dt>Confianza</dt><dd>Coherencia anti-marketing sostenida por décadas.</dd>
+        <dt>Recompra</dt><dd><span class="nv">No verificado</span> en detalle.</dd>
+      </dl>
+      <div class="lesson"><b>Lección para El Cuarto</b>MUJI es el extremo opuesto a «comercial»: útil como contraste, <b>no como modelo</b> si se busca retail expresivo y promocional. Su silencio visual es justo el sesgo artesanal-zen del que esta marca se está alejando.</div>
+      <div class="card-foot"><a href="https://www.fastcompany.com/3049774/muji-is-not-a-trend-how-design-fuels-mujis-growth" target="_blank" rel="noopener">Fast Company</a><a href="https://madegooddesigns.com/muji-brand-guidelines/" target="_blank" rel="noopener">Brand guidelines (tercero)</a></div>
+    </article>
+
+    <article class="card" data-group="retail">
+      <div class="card-head">
+        <span class="origin">España · Editorial accesible</span>
+        <h3>Zara</h3>
+        <p class="pos">Estética de alta moda a precio accesible; la identidad imita deliberadamente los códigos del lujo editorial.</p>
+        <div class="badges"><span class="badge">Índice</span></div>
+      </div>
+      <div class="swatches"><span class="sw" style="background:#000000"></span><span class="sw" style="background:#ffffff"></span><span class="sw-label">Blanco y negro puros (#000000 / #FFFFFF).</span></div>
+      <dl class="spec">
+        <dt>Personalidad</dt><dd>Segura, distante, de revista.</dd>
+        <dt>Logotipo</dt><dd>Wordmark serif en mayúsculas con kerning apretado hasta solapar letras; rediseño 2019 de <b>Fabien Baron / Baron &amp; Baron</b>. Provocó críticas famosas (Spiekermann) y mucha conversación.</dd>
+        <dt>Tipografía</dt><dd>Serif editorial custom de alto contraste (2019), no comercial.</dd>
+        <dt>Sistema</dt><dd>Sin símbolo: la tipografía <i>es</i> el sistema. Tiendas tipo galería mínima.</dd>
+        <dt>Fotografía</dt><dd>Editorial, fondo blanco/casi blanco, luz plana y pareja, modelos sin posar ni sonreír, encuadres consistentes por categoría (observación de fuente comercial).</dd>
+        <dt>Packaging</dt><dd>Bolsa/etiqueta blanco-negro sobria (observación general; detalle no verificado en fuente primaria).</dd>
+        <dt>Digital</dt><dd>Imagen a pantalla completa, mínima interfaz, drops constantes por rotación de surtido.</dd>
+        <dt>Confianza</dt><dd>No promete garantía; promete <i>actualidad</i>: «esto es lo que se usa ahora».</dd>
+        <dt>Recompra</dt><dd>Rotación acelerada y escasez temporal del surtido.</dd>
+      </dl>
+      <div class="lesson"><b>Lección para El Cuarto</b>La rotación como motor de regreso sí; el blanco/negro editorial de lujo, no: está saturado y promete un ticket que la segunda mano accesible no cobra.</div>
+      <div class="card-foot"><a href="https://www.dezeen.com/2019/02/04/zara-logo-controversial-rebrand-baron-baron/" target="_blank" rel="noopener">Dezeen: el rebrand</a><a href="https://www.fastcompany.com/90298669/zaras-new-logo-may-be-the-future-of-branding-love-it-or-hate-it" target="_blank" rel="noopener">Fast Company</a></div>
+    </article>
+
+    <article class="card" data-group="retail">
+      <div class="card-head">
+        <span class="origin">Suecia · Moda democrática</span>
+        <h3>H&amp;M</h3>
+        <p class="pos">Moda accesible para todos; grupo con +4,000 tiendas.</p>
+        <div class="badges"><span class="badge">Índice</span></div>
+      </div>
+      <div class="swatches"><span class="sw" style="background:#e50010"></span><span class="sw" style="background:#ffffff"></span><span class="sw" style="background:#000000"></span><span class="sw-label">Blanco/negro de interfaz + rojo reservado.<br>Mediciones de terceros varían (#CC071E* Brandkit; #E50010* en tokens web).</span></div>
+      <dl class="spec">
+        <dt>Personalidad</dt><dd>Democrática, juvenil, masiva.</dd>
+        <dt>Logotipo</dt><dd>Monograma H&amp;M manuscrito/itálico en rojo; refinamiento de 1999 atribuido a BVD según terceros.</dd>
+        <dt>Tipografía</dt><dd>Familias propias HM Ampersand / HM Sans (y serif companion) desarrolladas con Monotype, según Brandkit (tercero).</dd>
+        <dt>Sistema</dt><dd>Esquinas rectas (radio 0), cromo monocromo; la foto aporta el color.</dd>
+        <dt>Fotografía</dt><dd>Campaña editorial a pantalla completa + grilla de producto.</dd>
+        <dt>Packaging</dt><dd><span class="nv">No verificado</span> en detalle.</dd>
+        <dt>Digital</dt><dd>Monocromo: el rojo aparece en el logo y en el precio/etiqueta de oferta, casi nunca como fondo de botón.</dd>
+        <dt>Confianza</dt><dd>Escala global y consistencia del sistema.</dd>
+        <dt>Recompra</dt><dd>La oferta en rojo como imán permanente de regreso.</dd>
+      </dl>
+      <div class="lesson"><b>Lección para El Cuarto</b>El patrón verificable y aprovechable: <b>un solo color de acento, racionado al precio de oferta</b>. Es reconocimiento instantáneo a costo casi cero de producción.</div>
+      <div class="card-foot"><a href="https://brandkit.pro/brand/hm/" target="_blank" rel="noopener">Brandkit</a><a href="https://www.shadcn.io/design/hm" target="_blank" rel="noopener">Análisis de diseño web</a></div>
+    </article>
+
+    <article class="card" data-group="retail">
+      <div class="card-head">
+        <span class="origin">España · Inditex · Familiar democrático</span>
+        <h3>Lefties</h3>
+        <p class="pos">La cadena familiar de precios más democráticos de Inditex; nació en 1993 para excedentes y taras de Zara y se convirtió en marca propia. En México desde 2014.</p>
+        <div class="badges"><span class="badge">Índice</span><span class="badge">Nuevo logo 2025</span></div>
+      </div>
+      <div class="swatches"><span class="sw-label" style="margin-left:0">Paleta y tipografía corporativa más allá del logo: <b>no verificadas</b>.</span></div>
+      <dl class="spec">
+        <dt>Personalidad</dt><dd><i>Friendly</i>, accesible, para toda la familia.</dd>
+        <dt>Logotipo</dt><dd>Evolución en tres tiempos: 2013, minimalista de líneas arquitectónicas curvilíneas con anagrama «lft»; <b>2025: pasa a mayúsculas sans serif, más sobrio</b>, proyecto de Córdova Canillas, bajo el concepto «Lefties Everywhere, on Everyone».</dd>
+        <dt>Sistema</dt><dd>Modelo «Lefties Digital Store»: web renovada (2020) como tienda plena; reserva en línea y recogida en tienda como puente físico-digital.</dd>
+        <dt>Fotografía</dt><dd>Campañas con mujeres reales («Real Women», 2016-17) como corrección al editorial distante.</dd>
+        <dt>Packaging</dt><dd><span class="nv">No verificado</span>.</dd>
+        <dt>Confianza</dt><dd>Respaldo de Inditex.</dd>
+        <dt>Recompra</dt><dd>Expansión a lifestyle y hogar (Lefties Home, 2025).</dd>
+      </dl>
+      <div class="lesson"><b>Lección para El Cuarto</b>Incluso el <i>low-cost</i> de Inditex se está «elevando» visualmente — mayúsculas sobrias — y ampliando categorías. El piso visual del retail accesible subió; el look de bazar ya no compite.</div>
+      <div class="card-foot"><a href="https://fashionunited.es/noticias/retail/lefties-cambia-de-logo-y-entra-en-hogar/2025052745975" target="_blank" rel="noopener">FashionUnited</a><a href="https://www.merca20.com/lefties-renovo-su-logotipo-y-se-lanza-a-nuevos-mercados/" target="_blank" rel="noopener">Merca2.0</a></div>
+    </article>
+
+    <article class="card" data-group="retail">
+      <div class="card-head">
+        <span class="origin">Europa · en México: Grupo Alfar · Familiar accesible</span>
+        <h3>C&amp;A</h3>
+        <p class="pos">Moda accesible para «personas reales». En México desde 1999, operada por Grupo Alfar desde 2023; 96 tiendas reportadas en noviembre de 2026.</p>
+        <div class="badges"><span class="badge">Índice · caso México</span></div>
+      </div>
+      <div class="swatches"><span class="sw" style="background:#000000"></span><span class="sw" style="background:#ffffff"></span><span class="sw-label">Logo actual: negro sobre blanco (2020).<br>La etapa mexicana previa, azul/guinda, fue abandonada tras la compra por Alfar.</span></div>
+      <dl class="spec">
+        <dt>Personalidad</dt><dd>Cercana, inclusiva, de valor calidad-precio.</dd>
+        <dt>Logotipo</dt><dd>Histórico óvalo ondulado azul/rojo (desde 1913 en distintas versiones); <b>2020: se elimina el óvalo, wordmark solo en negro</b>, con claim global «Wear the Change» y tres ejes declarados: sostenibilidad, relación calidad-precio e inclusividad.</dd>
+        <dt>Tipografía</dt><dd><span class="nv">No verificada</span> en fuentes de identidad.</dd>
+        <dt>Sistema</dt><dd>Imagen más minimalista en la etapa Alfar.</dd>
+        <dt>Fotografía</dt><dd><span class="nv">No verificada</span> en fuentes de identidad.</dd>
+        <dt>Packaging</dt><dd><span class="nv">No verificado</span>.</dd>
+        <dt>Digital</dt><dd>Comercio electrónico + red de 96 tiendas en México.</dd>
+        <dt>Confianza</dt><dd>Activo emocional único en México: <b>las papas fritas C&amp;A</b> y la música en tienda como ritual de experiencia desde 1999; retiradas en la etapa Alfar y con regreso anunciado el 10-12-2026 en 65 tiendas. Crédito propio (Bradescard / Casa C&amp;A) como palanca comercial histórica.</dd>
+        <dt>Recompra</dt><dd>Un ritual de tienda memorable y propio.</dd>
+      </dl>
+      <div class="lesson"><b>Lección para El Cuarto</b>Un ritual barato y propio — unas papas — vale más que un claim genérico. Para una tienda sin local, el ritual equivalente vive en la entrega: presentación consistente, sello de revisado y una tarjeta que se guarda.</div>
+      <div class="card-foot"><a href="https://www.merca20.com/ca-pasa-por-un-rebranding-esta-es-la-nueva-imagen-de-la-marca/" target="_blank" rel="noopener">Merca2.0: el rebranding</a><a href="https://expansion.mx/mercadotecnia/2026/12/08/c-a-regresa-las-papas-a-sus-tiendas?_amp=true" target="_blank" rel="noopener">Expansión: regresan las papas</a></div>
+    </article>
+
+    <article class="card" data-group="retail">
+      <div class="card-head">
+        <span class="origin">EE. UU. · Gap Inc. · Familiar</span>
+        <h3>Old Navy</h3>
+        <p class="pos">Básicos familiares divertidos a precio bajo; la marca más grande de Gap Inc. por ventas.</p>
+        <div class="badges"><span class="badge">Índice · archivos de logo (terceros)</span></div>
+      </div>
+      <div class="swatches"><span class="sw" style="background:#05274c"></span><span class="sw" style="background:#ffffff"></span><span class="sw-label">Azul marino (#05274C* / #003764* según archivo web citado por terceros) + blanco.<br>Campañas con colores brillantes fuera del logo.</span></div>
+      <dl class="spec">
+        <dt>Personalidad</dt><dd>Alegre, americana, sin pretensión.</dd>
+        <dt>Logotipo</dt><dd>Óvalo azul marino horizontal con OLD NAVY en capitales blancas gruesas — un <i>badge</i> tipo etiqueta cosida —; alterna con wordmark azul sin óvalo, revivido en 2024 por su 30 aniversario.</dd>
+        <dt>Tipografía</dt><dd>Sans condensada gruesa custom; fuente no nombrada oficialmente (la web usa «ON Sans Display» según terceros).</dd>
+        <dt>Sistema</dt><dd>El badge-etiqueta como recurso central.</dd>
+        <dt>Fotografía</dt><dd>Campaña colorida (<span class="nv">detalle no verificado</span>).</dd>
+        <dt>Packaging</dt><dd>Bolsa con el badge (<span class="nv">detalle no verificado</span> en fuente primaria).</dd>
+        <dt>Confianza</dt><dd>Reconocimiento inmediato del badge.</dd>
+        <dt>Recompra</dt><dd>Aniversario / <i>throwback</i> como activación.</dd>
+      </dl>
+      <div class="lesson"><b>Lección para El Cuarto</b>Un badge que funciona como etiqueta de ropa es un recurso retail instantáneamente reconocible en avatar, bolsa y sticker — y está poco usado en la reventa mexicana accesible.</div>
+      <div class="card-foot"><a href="https://logoheritage.com/old-navy-logo/" target="_blank" rel="noopener">LogoHeritage</a><a href="https://designyourway.net/blog/old-navy-logo/" target="_blank" rel="noopener">DesignYourWay</a></div>
+    </article>
+
+    <article class="card" data-group="retail">
+      <div class="card-head">
+        <span class="origin">Irlanda / Reino Unido · Valor extremo</span>
+        <h3>Primark</h3>
+        <p class="pos">Moda de valor extremo; objetivo declarado de 530 tiendas a fin de 2026 en su refresh. Históricamente sin comercio electrónico transaccional.</p>
+        <div class="badges"><span class="badge">Índice</span><span class="badge">Refresh mayo 2024 · VCCP</span></div>
+      </div>
+      <div class="swatches"><span class="sw" style="background:#00aedb"></span><span class="sw" style="background:#ffffff"></span><span class="sw-label">Azul Primark renovado como color firma (bolsas incluidas).<br>Brandfetch mide un celeste #00AEDB* como referencia (tercero).</span></div>
+      <dl class="spec">
+        <dt>Personalidad</dt><dd>Juguetona, masiva, de «gusto para todos».</dd>
+        <dt>Logotipo</dt><dd>Wordmark en capitales espaciadas en azul; refresh de mayo 2024 por VCCP: peso y kerning ajustados para funcionar en pequeño en social/digital, curvas añadidas («la A sonríe»).</dd>
+        <dt>Tipografía</dt><dd><b>Primark Basis</b>, familia custom de Colophon sobre Basis Grotesque, creada en el refresh 2024.</dd>
+        <dt>Sistema</dt><dd>Nuevo recurso propio <b>«The Portal»</b>: una abertura redondeada en forma de «p» que enmarca fotos como «ventana al mundo Primark».</dd>
+        <dt>Fotografía</dt><dd>Campaña estacional colorida, producto directo.</dd>
+        <dt>Packaging</dt><dd>Bolsa de papel con wordmark azul como medio callejero (observación ampliamente documentada; detalle de diseño no verificado en fuente primaria).</dd>
+        <dt>Digital</dt><dd>El refresh nace <i>digital-first</i>: legibilidad en avatar y feed antes que en fachada.</dd>
+        <dt>Confianza</dt><dd>Precio extremo, claro.</dd>
+        <dt>Recompra</dt><dd>Novedad estacional constante.</dd>
+      </dl>
+      <div class="lesson"><b>Lección para El Cuarto</b>La más importante para una marca que vive en Marketplace: <b>diseñar primero para la miniatura</b> — avatar y feed — y después para todo lo demás. Su azul, eso sí, también está tomado.</div>
+      <div class="card-foot"><a href="https://www.retailgazette.co.uk/blog/2024/05/primark-brand-identity/" target="_blank" rel="noopener">Retail Gazette</a><a href="https://www.marketingweek.com/primark-growth-brand-refresh/" target="_blank" rel="noopener">Marketing Week</a><a href="https://www.creativeboom.com/news/primark-reveals-new-brand-look/" target="_blank" rel="noopener">Creative Boom</a></div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ C · DESCUBRIMIENTO ============ -->
+<section id="descubrimiento">
+  <div class="sec-head"><span class="sec-num">05</span><h2>C · Descubrimiento excepcional</h2></div>
+  <p class="sec-sub">Tiendas cuya presentación de producto y experiencia de descubrimiento están por encima de su categoría.</p>
+
+  <div class="cards" style="margin-top:1.2rem">
+    <article class="card" data-group="desc">
+      <div class="card-head">
+        <span class="origin">Montreal · Editorial-commerce</span>
+        <h3>SSENSE</h3>
+        <p class="pos">El catálogo como revista: blanco puro, etiquetas de producto en mayúsculas pequeñas tipo ficha de galería, rojo reservado solo al precio de oferta.</p>
+        <div class="badges"><span class="badge">Índice</span></div>
+      </div>
+      <div class="swatches"><span class="sw" style="background:#ffffff"></span><span class="sw" style="background:#000000"></span><span class="sw" style="background:#e33224"></span><span class="sw-label">Blanco/negro; el rojo aparece solo en precio de oferta.</span></div>
+      <dl class="spec">
+        <dt>Tipografía</dt><dd>Grotesca pequeña en mayúsculas + serif editorial.</dd>
+        <dt>Sistema</dt><dd><b>Artículos editoriales insertados dentro de la misma retícula de producto</b>: comprar y leer comparten grid.</dd>
+        <dt>Fotografía</dt><dd>Editorial, en movimiento.</dd>
+        <dt>Confianza</dt><dd>Curaduría nombrada.</dd>
+        <dt>Recompra</dt><dd>Edits estacionales.</dd>
+      </dl>
+      <div class="lesson"><b>Lección para El Cuarto</b>Transferible sin el lujo: intercalar en el catálogo piezas de contenido útil — guía de tallas, «cómo se ve puesto», comparativa de precio — con la <i>misma</i> plantilla que una ficha de producto.</div>
+      <div class="card-foot"><a href="https://designbycurio.com/learn/ssense-editorial-ecommerce-2003" target="_blank" rel="noopener">DesignByCurio: SSENSE editorial commerce</a></div>
+    </article>
+
+    <article class="card" data-group="desc">
+      <div class="card-head">
+        <span class="origin">Síntesis del grupo C</span>
+        <h3>El descubrimiento se programa</h3>
+        <p class="pos">Las tres mecánicas de descubrimiento que se repiten en los referentes más fuertes:</p>
+      </div>
+      <dl class="spec">
+        <dt>ThredUp</dt><dd>Daily Edit + Trend Report convierten un inventario infinito y único — el problema de la segunda mano: todo es pieza única y se agota — en una cita diaria acotada de 100 piezas.</dd>
+        <dt>Depop</dt><dd>Descubrimiento por <i>estilo nombrado</i> («Scarf season», «Penny loafers») y por precio cerrado (Under $X), no solo por categoría y talla.</dd>
+        <dt>Poshmark</dt><dd>El descubrimiento como evento con horario: Posh Parties temáticas 4 veces al día y venta en vivo.</dd>
+      </dl>
+      <div class="lesson"><b>Lección para El Cuarto</b>Un catálogo vivo sin cita ni curaduría nombrada se vuelve ruido. La recompra nace de que haya un <b>día y una selección</b> a los que volver.</div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ MATRIZ ============ -->
+<section id="matriz">
+  <div class="sec-head"><span class="sec-num">06</span><h2>Matriz comparativa</h2></div>
+  <p class="sec-sub">Síntesis de los 11 puntos por marca. El detalle completo está en las fichas. <span class="mono" style="font-size:.75rem">* Hex = medición de terceros, no especificación oficial · n/v = no verificado</span></p>
+  <div class="matrix-wrap" style="margin-top:1.2rem">
+    <table class="matrix">
+      <thead><tr>
+        <th>Marca</th><th>1 · Posicionamiento</th><th>2 · Personalidad</th><th>3 · Logotipo</th><th>4 · Color</th><th>5 · Tipografía</th><th>6 · Sistema gráfico</th><th>7 · Foto / producto</th><th>8 · Packaging</th><th>9 · Digital</th><th>10 · Confianza</th><th>11 · Recompra</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="brand" data-l="Marca">Vinted</td><td data-l="1 · Posicionamiento">C2C líder EU; 2ª mano = 1ª opción</td><td data-l="2 · Personalidad">Práctica, comunidad</td><td data-l="3 · Logotipo">Wordmark teal manuscrito</td><td data-l="4 · Color">Teal / blanco / negro</td><td data-l="5 · Tipografía">Sans funcional (nombre n/v)</td><td data-l="6 · Sistema">Ficha uniforme</td><td data-l="7 · Foto">Usuario, heterogénea</td><td data-l="8 · Packaging">Envío C2C, Vinted Go</td><td data-l="9 · Digital">Buscador + imagen, «Sell now»</td><td data-l="10 · Confianza">Pago retenido, reclamo 2 días</td><td data-l="11 · Recompra">Favoritos con prueba social</td></tr>
+        <tr><td class="brand" data-l="Marca">Depop</td><td data-l="1 · Posicionamiento">Social, descubrimiento por estilo</td><td data-l="2 · Personalidad">Actitud Gen Z</td><td data-l="3 · Logotipo">Minúsculas gruesas rojo, GT America custom</td><td data-l="4 · Color">Rojo #FF2300* + negro/blanco</td><td data-l="5 · Tipografía">GT America</td><td data-l="6 · Sistema">Bloques, foto de fondo</td><td data-l="7 · Foto">Espontánea / comunidad + editorial</td><td data-l="8 · Packaging">n/v</td><td data-l="9 · Digital">Quiz, by style, by price</td><td data-l="10 · Confianza">Depop Protection visible</td><td data-l="11 · Recompra">Feed, tendencias, Top Seller</td></tr>
+        <tr><td class="brand" data-l="Marca">GoTrendier</td><td data-l="1 · Posicionamiento">Líder MX, clóset → dinero</td><td data-l="2 · Personalidad">Cercana, oportunidad</td><td data-l="3 · Logotipo">n/v</td><td data-l="4 · Color">n/v</td><td data-l="5 · Tipografía">n/v</td><td data-l="6 · Sistema">Ficha marketplace</td><td data-l="7 · Foto">Vendedora, sin estándar</td><td data-l="8 · Packaging">Empaca la vendedora, guía GT</td><td data-l="9 · Digital">App, Kueski Pay</td><td data-l="10 · Confianza">Protección 48 h, $12*</td><td data-l="11 · Recompra">Saldo en app; 1ª compra envío gratis</td></tr>
+        <tr><td class="brand" data-l="Marca">ThredUp</td><td data-l="1 · Posicionamiento">Consignación gestionada, mainstream</td><td data-l="2 · Personalidad">Orgullo thrift, moderna</td><td data-l="3 · Logotipo">Infinito-T (2025)</td><td data-l="4 · Color">Blanco + verde pálido (en vivo)</td><td data-l="5 · Tipografía">Serif editorial + sans</td><td data-l="6 · Sistema">Limpio / elevado, módulos con nombre</td><td data-l="7 · Foto">Centralizada, medidas + ángulos</td><td data-l="8 · Packaging">Clean Out a domicilio</td><td data-l="9 · Digital">Daily Edit, Trend Report, IA</td><td data-l="10 · Confianza">Estado/medidas por plataforma, % vs. retail</td><td data-l="11 · Recompra">Edit diario; código 50% bienvenida</td></tr>
+        <tr><td class="brand" data-l="Marca">Poshmark</td><td data-l="1 · Posicionamiento">Comercio social C2C</td><td data-l="2 · Personalidad">Festiva, emprendedora</td><td data-l="3 · Logotipo">Doble P + wordmark</td><td data-l="4 · Color">Borgoña*</td><td data-l="5 · Tipografía">Sans geométrica</td><td data-l="6 · Sistema">El «closet» por usuaria</td><td data-l="7 · Foto">Social de vendedoras</td><td data-l="8 · Packaging">Etiqueta de la plataforma</td><td data-l="9 · Digital">Follow / share / ofertas</td><td data-l="10 · Confianza">Ratings, Ambassadors</td><td data-l="11 · Recompra">Posh Parties 4/día, shows en vivo</td></tr>
+        <tr><td class="brand" data-l="Marca">Vestiaire</td><td data-l="1 · Posicionamiento">Lujo autenticado global</td><td data-l="2 · Personalidad">Editorial aspiracional</td><td data-l="3 · Logotipo">Wordmark sans mayúsculas B/N</td><td data-l="4 · Color">B/N (+ naranja digital*)</td><td data-l="5 · Tipografía">Editorial móvil</td><td data-l="6 · Sistema">Revista, mucho blanco</td><td data-l="7 · Foto">Pulida editorial</td><td data-l="8 · Packaging">Reciclado (2018)</td><td data-l="9 · Digital">Editorial integrado</td><td data-l="10 · Confianza">Autenticación por expertos</td><td data-l="11 · Recompra">Comunidad, campañas</td></tr>
+        <tr><td class="brand" data-l="Marca">Troquer</td><td data-l="1 · Posicionamiento">Lujo preloved MX, consignación</td><td data-l="2 · Personalidad">Curada, entre pares</td><td data-l="3 · Logotipo">n/v</td><td data-l="4 · Color">n/v</td><td data-l="5 · Tipografía">n/v</td><td data-l="6 · Sistema">Cita + showroom + web</td><td data-l="7 · Foto"><b>Ellos fotografían</b></td><td data-l="8 · Packaging">n/v</td><td data-l="9 · Digital">Cita virtual, app</td><td data-l="10 · Confianza">Autenticación + Entrupy; tabla % pública</td><td data-l="11 · Recompra">Crédito Troquer reutilizable</td></tr>
+        <tr><td class="brand" data-l="Marca">Vopero</td><td data-l="1 · Posicionamiento">Consignación gestionada Latam</td><td data-l="2 · Personalidad">Sustentable explícita</td><td data-l="3 · Logotipo">n/v</td><td data-l="4 · Color">n/v</td><td data-l="5 · Tipografía">n/v</td><td data-l="6 · Sistema">Kit QR, proceso visible</td><td data-l="7 · Foto"><b>Ellos fotografían</b></td><td data-l="8 · Packaging">Ellos empacan</td><td data-l="9 · Digital">App, novedades diarias</td><td data-l="10 · Confianza">Control de calidad, devolución simple</td><td data-l="11 · Recompra">Crédito/dinero; drops diarios</td></tr>
+        <tr><td class="brand" data-l="Marca">Uniqlo</td><td data-l="1 · Posicionamiento">LifeWear cotidiano</td><td data-l="2 · Personalidad">Racional, precisa</td><td data-l="3 · Logotipo">Cuadrado rojo + katakana (Sato, 2006)</td><td data-l="4 · Color">Rojo #ED1D24* racionado</td><td data-l="5 · Tipografía">Sans geométrica</td><td data-l="6 · Sistema">Retícula recta modular</td><td data-l="7 · Foto">Blanco, grilla pareja</td><td data-l="8 · Packaging">Sistema total retail</td><td data-l="9 · Digital">Catálogo-rigor</td><td data-l="10 · Confianza">Consistencia de 20 años</td><td data-l="11 · Recompra">UT / colaboraciones seriadas</td></tr>
+        <tr><td class="brand" data-l="Marca">MUJI</td><td data-l="1 · Posicionamiento">Sin marca: «suficiente»</td><td data-l="2 · Personalidad">Vacío, quieta</td><td data-l="3 · Logotipo">Wordmark sobrio</td><td data-l="4 · Color">Granate* solo logo + materiales</td><td data-l="5 · Tipografía">Helvetica</td><td data-l="6 · Sistema">Etiqueta-ficha, sin ornamento</td><td data-l="7 · Foto">Editorial quieta</td><td data-l="8 · Packaging"><b>El empaque es la marca</b></td><td data-l="9 · Digital">n/v</td><td data-l="10 · Confianza">Coherencia anti-marketing</td><td data-l="11 · Recompra">n/v</td></tr>
+        <tr><td class="brand" data-l="Marca">Zara</td><td data-l="1 · Posicionamiento">Alta moda accesible</td><td data-l="2 · Personalidad">Editorial distante</td><td data-l="3 · Logotipo">Serif solapada (Baron, 2019)</td><td data-l="4 · Color">Blanco/negro</td><td data-l="5 · Tipografía">Serif custom alto contraste</td><td data-l="6 · Sistema">La tipografía es el sistema</td><td data-l="7 · Foto">Editorial fondo blanco</td><td data-l="8 · Packaging">B/N sobrio</td><td data-l="9 · Digital">Imagen plena, drops</td><td data-l="10 · Confianza">Actualidad, no garantía</td><td data-l="11 · Recompra">Escasez por rotación</td></tr>
+        <tr><td class="brand" data-l="Marca">H&amp;M</td><td data-l="1 · Posicionamiento">Moda democrática</td><td data-l="2 · Personalidad">Masiva, juvenil</td><td data-l="3 · Logotipo">Monograma manuscrito rojo</td><td data-l="4 · Color">B/N + rojo reservado a logo/oferta</td><td data-l="5 · Tipografía">HM Sans / Ampersand propias*</td><td data-l="6 · Sistema">Radio 0; la foto manda</td><td data-l="7 · Foto">Campaña + grilla</td><td data-l="8 · Packaging">n/v</td><td data-l="9 · Digital">Monocromo</td><td data-l="10 · Confianza">Escala global</td><td data-l="11 · Recompra">Oferta en rojo como imán</td></tr>
+        <tr><td class="brand" data-l="Marca">Lefties</td><td data-l="1 · Posicionamiento">Familiar democrático Inditex</td><td data-l="2 · Personalidad">Friendly, familiar</td><td data-l="3 · Logotipo">Mayúsculas sans sobria (2025)</td><td data-l="4 · Color">n/v</td><td data-l="5 · Tipografía">Sans (Córdova Canillas)</td><td data-l="6 · Sistema">Digital Store</td><td data-l="7 · Foto">Real Women</td><td data-l="8 · Packaging">n/v</td><td data-l="9 · Digital">Reserva y recoge</td><td data-l="10 · Confianza">Respaldo Inditex</td><td data-l="11 · Recompra">Expansión lifestyle / hogar</td></tr>
+        <tr><td class="brand" data-l="Marca">C&amp;A</td><td data-l="1 · Posicionamiento">Accesible, gente real (MX: Alfar)</td><td data-l="2 · Personalidad">Cercana, inclusiva</td><td data-l="3 · Logotipo">Sin óvalo, negro (2020)</td><td data-l="4 · Color">Negro / blanco</td><td data-l="5 · Tipografía">n/v</td><td data-l="6 · Sistema">Minimalista reciente</td><td data-l="7 · Foto">n/v</td><td data-l="8 · Packaging">n/v</td><td data-l="9 · Digital">E-commerce + 96 tiendas MX</td><td data-l="10 · Confianza">Ritual de las papas; crédito propio</td><td data-l="11 · Recompra">Ritual de tienda memorable</td></tr>
+        <tr><td class="brand" data-l="Marca">Old Navy</td><td data-l="1 · Posicionamiento">Básicos familiares EE. UU.</td><td data-l="2 · Personalidad">Alegre, americana</td><td data-l="3 · Logotipo">Óvalo navy badge / wordmark</td><td data-l="4 · Color">Navy + blanco</td><td data-l="5 · Tipografía">Sans condensada gruesa custom</td><td data-l="6 · Sistema">Badge-etiqueta</td><td data-l="7 · Foto">Campaña colorida</td><td data-l="8 · Packaging">Bolsa con badge</td><td data-l="9 · Digital">n/v</td><td data-l="10 · Confianza">Reconocimiento del badge</td><td data-l="11 · Recompra">Aniversario / throwback</td></tr>
+        <tr><td class="brand" data-l="Marca">Primark</td><td data-l="1 · Posicionamiento">Valor extremo</td><td data-l="2 · Personalidad">Juguetona, masiva</td><td data-l="3 · Logotipo">Capitales espaciadas azul (refresh 2024)</td><td data-l="4 · Color">Azul firma</td><td data-l="5 · Tipografía">Primark Basis custom</td><td data-l="6 · Sistema"><b>«The Portal»</b> (marco-p)</td><td data-l="7 · Foto">Campaña estacional</td><td data-l="8 · Packaging">Bolsa con wordmark</td><td data-l="9 · Digital">Refresh digital-first</td><td data-l="10 · Confianza">Precio extremo claro</td><td data-l="11 · Recompra">Novedad estacional constante</td></tr>
+        <tr><td class="brand" data-l="Marca">SSENSE (C)</td><td data-l="1 · Posicionamiento">Editorial-commerce</td><td data-l="2 · Personalidad">Galería / revista</td><td data-l="3 · Logotipo">Grotesca pequeña en mayúsculas</td><td data-l="4 · Color">Blanco/negro; rojo solo en oferta</td><td data-l="5 · Tipografía">Grotesca + serif editorial</td><td data-l="6 · Sistema">Contenido dentro del grid</td><td data-l="7 · Foto">Editorial en movimiento</td><td data-l="8 · Packaging">n/v</td><td data-l="9 · Digital">Descubrimiento editorial</td><td data-l="10 · Confianza">Curaduría nombrada</td><td data-l="11 · Recompra">Edits estacionales</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ SATURADOS ============ -->
+<section id="saturados">
+  <div class="sec-head"><span class="sec-num">07</span><h2>Códigos visuales saturados</h2></div>
+  <p class="sec-sub">Lo que toda la categoría ya usa y por tanto ya no diferencia. Entrar a Fase 2 con cualquiera de estos como eje sería invisible — o peor, contraproducente para una marca que no quiere sentirse ecológica, vintage ni de lujo.</p>
+  <div class="numlist" style="margin-top:1.2rem">
+    <div class="numitem"><span class="big">S1</span><h3>Verde / beige / kraft + hoja y discurso eco</h3><p>Es el uniforme por defecto de la segunda mano: ThredUp lo usa suavizado, Vopero lo centra, MUJI lo extrema. Además de saturado, contradice la dirección buscada.</p></div>
+    <div class="numitem"><span class="big">S2</span><h3>Wordmark sans en minúsculas redondeadas «amable de app»</h3><p>Lo usan decenas de marketplaces. Comunica «app», nada más — y desaparece como avatar.</p></div>
+    <div class="numitem"><span class="big">S3</span><h3>Foto desordenada de bazar y estética vintage</h3><p>Tipografías retro — Cooper Black, la del Depop original de 2012 —, filtros cálidos y collage de tianguis. Satura y ancla en «usado = viejo».</p></div>
+    <div class="numitem"><span class="big">S4</span><h3>Blanco/negro editorial de lujo</h3><p>Zara, Vestiaire, SSENSE. Saturado <b>y</b> equivocado para precio accesible: promete lujo y encarece la percepción del ticket.</p></div>
+    <div class="numitem"><span class="big">S5</span><h3>«Preloved / segunda vida» como claim principal</h3><p>Lo usan Vestiaire («second life»), Vopero y Depop («Buy preloved»). Ya es genérico de categoría: decirlo no posiciona a nadie.</p></div>
+    <div class="numitem"><span class="big">S6</span><h3>Porcentaje gigante de descuento sin referencia verificable</h3><p>ThredUp sostiene su «hasta 90%» con <i>estimated retail</i> sistemático. Sin ese respaldo, en Marketplace se lee como gancho poco creíble.</p></div>
+    <div class="numitem"><span class="big">S7</span><h3>Corazón de favoritos + retícula infinita sin curaduría</h3><p>Todas las plataformas lo tienen. Sin edits o drops nombrados, el catálogo se vuelve ruido y nadie regresa.</p></div>
+  </div>
+</section>
+
+<!-- ============ OPORTUNIDADES ============ -->
+<section id="oportunidades">
+  <div class="sec-head"><span class="sec-num">08</span><h2>Oportunidades de diferenciación</h2></div>
+  <p class="sec-sub">Ocho huecos concretos que la matriz deja libres para una tienda de segunda mano en CDMX que vende por catálogo propio y Marketplace, con consignación de terceros. Son la materia prima de los tres territorios de la Fase 2.</p>
+  <div class="opps" style="margin-top:1.6rem">
+    <div class="opp"><span class="tag">Oportunidad 1</span><h3>Foto «de tienda», no «de vendedora»</h3><p>Como ThredUp, Troquer y Vopero — consignación gestionada —, fotografiar todo con <b>una sola plantilla</b>: mismo fondo claro cálido (ni blanco quirúrgico de Zara ni kraft eco), mismo orden de 5 fotos: frente, espalda, puesta o en gancho con escala, detalle de tela/etiqueta de talla, y el defecto si existe. En Marketplace, donde la competencia sube fotos de cuarto oscuro, una retícula idéntica se reconoce en el feed <b>sin leer el logo</b>.</p></div>
+    <div class="opp"><span class="tag">Oportunidad 2</span><h3>Ficha de confianza en formato fijo, desde la primera imagen</h3><p>Estado con <b>4 grados definidos por escrito</b> (ej.: Nuevo con etiqueta / Como nuevo / Muy bueno / Bueno con detalle señalado), medidas en centímetros — no solo la talla de la etiqueta — y el defecto fotografiado. Es el vocabulario cerrado de Vestiaire y The RealReal, pero en lenguaje retail accesible y en español mexicano.</p></div>
+    <div class="opp"><span class="tag">Oportunidad 3</span><h3>Precio total y precio de referencia honestos, upfront</h3><p>Precio final + «precio en tienda: $X» <b>solo cuando sea verificable</b> (etiqueta o catálogo de la marca original). Diferencia directa frente a GoTrendier, donde el total se descubre al pagar (protección + envío). Aquí la transparencia es el código de marca.</p></div>
+    <div class="opp"><span class="tag">Oportunidad 4</span><h3>Un color comercial propio, fuera del mapa saturado</h3><p>Evitar: verde eco, beige, borgoña de Poshmark, rojo de Depop/H&amp;M/Uniqlo, azul de Primark/Old Navy, B/N de Zara. El territorio libre en la matriz es un <b>color señal de oferta, cálido y digital</b> — tipo etiqueta de precio: amarillo señal / naranja comercial — usado como Uniqlo y H&amp;M usan el suyo: <b>racionado</b>, solo en precio, sello de estado, sticker de drop y avatar. Debe validarse con prueba de legibilidad en miniatura de Marketplace antes de adoptarlo (lección Primark 2024: diseñar primero para avatar/feed). <i>Esta misma página usa ese principio como demostración.</i></p></div>
+    <div class="opp"><span class="tag">Oportunidad 5</span><h3>Un «device» de etiqueta como logo secundario</h3><p>Un badge rectangular tipo etiqueta de precio / ticket — inspiración: el óvalo-etiqueta de Old Navy, el cuadrado-sello de Uniqlo — que funcione como avatar, sticker sobre la foto («REVISADO ✓»), sello en el empaque y marca de agua discreta. <b>Ninguna referente mexicana accesible posee hoy un recurso así de simple.</b></p></div>
+    <div class="opp"><span class="tag">Oportunidad 6</span><h3>Drops con nombre y día fijo, no catálogo infinito</h3><p>Un «drop» semanal a escala local: 30–50 piezas cada semana, el mismo día a la misma hora, numeradas y con cuenta atrás en Marketplace y en el catálogo. Crea la cita que ThredUp hace diaria y Poshmark hace con eventos — y resuelve el problema de la pieza única: si se acabó, se acabó, y se comunica.</p></div>
+    <div class="opp"><span class="tag">Oportunidad 7</span><h3>Doble confianza local que las apps no pueden copiar</h3><p>Punto de entrega seguro en CDMX nombrado en cada ficha, entrega con revisión en persona y una <b>política de cambio en 48 h escrita</b> — en la línea de las ventanas de Vinted (2 días) y GoTrendier (48 h), pero propia y en español claro. En Marketplace, donde la desconfianza es el freno nº 1, eso es identidad, no solo servicio.</p></div>
+    <div class="opp"><span class="tag">Oportunidad 8</span><h3>La consignación, visible como contenido</h3><p>«De quién era / por qué se va / cómo lo revisamos» en 3 líneas por pieza destacada, y <b>tabla pública de porcentajes</b> para consignantes, como la de Troquer. Las consignantes comparten su propia prenda: se convierten en el canal de recomendación más creíble de la tienda.</p></div>
+  </div>
+</section>
+
+<!-- ============ TENDENCIAS ============ -->
+<section id="tendencias">
+  <div class="sec-head"><span class="sec-num">09</span><h2>Tendencias relevantes</h2></div>
+  <div class="stats">
+    <div class="stat"><span class="v">5×</span><p>La reventa en línea crece 5 veces más rápido que el retail de ropa en EE. UU. Segunda mano +14% en 2024; en línea +23%. <span class="src">ThredUp Resale Report 2025 / GlobalData</span></p></div>
+    <div class="stat"><span class="v">$367 mil MDD</span><p>Tamaño estimado del mercado global de reventa rumbo a 2029. <span class="src">ThredUp Resale Report 2025 / GlobalData</span></p></div>
+    <div class="stat"><span class="v">48%</span><p>De los consumidores dice que la personalización, la búsqueda y el descubrimiento mejorados hacen que comprar usado sea tan fácil como comprar nuevo. <span class="src">ThredUp Resale Report 2025</span></p></div>
+    <div class="stat"><span class="v">3 de 4</span><p>Consumidores ya participan en la segunda mano: es el argumento central del rebrand de ThredUp 2025. La normalización es total.</p></div>
+    <div class="stat"><span class="v">30% / 60%</span><p>En México: 30% de las mexicanas ya vende ropa que no usa y 60% considera el valor de reventa al comprar nuevo. <span class="src">Informe GoTrendier 2026 (índice)</span></p></div>
+    <div class="stat"><span class="v">6 de 10</span><p>Compras históricas de GoTrendier en México son de CDMX: el mercado local no es un nicho, es el centro. <span class="src">Informe GoTrendier 2026 (índice)</span></p></div>
+  </div>
+  <ul class="trend-list">
+    <li><b>IA + descubrimiento como expectativa, no novedad.</b>Daily Edit, Trend Report y búsqueda por imagen — Vinted y ThredUp ya la ofrecen en su home, verificado en vivo — pasan de diferenciador a estándar esperado.</li>
+    <li><b>Comercio social y en vivo dentro de la reventa.</b>Posh Shows, Creator Closets de ThredUp (en vivo) y las pasarelas comprables de eBay en Fashion Week.</li>
+    <li><b>El retail accesible se eleva visualmente sin subir el precio.</b>Lefties a mayúsculas sobrias + hogar (2025), refresh digital-first de Primark (2024), C&amp;A sin óvalo (2020).</li>
+    <li><b>El crédito en quincenas como código mexicano.</b>Kueski Pay visible en la ficha de GoTrendier; el crédito propio fue históricamente central en C&amp;A México. Para ticket accesible, el medio de pago <i>es</i> parte de la identidad comercial.</li>
+  </ul>
+</section>
+
+<!-- ============ RECURSOS ============ -->
+<section id="recursos">
+  <div class="sec-head"><span class="sec-num">10</span><h2>Recursos: aprovechar y evitar</h2></div>
+  <div class="two" style="margin-top:1.2rem">
+    <div class="rtable">
+      <h3 class="good">Aprovechables</h3>
+      <ul>
+        <li><b>1 color de acento racionado, solo a precio / oferta / sello</b><span>Reconocimiento instantáneo en el feed sin pintar todo; barato de producir.</span><br><span class="from">De: Uniqlo · H&amp;M</span></li>
+        <li><b>Ficha única con estado cerrado + medidas + defecto</b><span>Reduce preguntas, devoluciones y desconfianza en Marketplace.</span><br><span class="from">De: Vestiaire · ThredUp · Vinted</span></li>
+        <li><b>Drop semanal nombrado y acotado</b><span>Crea hábito y urgencia real — pieza única — sin gritar «oferta» todo el mes.</span><br><span class="from">De: ThredUp Daily Edit · Depop by style/price</span></li>
+        <li><b>Badge-etiqueta como avatar / sticker / sello</b><span>Funciona en miniatura, en el empaque y sobre la foto; identidad sin depender del nombre.</span><br><span class="from">De: Old Navy · Uniqlo</span></li>
+        <li><b>Proceso de revisión nombrado y fotografiado</b><span>La confianza se vuelve contenido y se puede imprimir en una tarjeta en el paquete.</span><br><span class="from">De: The RealReal · Troquer</span></li>
+        <li><b>Saldo / crédito interno consignante → compradora</b><span>La consignante se vuelve clienta y embajadora: recompra estructural.</span><br><span class="from">De: Troquer · GoTrendier · Vopero</span></li>
+        <li><b>Ritual propio, barato y repetible, en el paquete</b><span>Tarjeta, sticker de estado y presentación consistente cuestan poco y se fotografían y comparten.</span><br><span class="from">De: C&amp;A (las papas, como ritual de tienda)</span></li>
+        <li><b>Contenido útil dentro de la retícula de producto</b><span>Guía de tallas y medidas con la misma plantilla que una ficha: descubrimiento sin parecer un blog separado.</span><br><span class="from">De: SSENSE</span></li>
+      </ul>
+    </div>
+    <div class="rtable">
+      <h3>A evitar</h3>
+      <ul>
+        <li><b>Verde / beige / kraft, hojas y «salva el planeta» como eje</b><span>Saturado, y contradice la dirección: la marca no debe sentirse ecológica.</span></li>
+        <li><b>Estética vintage/retro, serif de lujo, B/N editorial distante</b><span>Ancla en «viejo» o promete lujo; aleja del retail accesible y encarece la percepción del precio.</span></li>
+        <li><b>Fotos de cada consignante sin estandarizar (modelo GoTrendier C2C)</b><span>Es exactamente el desorden que una tienda con consignación gestionada puede superar.</span></li>
+        <li><b>Wordmark genérico en minúsculas redondeadas, sin <i>device</i></b><span>Invisible entre apps; no sobrevive como avatar de Marketplace.</span></li>
+        <li><b>Descuentos en % sin referencia verificable y urgencia falsa permanente</b><span>En un canal con fama de fraude, destruye la confianza que sostiene la consignación.</span></li>
+        <li><b>Copiar el borgoña / rojo / azul / teal de un referente concreto</b><span>Confusión directa en el feed con Poshmark, Depop, Primark o Vinted.</span></li>
+        <li><b>Packaging elaborado «de boutique»</b><span>Costo inviable por pieza única y señal de lujo equivocada. Basta empaque limpio, uniforme y con sello de revisado.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTEXTO Y LÍMITES ============ -->
+<section id="contexto">
+  <div class="sec-head"><span class="sec-num">11</span><h2>Contexto del negocio y límites</h2></div>
+  <div class="two">
+    <div class="ctx">
+      <h3>Decisiones operativas ya tomadas (no son identidad)</h3>
+      <p style="margin:.2rem 0 0; font-size:.9rem; color:var(--ink2)">Definidas por el fundador en la ronda anterior; la Fase 2 debe construir sobre ellas sin que condicionen la dirección creativa:</p>
+      <ul>
+        <li><b>QR de WhatsApp medible:</b> cada escaneo debe contarse (ruta puente propia con medición, como ya opera en otros sitios de la casa).</li>
+        <li><b>Entrega hoy en persona</b> (metro CDMX); envíos como evolución prevista.</li>
+        <li><b>Consignación tipo Troquer:</b> la pieza se deja, se valúa aquí, se envía el detalle de precios estimados de venta y se paga al primer mes (garantía). <b>El % que retiene la tienda no está definido</b>: ningún texto público llevará porcentaje hasta fijarlo.</li>
+        <li><b>Recomendación = compartir</b> (artículos, catálogo y página), no calificar. La página «La Tiendita» de Facebook pasará a llamarse El Cuarto de al Lado.</li>
+        <li><b>Incentivo principal:</b> descuento en % sobre una categoría a elegir; el % depende de la categoría (tabla pendiente).</li>
+        <li><b>Bolsa:</b> plástica translúcida con asas. Impresión «económica y bien pensada», sin aire orgánico ni premium. Presupuesto de arranque: <b>máximo $300 MXN</b> para bolsas, stickers y materiales.</li>
+        <li><b>Catálogo vivo:</b> <a href="https://allado.customerhouse.mx" target="_blank" rel="noopener">allado.customerhouse.mx</a>, espejo del inventario que hoy se vende por Facebook Marketplace.</li>
+      </ul>
+    </div>
+    <div class="ctx">
+      <h3>Lo que esta investigación NO pudo verificar</h3>
+      <ul>
+        <li>Los hex oficiales, las fuentes corporativas y los manuales de marca de la mayoría de las marcas <b>no son públicos</b>: los hex citados son mediciones de terceros y deben confirmarse con assets oficiales antes de cualquier uso productivo.</li>
+        <li>Packaging de Depop, Poshmark, Troquer, GoTrendier y Lefties: <b>no verificado</b>; se omitió o se marcó en cada ficha.</li>
+        <li>Logotipo, paleta y tipografía de GoTrendier, Troquer y Vopero: <b>no verificados</b> en fuentes de identidad (GoTrendier además bloqueó la verificación en vivo con Cloudflare).</li>
+        <li>Discrepancia entre agregadores sobre la forma actual del wordmark de Poshmark (ver su ficha).</li>
+        <li>Comisiones y tarifas (GoTrendier 18% + $19; protección $12; tabla de Troquer) <b>cambian con frecuencia</b>: verificar en la ayuda oficial vigente antes de tomar decisiones comerciales.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="next">
+    <h3>Siguiente paso · Fase 2</h3>
+    <p>Con este mapa, la Fase 2 construirá <b>tres territorios creativos realmente distintos</b> para El Cuarto de al Lado — no tres variantes de color — y cerrará con una recomendación. Las restricciones de partida ya están fijadas por esta fase:</p>
+    <ol>
+      <li>Nada de puertas, casas, habitaciones ni marcos arquitectónicos como símbolo.</li>
+      <li>Nada de verde eco, beige/kraft, vintage, ni blanco/negro de lujo.</li>
+      <li>Nada de copiar el color firma de un referente (rojo, borgoña, azul, teal).</li>
+      <li>Diseñar primero para la miniatura de Marketplace: avatar, feed y sticker.</li>
+      <li>La ficha de confianza y el drop semanal son sistema, no adorno.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ FUENTES ============ -->
+<section id="fuentes">
+  <div class="sec-head"><span class="sec-num">12</span><h2>Fuentes</h2></div>
+  <p class="sec-sub">Consultadas el 18 de diciembre de 2026. Verificación en vivo: Vinted, Depop y ThredUp. El resto proviene del índice web, citado en cada ficha.</p>
+  <div class="fuentes" style="margin-top:1.2rem">
+    <p><b>Reventa · sitios y casos</b>
+      <a href="https://www.vinted.es/" target="_blank" rel="noopener">vinted.es</a> ·
+      <a href="https://www.depop.com/" target="_blank" rel="noopener">depop.com</a> ·
+      <a href="https://www.thredup.com/" target="_blank" rel="noopener">thredup.com</a> ·
+      <a href="https://newsroom.thredup.com/news/thredup-releases-new-brand-identity" target="_blank" rel="noopener">ThredUp Newsroom: nueva identidad</a> ·
+      <a href="https://newsroom.thredup.com/news/thredup-13th-resale-report" target="_blank" rel="noopener">ThredUp Resale Report</a> ·
+      <a href="https://www.adweek.com/commerce/thredup-rebrands-for-the-ai-powered-era-of-thrifting/" target="_blank" rel="noopener">Adweek: el rebrand de ThredUp</a> ·
+      <a href="https://www.designweek.co.uk/issues/24-30-july-2017/online-shop-depop-rebrands-take-fck-attitude/" target="_blank" rel="noopener">Design Week: rebrand de Depop</a> ·
+      <a href="https://www.ellenmacarthurfoundation.org/circular-examples/vinted" target="_blank" rel="noopener">Ellen MacArthur Foundation: Vinted</a>
+    </p>
+    <p><b>Reventa · México y Latam</b>
+      <a href="https://play.google.com/store/apps/details?id=mx.trendier&hl=es_US" target="_blank" rel="noopener">GoTrendier en Google Play</a> ·
+      <a href="https://app.gotrendier.mx/p/paquete-2-sacos-y-1-blusa-40856453?flow=feed" target="_blank" rel="noopener">Ficha oficial GoTrendier</a> ·
+      <a href="https://www.tiendanube.com/blog/gotrendier-mexico/" target="_blank" rel="noopener">Tiendanube: GoTrendier México</a> ·
+      <a href="https://edomexaldia.com/mas-de-243-mil-mexicanas-construyen-una-economia-de-mas-de-22-millones-de-dolares-desde-sus-closets/" target="_blank" rel="noopener">Edomex al Día: informe GoTrendier</a> ·
+      <a href="https://notiportada.com/notas/troquer-consignar-bolsa-de-lujo-cuanto-recibe-la-duena" target="_blank" rel="noopener">NotiPortada: consignar en Troquer</a> ·
+      <a href="https://emprendedoresnews.com/emprendedores/la-moda-se-uberiza-con-troquer.html" target="_blank" rel="noopener">Emprendedores News: Troquer</a> ·
+      <a href="https://contxto.com/es/startups-es/vopero-revoluciona-mercado-de-reventa-en-latinoamerica/" target="_blank" rel="noopener">Contxto: Vopero</a>
+    </p>
+    <p><b>Reventa · lujo y plataformas</b>
+      <a href="https://support.poshmark.com/s/topic/0TO1I000000kLaCWAU/programs-and-events?language=en_US" target="_blank" rel="noopener">Poshmark: programas y eventos</a> ·
+      <a href="https://www.prnewswire.co.uk/news-releases/long-live-fashion-vestiaire-collective-relaunches-with-a-daring-new-look-at-future-friendly-fashion-828449500.html" target="_blank" rel="noopener">PR Newswire: Vestiaire, Long Live Fashion</a> ·
+      <a href="https://www.marketing-interactive.com/vestiaire-collective-launches-new-global-rebranding-campaign-highlighting-modern-luxury-vibe" target="_blank" rel="noopener">Marketing-Interactive: rebrand de Vestiaire</a> ·
+      <a href="https://resources.therealreal.com/should-you-trust-buying-pre-owned-luxury-online/" target="_blank" rel="noopener">The RealReal Resources</a> ·
+      <a href="https://designtaxi.com/news/427261/eBay-Rolls-Out-Playbook-Showcasing-Its-Evolved-Brand-System-Evo/" target="_blank" rel="noopener">DesignTaxi: eBay Evo</a> ·
+      <a href="https://www.ebayinc.com/stories/news/ebay-and-cond%C3%A9-nast-announce-partnership-to-elevate-pre-loved-fashion/" target="_blank" rel="noopener">eBay Inc. × Condé Nast</a>
+    </p>
+    <p><b>Retail accesible</b>
+      <a href="https://brandkit.pro/brand/uniqlo/" target="_blank" rel="noopener">Brandkit: Uniqlo</a> ·
+      <a href="https://www.thegraphicdesignschool.co/design-history/kashiwa-sato/" target="_blank" rel="noopener">TGDS: Kashiwa Sato</a> ·
+      <a href="https://www.fastcompany.com/3049774/muji-is-not-a-trend-how-design-fuels-mujis-growth" target="_blank" rel="noopener">Fast Company: MUJI</a> ·
+      <a href="https://www.dezeen.com/2019/02/04/zara-logo-controversial-rebrand-baron-baron/" target="_blank" rel="noopener">Dezeen: logo de Zara</a> ·
+      <a href="https://www.fastcompany.com/90298669/zaras-new-logo-may-be-the-future-of-branding-love-it-or-hate-it" target="_blank" rel="noopener">Fast Company: logo de Zara</a> ·
+      <a href="https://brandkit.pro/brand/hm/" target="_blank" rel="noopener">Brandkit: H&amp;M</a> ·
+      <a href="https://fashionunited.es/noticias/retail/lefties-cambia-de-logo-y-entra-en-hogar/2025052745975" target="_blank" rel="noopener">FashionUnited: Lefties</a> ·
+      <a href="https://www.merca20.com/ca-pasa-por-un-rebranding-esta-es-la-nueva-imagen-de-la-marca/" target="_blank" rel="noopener">Merca2.0: rebranding C&amp;A</a> ·
+      <a href="https://expansion.mx/mercadotecnia/2026/12/08/c-a-regresa-las-papas-a-sus-tiendas?_amp=true" target="_blank" rel="noopener">Expansión: las papas de C&amp;A</a> ·
+      <a href="https://logoheritage.com/old-navy-logo/" target="_blank" rel="noopener">LogoHeritage: Old Navy</a> ·
+      <a href="https://www.retailgazette.co.uk/blog/2024/05/primark-brand-identity/" target="_blank" rel="noopener">Retail Gazette: identidad Primark</a> ·
+      <a href="https://www.marketingweek.com/primark-growth-brand-refresh/" target="_blank" rel="noopener">Marketing Week: refresh de Primark</a> ·
+      <a href="https://www.creativeboom.com/news/primark-reveals-new-brand-look/" target="_blank" rel="noopener">Creative Boom: Primark</a> ·
+      <a href="https://designbycurio.com/learn/ssense-editorial-ecommerce-2003" target="_blank" rel="noopener">DesignByCurio: SSENSE</a>
+    </p>
+    <p><b>Mediciones de identidad (terceros)</b>
+      <a href="https://brandfetch.com/depop.com" target="_blank" rel="noopener">Brandfetch: Depop</a> ·
+      <a href="https://brandfetch.com/poshmark.com" target="_blank" rel="noopener">Brandfetch: Poshmark</a> ·
+      <a href="http://brandfetch.com/vestiairecollective.com" target="_blank" rel="noopener">Brandfetch: Vestiaire</a> ·
+      <a href="https://1000logos.net/poshmark-logo/" target="_blank" rel="noopener">1000Logos: Poshmark</a> ·
+      <a href="https://en.wikipedia.org/wiki/Vinted" target="_blank" rel="noopener">Wikipedia: Vinted</a>
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span><b>El Cuarto de al Lado</b> · Fase 1 — Benchmarking · Replanteamiento de identidad</span>
+  <span>Investigación: 18 de diciembre de 2026 · La Fase 2 (territorios creativos) se construye sobre este informe.</span>
+</footer>
+
+<script>
+  (function(){
+    var buttons = document.querySelectorAll('.filters button');
+    var cards = document.querySelectorAll('#cards-reventa .card, #cards-retail .card, #descubrimiento .card');
+    function apply(filter){
+      buttons.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-filter') === filter ? 'true' : 'false'); });
+      cards.forEach(function(c){
+        var g = c.getAttribute('data-group');
+        c.hidden = !(filter === 'all' || filter === g);
+      });
+      ['cards-reventa','cards-retail'].forEach(function(id){
+        var wrap = document.getElementById(id);
+        if(!wrap) return;
+        var anyVisible = false;
+        wrap.querySelectorAll('.card').forEach(function(c){ if(!c.hidden) anyVisible = true; });
+        var section = wrap.closest('section');
+        if(section && !section.querySelector('.filters')) section.style.display = anyVisible ? '' : 'none';
+      });
+      var desc = document.getElementById('descubrimiento');
+      if(desc){
+        var anyD = false;
+        desc.querySelectorAll('.card').forEach(function(c){ if(!c.hidden) anyD = true; });
+        desc.style.display = anyD ? '' : 'none';
+      }
+    }
+    buttons.forEach(function(b){
+      b.addEventListener('click', function(){ apply(b.getAttribute('data-filter')); });
+    });
+  })();
+</script>
+</body>
+</html>

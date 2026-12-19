@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Territorios creativos — El Cuarto de al Lado (Fase 2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Anton&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f4f4f1; --paper:#ffffff; --ink:#141416; --ink2:#3c3c40; --mut:#6d6d72;
+    --line:#dddcd6; --line2:#c9c8c1;
+    --shell-accent:#141416;
+    --radius:14px;
+    /* Territorio 1 */
+    --t1-signal:#ffc800; --t1-ink:#141414; --t1-paper:#f2f2ee; --t1-grey:#d9d9d1;
+    /* Territorio 2 */
+    --t2-signal:#4a12e8; --t2-lima:#d9f24f; --t2-ink:#171321;
+    /* Territorio 3 */
+    --t3-signal:#ff2e7e; --t3-ink:#221a26; --t3-mist:#e9e6ef;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#101012; --paper:#1a1a1e; --ink:#f2f2ee; --ink2:#d6d6d0; --mut:#a3a3ab; --line:#2e2e33; --line2:#3d3d44; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:16px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  button,[role="button"],summary{min-height:2.25rem}
+  a{color:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{line-height:1.08;margin:0}
+  p{margin:0}
+  .mono{font-family:"IBM Plex Mono",monospace}
+
+  /* ---------- Nav ---------- */
+  .topnav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topnav .wrap{display:flex;align-items:center;gap:8px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+  .topnav .brand{font-weight:800;font-size:.86rem;letter-spacing:.01em;margin-right:auto;display:flex;align-items:center;gap:9px}
+  .topnav .brand .dot{width:11px;height:11px;background:var(--ink);display:inline-block}
+  .topnav a.navlink{text-decoration:none;font-size:.84rem;font-weight:600;color:var(--ink2);padding:9px 12px;border-radius:999px;border:1px solid transparent}
+  .topnav a.navlink:hover{border-color:var(--line2)}
+  .topnav a.navlink.active{background:var(--ink);color:var(--bg)}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:56px 0 10px}
+  .hero .fase{display:inline-block;font-size:.8rem;font-weight:700;border:1.5px solid var(--ink);padding:6px 13px;border-radius:999px;margin-bottom:22px}
+  .hero h1{font-size:clamp(2.5rem,7.2vw,4.9rem);font-weight:900;letter-spacing:-.025em;max-width:14ch}
+  .hero h1 em{font-family:"Newsreader",serif;font-style:italic;font-weight:500;letter-spacing:-.01em}
+  .hero .lede{margin-top:22px;font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--ink2);max-width:62ch}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .hero .meta span{font-size:.82rem;font-weight:600;border:1px solid var(--line2);background:var(--paper);padding:8px 13px;border-radius:999px}
+  .hero-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:38px 0 8px}
+  .hero-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-decoration:none;display:block}
+  .hero-card:hover{border-color:var(--ink)}
+  .hero-card .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--mut)}
+  .hero-card h3{font-size:1.28rem;font-weight:800;margin:8px 0 6px}
+  .hero-card p{font-size:.9rem;color:var(--ink2)}
+  .hero-card .go{margin-top:14px;font-size:.84rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+  /* ---------- Sections shell ---------- */
+  section.block{padding:52px 0 6px}
+  .sec-head{margin-bottom:24px}
+  .sec-head h2{font-size:clamp(1.7rem,4.4vw,2.5rem);font-weight:850;letter-spacing:-.02em}
+  .sec-head p{margin-top:10px;color:var(--ink2);max-width:68ch}
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .card h3{font-size:1.05rem;font-weight:800;margin-bottom:12px}
+  .card ul{margin:0;padding-left:18px}
+  .card li{margin-bottom:8px;color:var(--ink2);font-size:.94rem}
+  .card li strong{color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:.8rem;font-weight:600;border:1px solid var(--line2);border-radius:999px;padding:7px 12px;background:var(--paper)}
+  .chip.ban{border-color:var(--ink);text-decoration:line-through;text-decoration-thickness:1.5px}
+  .note{font-size:.88rem;color:var(--mut);margin-top:14px}
+
+  /* ---------- Territory ---------- */
+  .terr{margin-top:64px;border:1px solid var(--line2);border-radius:20px;overflow:hidden;background:var(--paper)}
+  .terr-head{padding:34px 30px 28px}
+  .terr-head .trow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+  .terr-head .tnum{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;border:1.5px solid currentColor;padding:5px 11px;border-radius:999px}
+  .terr-head .tcat{font-size:.84rem;font-weight:700;opacity:.75}
+  .terr-head h2{font-size:clamp(2rem,5.6vw,3.4rem);font-weight:900;letter-spacing:-.02em}
+  .terr-head .concept{margin-top:12px;font-size:clamp(1.02rem,2.3vw,1.22rem);max-width:56ch}
+  .terr-body{padding:6px 30px 32px}
+  .defgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+  .def{border:1px solid var(--line);border-radius:12px;padding:18px}
+  .def.full{grid-column:1/-1}
+  .def .lab{font-size:.74rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;opacity:.62;margin-bottom:8px}
+  .def p,.def li{font-size:.94rem;color:var(--ink2)}
+  .def p strong,.def li strong{color:var(--ink)}
+  .def ul{margin:0;padding-left:17px}
+  .def li{margin-bottom:6px}
+  .decl{font-size:1.06rem !important;color:var(--ink) !important;font-weight:600;line-height:1.45}
+  .traits{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+  .traits span{font-size:.8rem;font-weight:700;border:1.5px solid currentColor;border-radius:999px;padding:5px 11px}
+  .noes{margin-top:10px;font-size:.88rem;color:var(--ink2)}
+  .noes strong{color:var(--ink)}
+
+  .subhead{margin:30px 0 14px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .subhead h3{font-size:1.3rem;font-weight:850;letter-spacing:-.01em}
+  .subhead span{font-size:.86rem;color:var(--mut)}
+
+  /* Logo stage */
+  .logostage{border-radius:14px;padding:34px 26px;display:flex;flex-direction:column;gap:26px}
+  .logostage .lock{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-end;justify-content:space-between}
+  .logostage .smallrow{display:flex;gap:18px;align-items:center;flex-wrap:wrap;border-top:1px dashed color-mix(in srgb,currentColor 35%,transparent);padding-top:18px}
+  .avatar{border-radius:22%;display:flex;align-items:center;justify-content:center;font-weight:900;text-align:center;line-height:1.05;flex:none}
+  .logocap{font-size:.8rem;opacity:.72;max-width:44ch}
+
+  /* Palette */
+  .palette{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .swatch{border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;background:var(--paper);text-align:left;padding:0;font:inherit;width:100%}
+  .swatch .fill{height:74px}
+  .swatch .info{padding:10px 12px}
+  .swatch .nm{font-weight:800;font-size:.88rem;color:var(--ink)}
+  .swatch .hx{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--mut)}
+  .swatch .use{font-size:.78rem;color:var(--ink2);margin-top:3px}
+  .typerow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .typebox{border:1px solid var(--line);border-radius:12px;padding:18px;overflow:hidden}
+  .typebox .lab{font-size:.74rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;opacity:.62;margin-bottom:10px}
+  .typebox .spec{line-height:1.15}
+  .typebox p{font-size:.9rem;color:var(--ink2);margin-top:10px}
+
+  /* Photo + resources */
+  .photorow{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+  .photoframe{border-radius:12px;padding:20px;position:relative;overflow:hidden}
+  .photoframe .seq{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .photoframe .seq span{font-size:.72rem;font-weight:700;border:1.5px solid currentColor;border-radius:6px;padding:4px 8px}
+  .reslist{border:1px solid var(--line);border-radius:12px;padding:18px}
+  .reslist .lab{font-size:.74rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;opacity:.62;margin-bottom:10px}
+  .reslist ul{margin:0;padding-left:17px}
+  .reslist li{font-size:.92rem;color:var(--ink2);margin-bottom:7px}
+  .reslist li strong{color:var(--ink)}
+
+  /* Applications */
+  .apps{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+  .browser{border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:#fff;color:#141414}
+  .browser .bar{display:flex;gap:6px;align-items:center;padding:9px 12px;border-bottom:1px solid #e4e4e0;background:#f6f6f3}
+  .browser .bar i{width:9px;height:9px;border-radius:50%;background:#cfcfc9;display:block}
+  .browser .bar .url{font-family:"IBM Plex Mono",monospace;font-size:.68rem;color:#777;margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .browser .view{padding:16px}
+  .appnote{border:1px solid var(--line);border-radius:12px;padding:18px}
+  .appnote .lab{font-size:.74rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;opacity:.62;margin-bottom:10px}
+  .appnote ul{margin:0;padding-left:17px}
+  .appnote li{font-size:.92rem;color:var(--ink2);margin-bottom:7px}
+  .appnote li strong{color:var(--ink)}
+
+  /* Bag mock */
+  .bagzone{border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+  .bag{width:172px;flex:none;margin:0 auto}
+  .bag .handles{display:flex;justify-content:space-between;padding:0 26px}
+  .bag .handles i{display:block;width:26px;height:30px;border:3px solid rgba(120,120,120,.55);border-bottom:none;border-radius:20px 20px 0 0;background:transparent}
+  .bag .body{border:2px solid rgba(120,120,120,.5);border-radius:6px 6px 12px 12px;background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(235,238,240,.62));padding:16px 13px 14px;min-height:208px;box-shadow:inset 0 0 24px rgba(160,170,180,.25)}
+  @media (prefers-color-scheme: dark){ .bag .body{background:linear-gradient(160deg,rgba(60,62,68,.9),rgba(40,42,48,.7))} }
+  .bag .qr{width:52px;height:52px;background:#fff;border:2px solid #141414;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);padding:4px;gap:1.5px;margin-top:10px}
+  .bag .qr i{background:#141414;display:block}
+  .bag .qr i.o{background:transparent}
+  .tag{display:inline-block;border-radius:6px;padding:9px 12px;font-size:.74rem;font-weight:700;line-height:1.35;max-width:200px}
+
+  /* Comms */
+  .comms{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .comm{border:1px solid var(--line);border-radius:12px;padding:18px}
+  .comm .lab{font-size:.74rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;opacity:.62;margin-bottom:10px}
+  .comm .bubble{border-radius:12px;padding:13px 15px;font-size:.93rem;line-height:1.5}
+  .comm p.after{font-size:.86rem;color:var(--mut);margin-top:10px}
+
+  /* Pros / cons */
+  .proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .pc{border-radius:12px;padding:19px;border:1px solid var(--line)}
+  .pc h4{margin:0 0 10px;font-size:.95rem;font-weight:850}
+  .pc ul{margin:0;padding-left:17px}
+  .pc li{font-size:.92rem;color:var(--ink2);margin-bottom:7px}
+  .pc li strong{color:var(--ink)}
+  .costline{margin-top:14px;border:1.5px dashed var(--line2);border-radius:12px;padding:14px 18px;font-size:.9rem;color:var(--ink2)}
+  .costline strong{color:var(--ink)}
+
+  /* ===== Territory themes ===== */
+  /* T1 */
+  .t1 .terr-head{background:var(--t1-paper);color:var(--t1-ink);border-bottom:2px solid var(--t1-ink)}
+  .t1 .logo-main{font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;line-height:.98;letter-spacing:-.015em;font-size:clamp(1.9rem,5.4vw,3rem)}
+  .t1 .logo-main .thin{font-weight:500}
+  .t1 .logo-main .y{background:var(--t1-signal);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .t1 .avatar{background:var(--t1-signal);color:var(--t1-ink);width:74px;height:74px;font-size:.8rem;border:2px solid var(--t1-ink)}
+  .t1 .logostage{background:var(--t1-paper);color:var(--t1-ink);border:1.5px solid var(--t1-ink)}
+  .t1 .serif{font-family:"Newsreader",serif}
+  /* T2 */
+  .t2 .terr-head{background:var(--t2-signal);color:#fff;border-bottom:2px solid var(--t2-ink)}
+  .t2 .terr-head .tcat{opacity:.85}
+  .t2 .logo-main{font-family:"Anton",sans-serif;text-transform:uppercase;line-height:.95;letter-spacing:.005em;font-size:clamp(2.2rem,6.4vw,3.6rem)}
+  .t2 .logo-main .lima{background:var(--t2-lima);color:var(--t2-ink);padding:0 .14em;display:inline-block;transform:rotate(-2deg)}
+  .t2 .avatar{background:#fff;color:var(--t2-signal);width:74px;height:74px;font-size:.78rem;border:3px solid var(--t2-ink);font-family:"Anton",sans-serif;letter-spacing:.02em}
+  .t2 .logostage{background:var(--t2-signal);color:#fff}
+  .t2 .anton{font-family:"Anton",sans-serif}
+  /* T3 */
+  .t3 .terr-head{background:var(--t3-mist);color:var(--t3-ink);border-bottom:2px solid var(--t3-ink)}
+  .t3 .logo-main{font-weight:700;line-height:1.02;letter-spacing:-.02em;font-size:clamp(1.9rem,5.4vw,3rem);text-transform:lowercase}
+  .t3 .logo-main em{font-family:"Newsreader",serif;font-style:italic;font-weight:500;color:var(--t3-signal)}
+  .t3 .avatar{background:var(--t3-signal);color:#fff;width:74px;height:74px;font-size:.72rem;border-radius:50%;border:2px dashed #fff;outline:2px solid var(--t3-signal)}
+  .t3 .logostage{background:var(--t3-mist);color:var(--t3-ink);border:1.5px solid var(--t3-ink)}
+  .t3 .serifit{font-family:"Newsreader",serif;font-style:italic}
+
+  /* Comparison */
+  .cmp{display:grid;gap:12px}
+  .cmp-row{display:grid;grid-template-columns:170px 1fr 1fr 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+  .cmp-row>div{padding:15px 16px;font-size:.9rem;color:var(--ink2);border-left:1px solid var(--line)}
+  .cmp-row>div:first-child{border-left:none;font-weight:800;color:var(--ink);background:var(--bg)}
+  .cmp-row.head>div{font-weight:850;color:var(--ink);font-size:.95rem}
+  .cmp-row.head>div:first-child{background:var(--paper)}
+  .dots{letter-spacing:.18em;font-size:.8rem;color:var(--ink)}
+  .closing{background:var(--ink);color:var(--bg);border-radius:18px;padding:30px;margin-top:56px}
+  .closing h2{font-size:clamp(1.5rem,4vw,2.1rem);font-weight:850;letter-spacing:-.015em}
+  .closing p{margin-top:12px;opacity:.85;max-width:66ch}
+  .closing .steps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+  .closing .step{border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);border-radius:12px;padding:16px}
+  .closing .step strong{display:block;margin-bottom:5px}
+  .closing .step span{font-size:.9rem;opacity:.8}
+  footer{padding:38px 0 30px;color:var(--mut);font-size:.84rem}
+  footer a{color:var(--ink2)}
+  #toast{position:fixed;left:50%;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);font-size:.85rem;font-weight:700;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:820px){
+    .hero-grid,.cols2,.defgrid,.typerow,.photorow,.apps,.comms,.proscons,.closing .steps{grid-template-columns:1fr}
+    .terr-head,.terr-body{padding-left:18px;padding-right:18px}
+    .cmp-row{grid-template-columns:1fr}
+    .cmp-row>div{border-left:none;border-top:1px solid var(--line)}
+    .cmp-row>div:first-child{border-top:none}
+    .cmp-row.head{display:none}
+    .cmp-row>div::before{content:attr(data-t);display:block;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin-bottom:4px}
+    .cmp-row>div:first-child::before{content:"Criterio"}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} #toast{transition:none} }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span>El Cuarto de al Lado</span>
+    <a class="navlink" href="#fundamentos">Fundamentos</a>
+    <a class="navlink" href="#t1">1 · La Ficha</a>
+    <a class="navlink" href="#t2">2 · El Precio Manda</a>
+    <a class="navlink" href="#t3">3 · La Selección</a>
+    <a class="navlink" href="#comparativa">Comparativa</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="fase">Fase 2 de 4 · Territorios creativos</span>
+    <h1>Tres tiendas <em>distintas</em> con el mismo nombre</h1>
+    <p class="lede">Esta entrega presenta tres rutas estratégicas y visuales para replantear El Cuarto de al Lado desde cero: no son tres versiones de una misma idea con otro color, son tres negocios con personalidad, sistema gráfico y forma de vender diferentes. La recomendación de una ruta es la Fase 3 y la lámina base es la Fase 4: aquí todavía no se elige, se comparan caminos completos.</p>
+    <div class="meta">
+      <span>Marca independiente: sin heredar identidad de ninguna otra marca del portafolio</span>
+      <span>Retail contemporáneo: la segunda mano es el modelo, no la estética</span>
+      <span>Todo el copy público en español</span>
+    </div>
+    <div class="hero-grid">
+      <a class="hero-card" href="#t1">
+        <span class="num">TERRITORIO 01</span>
+        <h3>La Ficha</h3>
+        <p>Retail editorial. La confianza se construye con información: misma foto, misma ficha, precio total desde el inicio.</p>
+        <span class="go">Ver territorio →</span>
+      </a>
+      <a class="hero-card" href="#t2">
+        <span class="num">TERRITORIO 02</span>
+        <h3>El Precio Manda</h3>
+        <p>Comercio dinámico. El precio es el protagonista gráfico: se ve desde el feed, se entiende en dos segundos y se mueve cada semana.</p>
+        <span class="go">Ver territorio →</span>
+      </a>
+      <a class="hero-card" href="#t3">
+        <span class="num">TERRITORIO 03</span>
+        <h3>La Selección</h3>
+        <p>Tienda curada contemporánea. No se vende todo lo que llega: cada lanzamiento tiene tema, criterio y piezas con historia breve.</p>
+        <span class="go">Ver territorio →</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="block" id="fundamentos">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>El punto de partida que comparten los tres</h2>
+      <p>Los tres territorios nacen de los hallazgos del benchmarking de la Fase 1 (17 marcas de reventa y retail accesible, verificadas con fuentes) y respetan las mismas decisiones de negocio ya tomadas. Lo que cambia es la estrategia, no las reglas.</p>
+    </div>
+    <div class="cols2">
+      <div class="card">
+        <h3>Códigos saturados: lo que ya no diferencia a nadie</h3>
+        <ul>
+          <li><strong>Verde, beige y kraft «eco»</strong> con hojas y discurso de reciclaje: es el uniforme por defecto de la segunda mano y contradice el territorio comercial buscado.</li>
+          <li><strong>Estética vintage y de bazar</strong>: tipografías retro, filtros cálidos y collage de tianguis. Ancla la marca en «usado = viejo».</li>
+          <li><strong>Blanco y negro de lujo</strong> (Zara, Vestiaire Collective): saturado y equivocado para un ticket accesible; promete lujo que la tienda no debe prometer.</li>
+          <li><strong>«Preloved» y «segunda vida» como frase central</strong>: ya es genérico de la categoría, lo usan las referentes grandes.</li>
+          <li><strong>Wordmarks de aplicación ya tomados</strong>: el verde azulado de Vinted, el rojo de Depop, el borgoña de Poshmark y el azul de Primark están ocupados en el feed.</li>
+          <li><strong>Porcentajes gigantes sin referencia verificable</strong>: sin precio de tienda comprobable detrás, se leen como gancho poco creíble.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>El hueco en CDMX que los tres aprovechan, cada uno a su manera</h3>
+        <ul>
+          <li><strong>Foto propia estandarizada tipo retail</strong>: en GoTrendier cada vendedora fotografía como puede; una tienda que fotografía todo con una sola plantilla se reconoce en el feed sin leer el nombre.</li>
+          <li><strong>Ficha fija de estado, medidas y defecto</strong>: vocabulario cerrado de estado, medidas en centímetros y defecto fotografiado, como hacen las plataformas serias de consignación.</li>
+          <li><strong>Precio total desde el inicio</strong>: sin sorpresas al pagar; el precio de referencia solo se publica cuando es verificable.</li>
+          <li><strong>Un color señal de oferta, racionado</strong> y fuera de los colores ya tomados: como Uniqlo y H&amp;M, que reservan su rojo casi solo para el logo y la oferta.</li>
+          <li><strong>Lanzamiento semanal con nombre y día fijo</strong>: la lección de la edición diaria de ThredUp, a escala local. La pieza es única: si se fue, se fue.</li>
+          <li><strong>Confianza local</strong>: entrega en persona en CDMX y revisión al momento de entregar, algo que ninguna aplicación nacional puede copiar.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cols2" style="margin-top:14px">
+      <div class="card">
+        <h3>Prohibido en esta fase, y cumplido en los tres territorios</h3>
+        <div class="chips">
+          <span class="chip ban">Casita de píxeles 5 × 5</span>
+          <span class="chip ban">Puertas entreabiertas</span>
+          <span class="chip ban">Casas y habitaciones como símbolo</span>
+          <span class="chip ban">Marcos arquitectónicos</span>
+          <span class="chip ban">Ladrillo #A34A24 como herencia</span>
+          <span class="chip ban">Crema #EFE7D0 como herencia</span>
+          <span class="chip ban">Estética artesanal</span>
+          <span class="chip ban">Estética vintage o de reciclaje</span>
+          <span class="chip ban">Lujo inaccesible</span>
+        </div>
+        <p class="note">Ningún logotipo de esta entrega representa el nombre de forma literal. Los tres parten de códigos de retail: la ficha, la etiqueta de precio y el sello de selección.</p>
+      </div>
+      <div class="card">
+        <h3>Decisiones de negocio que las tres aplicaciones respetan</h3>
+        <ul>
+          <li><strong>QR de WhatsApp medible</strong>: pasa por una redirección propia del sitio, que cuenta cada escaneo antes de abrir la conversación.</li>
+          <li><strong>Consignación tipo Troquer</strong>: la tienda valúa la pieza, manda al dueño el detalle de precios estimados de venta y paga al primer mes. Ningún texto publica porcentaje: no está definido.</li>
+          <li><strong>Incentivo principal</strong>: descuento en porcentaje sobre una categoría a elegir por el cliente; el porcentaje depende de la categoría y se define por ruta en la Fase 3.</li>
+          <li><strong>Bolsa de entrega</strong>: plástica translúcida con asas, con impresión económica y bien pensada, en una sola tinta por territorio.</li>
+          <li><strong>Presupuesto de arranque máximo: $300 MXN</strong> para bolsas, stickers y etiquetas. Cada territorio declara cómo cabe en ese tope.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TERRITORIO 1 ================= -->
+<div class="wrap">
+<article class="terr t1" id="t1">
+  <div class="terr-head">
+    <div class="trow"><span class="tnum">TERRITORIO 01</span><span class="tcat">Retail editorial · sistema de catálogo</span></div>
+    <h2>La Ficha</h2>
+    <p class="concept"><strong>Concepto central:</strong> la confianza no se promete, se formatea. Cada pieza se presenta exactamente igual que la anterior — misma foto, misma ficha, mismo orden — hasta que el formato mismo se vuelve la marca.</p>
+  </div>
+  <div class="terr-body">
+    <div class="defgrid">
+      <div class="def full">
+        <div class="lab">Posicionamiento</div>
+        <p class="decl">«La tienda de segunda mano que se lee como catálogo de tienda nueva: cada pieza fotografiada por nosotros, medida, revisada y con su precio total desde la primera foto.»</p>
+        <p style="margin-top:10px">Resuelve el problema número uno de comprar usado en Marketplace: adivinar. Frente a vendedores con fotos oscuras y descripciones vagas, esta ruta gana por <strong>legibilidad</strong>: el cliente decide rápido porque no le falta ningún dato. Para el consignante, la promesa es la misma ficha: su pieza se presenta con el mismo cuidado que una prenda nueva en aparador.</p>
+      </div>
+      <div class="def">
+        <div class="lab">Personalidad</div>
+        <div class="traits"><span>Precisa</span><span>Serena</span><span>Directa</span><span>Con criterio</span></div>
+        <p class="noes"><strong>Tono:</strong> frases cortas, datos primero, cero adornos. El humor, si aparece, es seco y mínimo. <strong>No es:</strong> ni fría de lujo ni cálida de bazar; es la seguridad tranquila de una ficha bien llenada.</p>
+      </div>
+      <div class="def">
+        <div class="lab">Referencias de benchmarking</div>
+        <ul>
+          <li><strong>Uniqlo</strong> — retícula modular estricta y un solo color de acento racionado durante casi 20 años.</li>
+          <li><strong>ThredUp</strong> — la plataforma, no la vendedora, fija estado y medidas; su edición diaria crea el hábito de volver.</li>
+          <li><strong>SSENSE</strong> — contenido útil dentro de la misma retícula del producto, con la misma plantilla que una ficha.</li>
+          <li><strong>Vinted</strong> — ficha uniforme y ventana clara de 2 días para reportar un problema.</li>
+        </ul>
+      </div>
+      <div class="def full">
+        <div class="lab">Dirección de arte</div>
+        <p>Editorial y silenciosa: mucho aire, líneas finas de retícula, números grandes y una sola señal de color. La fotografía aporta el color de las prendas; la gráfica casi no. Todo se compone en columnas como una página de catálogo impreso, y esa disciplina se mantiene igual en el sitio, en Marketplace y en la bolsa. La marca se reconoce por el <strong>orden</strong>, no por un símbolo.</p>
+      </div>
+    </div>
+
+    <div class="subhead"><h3>Logotipo</h3><span>Propuesta: wordmark editorial + ficha como distintivo</span></div>
+    <div class="logostage">
+      <div class="lock">
+        <div class="logo-main"><span class="thin">El cuarto</span><br/>de <span class="y">al lado</span></div>
+        <div style="max-width:300px">
+          <p style="font-weight:700">Sin símbolo dibujado.</p>
+          <p class="logocap" style="margin-top:6px">El distintivo es el rectángulo amarillo de la ficha: aparece tras el nombre, como precio en la etiqueta y como sello de estado sobre la foto. En tamaño pequeño funciona el bloque «AL LADO» solo.</p>
+        </div>
+      </div>
+      <div class="smallrow">
+        <div class="avatar">AL<br/>LADO</div>
+        <p class="logocap">Avatar para Marketplace y WhatsApp: el bloque amarillo con la tinta encima. Se lee a 32 píxeles y no se parece a ningún wordmark de aplicación de la categoría.</p>
+      </div>
+    </div>
+
+    <div class="subhead"><h3>Paleta cromática</h3><span>Toca un color para copiar su código</span></div>
+    <div class="palette">
+      <button class="swatch" data-hex="#FFC800"><span class="fill" style="background:#FFC800"></span><span class="info"><span class="nm">Amarillo señal</span><br/><span class="hx">#FFC800</span><span class="use" style="display:block">Solo precio, sello de estado, lanzamiento semanal y avatar. Nunca fondos grandes.</span></span></button>
+      <button class="swatch" data-hex="#141414"><span class="fill" style="background:#141414"></span><span class="info"><span class="nm">Tinta</span><br/><span class="hx">#141414</span><span class="use" style="display:block">Texto, logotipo y líneas de retícula.</span></span></button>
+      <button class="swatch" data-hex="#F2F2EE"><span class="fill" style="background:#F2F2EE"></span><span class="info"><span class="nm">Papel frío</span><br/><span class="hx">#F2F2EE</span><span class="use" style="display:block">Fondo de foto y de sitio. Gris claro neutro, deliberadamente distinto del crema heredado.</span></span></button>
+      <button class="swatch" data-hex="#FFFFFF"><span class="fill" style="background:#FFFFFF;border-bottom:1px solid #e2e2dc"></span><span class="info"><span class="nm">Blanco ficha</span><br/><span class="hx">#FFFFFF</span><span class="use" style="display:block">Fichas, etiquetas y tarjetas.</span></span></button>
+      <button class="swatch" data-hex="#8A8F8A"><span class="fill" style="background:#8A8F8A"></span><span class="info"><span class="nm">Gris dato</span><br/><span class="hx">#8A8F8A</span><span class="use" style="display:block">Medidas, notas y datos secundarios en tipografía mono.</span></span></button>
+    </div>
+
+    <div class="subhead"><h3>Sistema tipográfico</h3><span>Editorial para leer, grotesca para operar</span></div>
+    <div class="typerow">
+      <div class="typebox">
+        <div class="lab">Titulares · Newsreader (serif editorial)</div>
+        <div class="spec serif" style="font-size:2rem;font-weight:500">Lo nuevo de esta semana, medido y revisado</div>
+        <p>La serif aporta el aire de catálogo editorial sin caer en el blanco y negro de lujo: aquí siempre convive con el amarillo señal y con datos en mono.</p>
+      </div>
+      <div class="typebox">
+        <div class="lab">Fichas y datos · Archivo + IBM Plex Mono</div>
+        <div class="spec" style="font-size:1.35rem;font-weight:800">Blusa de lino · Talla M · $289</div>
+        <p class="mono" style="margin-top:8px;font-size:.86rem;color:var(--ink2)">PECHO 52 CM · LARGO 64 CM · ESTADO: MUY BUENO</p>
+        <p>Archivo pone nombres y precios; la mono pone medidas, número de pieza y estado. Esa combinación es el acento reconocible de la ruta.</p>
+      </div>
+    </div>
+
+    <div class="subhead"><h3>Estilo fotográfico y recursos gráficos</h3><span>La foto de tienda, no de vendedora</span></div>
+    <div class="photorow">
+      <div class="photoframe" style="background:var(--t1-paper);color:var(--t1-ink);border:1.5px solid var(--t1-ink)">
+        <svg width="120" height="104" viewBox="0 0 120 104" role="img" aria-label="Ilustración esquemática de una prenda sobre fondo uniforme" style="display:block">
+          <path d="M38 14 L14 30 L24 48 L34 42 L34 92 L86 92 L86 42 L96 48 L106 30 L82 14 C78 24 68 28 60 28 C52 28 42 24 38 14 Z" fill="#fff" stroke="#141414" stroke-width="2.5"/>
+          <circle cx="88" cy="70" r="10" fill="none" stroke="#FFC800" stroke-width="4"/>
+        </svg>
+        <p style="font-weight:700;margin-top:10px">Fondo papel frío idéntico, luz pareja, prenda al centro.</p>
+        <p style="font-size:.9rem;opacity:.8">Cinco fotos siempre en el mismo orden. El defecto, cuando existe, va en la última foto con un círculo amarillo: se señala, no se esconde.</p>
+        <div class="seq"><span>1 · FRENTE</span><span>2 · ESPALDA</span><span>3 · PUESTA / ESCALA</span><span>4 · DETALLE</span><span>5 · DEFECTO, SI HAY</span></div>
+      </div>
+      <div class="reslist">
+        <div class="lab">Recursos gráficos propios</div>
+        <ul>
+          <li><strong>Numeración continua:</strong> cada pieza lleva número («Pieza 023») en la foto, la ficha y la etiqueta. Lo que se vende, se retira con su número.</li>
+          <li><strong>Sellos de estado rectangulares</strong> en amarillo: Nuevo con etiqueta / Como nuevo / Muy bueno / Bueno, con el detalle señalado.</li>
+          <li><strong>Líneas de retícula</strong> finas que ordenan sitio, publicaciones y la cara impresa de la bolsa.</li>
+          <li><strong>Índice por categoría</strong> con conteo real: «Ropa de mujer · 34 piezas».</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="subhead"><h3>Aplicación en sitio web</h3><span>El catálogo como índice que se hojea</span></div>
+    <div class="apps">
+      <div class="browser">
+        <div class="bar"><i></i><i></i><i></i><span class="url">allado.customerhouse.mx</span></div>
+        <div class="view">
+          <p class="serif" style="font-family:'Newsreader',serif;font-size:1.3rem;font-weight:500">Edición del jueves · 38 piezas nuevas</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+            <div style="border:1.5px solid #141414;padding:10px">
+              <div style="background:#f2f2ee;height:64px;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:#8a8f8a" class="mono">FOTO 1 / 5</div>
+              <p style="font-weight:800;font-size:.86rem;margin-top:8px">Blusa de lino · M</p>
+              <p class="mono" style="font-size:.68rem;color:#8a8f8a">PIEZA 023 · MUY BUENO</p>
+              <p style="margin-top:4px"><span style="background:#FFC800;font-weight:800;padding:1px 6px">$289</span> <span style="font-size:.76rem;color:#777">en tienda: $599</span></p>
+            </div>
+            <div style="border:1.5px solid #141414;padding:10px">
+              <div style="background:#f2f2ee;height:64px;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:#8a8f8a" class="mono">FOTO 1 / 5</div>
+              <p style="font-weight:800;font-size:.86rem;margin-top:8px">Mochila de piel · Única</p>
+              <p class="mono" style="font-size:.68rem;color:#8a8f8a">PIEZA 024 · COMO NUEVO</p>
+              <p style="margin-top:4px"><span style="background:#FFC800;font-weight:800;padding:1px 6px">$449</span></p>
+            </div>
+          </div>
+          <p style="font-size:.78rem;color:#666;margin-top:12px">Cada ficha abre con estado, medidas en cm, defecto si lo hay y precio total. Sin sorpresas al pagar.</p>
+        </div>
+      </div>
+      <div class="appnote">
+        <div class="lab">Cómo se aplica</div>
+        <ul>
+          <li><strong>Portada = la edición vigente</strong>, con fecha y número de piezas. Lo vendido sale de la retícula y queda en «Ya se fueron», con su precio: prueba pública de que la tienda sí vende.</li>
+          <li><strong>La ficha es idéntica en el sitio y en Marketplace</strong>: misma foto 1, mismo orden de datos. Quien vio una, reconoce la otra.</li>
+          <li><strong>Contenido útil dentro de la retícula</strong> (lección SSENSE): una tarjeta de «Cómo leer el estado de una pieza» ocupa un lugar de la misma cuadrícula.</li>
+          <li><strong>Consigna en lenguaje de ficha</strong>: «Trae tus piezas. Las fotografiamos, las medimos y te mandamos el detalle de precios estimados antes de publicar.»</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="subhead"><h3>Aplicación en bolsas y etiquetas</h3><span>La bolsa es una ficha que se carga</span></div>
+    <div class="bagzone">
+      <div class="bag" aria-hidden="true">
+        <div class="handles"><i></i><i></i></div>
+        <div class="body">
+          <p style="font-weight:800;text-transform:uppercase;font-size:.82rem;line-height:1.1;color:#141414">El cuarto<br/>de <span style="background:#FFC800;padding:0 3px">al lado</span></p>
+          <p class="mono" style="font-size:.6rem;color:#555;margin-top:8px">ESTADO REVISADO ✓<br/>MEDIDAS EN LA FICHA<br/>PRECIO TOTAL, SIN SORPRESAS</p>
+          <div class="qr"><i></i><i class="o"></i><i></i><i></i><i class="o"></i><i class="o"></i><i></i><i class="o"></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i></i><i class="o"></i><i></i><i></i><i class="o"></i><i></i><i class="o"></i><i class="o"></i><i></i><i></i><i class="o"></i><i></i></div>
+          <p style="font-size:.58rem;font-weight:700;color:#141414;margin-top:5px">ESCANEA Y ENTRA AL CATÁLOGO</p>
+        </div>
+      </div>
+      <div style="flex:1;min-width:250px">
+        <span class="tag" style="background:#FFC800;color:#141414;border:1.5px solid #141414">ETIQUETA · Pieza 023 — Muy bueno<br/><span style="font-weight:500">Detalle: botón de repuesto cosido por dentro.</span></span>
+        <ul style="margin:14px 0 0;padding-left:17px;font-size:.92rem;color:var(--ink2)">
+          <li><strong>Impresión a una tinta (negro) + un toque amarillo</strong> sobre la bolsa translúcida: la cara principal repite la retícula de la ficha.</li>
+          <li><strong>Dos QR máximo:</strong> catálogo (con parámetros de origen «bolsa») y WhatsApp por la redirección medible propia. El de WhatsApp lleva la invitación al incentivo: descuento en porcentaje en la categoría que el cliente elija en su siguiente compra.</li>
+          <li><strong>La etiqueta de papel es la ficha en miniatura</strong>: número de pieza, estado y defecto escrito a mano solo si hace falta. Se engrapa, no se pega: cuesta centavos.</li>
+          <li><strong>Cabe en el tope de $300</strong>: bolsa translúcida genérica con impresión sencilla + etiquetas de cartulina blanca impresas en tira.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="subhead"><h3>Ejemplo de comunicación comercial</h3><span>Datos primero, siempre</span></div>
+    <div class="comms">
+      <div class="comm">
+        <div class="lab">Publicación en Marketplace</div>
+        <div class="bubble" style="background:var(--t1-paper);color:var(--t1-ink)">
+          <strong>Pieza 023 · Blusa de lino, talla M — $289</strong><br/>
+          Estado: muy bueno. Pecho 52 cm, largo 64 cm. Detalle: ninguno visible; foto 5 con la tela de cerca.<br/>
+          Precio total: $289, sin cargos extra. Entrega en persona en metro de CDMX, la revisas al entregar.<br/>
+          En tienda costaba $599 (precio de etiqueta, foto 4). Si se vende, esta publicación se retira.
+        </div>
+        <p class="after">La publicación se lee como una ficha, no como un anuncio: quien compra ya trae todas las respuestas.</p>
+      </div>
+      <div class="comm">
+        <div class="lab">WhatsApp, después de la entrega</div>
+        <div class="bubble" style="background:#e7f6e3;color:#17351a">
+          Gracias por tu compra. Tu pieza quedó registrada con el número 023.<br/>
+          El jueves entra la siguiente edición al catálogo. Si quieres, te aviso antes de publicarla: allado.customerhouse.mx<br/>
+          ¿Tienes algo guardado que ya no usas? Lo fotografiamos y lo vendemos por ti: tú solo lo entregas.
+        </div>
+        <p class="after">Tres acciones en un mensaje: volver, enterarse antes y consignar. Sin porcentajes ni promesas que aún no existen.</p>
+      </div>
+    </div>
+
+    <div class="proscons">
+      <div class="pc" style="background:var(--t1-paper);color:var(--t1-ink)">
+        <h4>Ventajas</h4>
+        <ul>
+          <li><strong>La ruta de mayor confianza</strong>: ataca directamente la fricción de la segunda mano con información verificable.</li>
+          <li><strong>La más barata de operar</strong>: el sistema es una plantilla; no depende de campañas ni de diseño nuevo cada semana.</li>
+          <li><strong>Escala sin romperse</strong>: la pieza 500 se presenta igual que la 023; sirve igual para ropa, objetos y muebles.</li>
+          <li><strong>Diferenciación durable</strong>: copiar un formato exige copiar la disciplina completa, no solo un color.</li>
+        </ul>
+      </div>
+      <div class="pc">
+        <h4>Desventajas y riesgos</h4>
+        <ul>
+          <li><strong>Riesgo de frialdad</strong>: si el copy se descuida, puede leerse como inventario de oficina y no como tienda.</li>
+          <li><strong>Exige disciplina fotográfica total</strong>: una sola foto fuera de plantilla rompe el efecto en el feed.</li>
+          <li><strong>Atrae por utilidad, no por impulso</strong>: el descubrimiento emocional es más débil que en las otras dos rutas; depende del lanzamiento semanal para generar emoción.</li>
+          <li><strong>El amarillo señal es exigente</strong>: mal racionado, se convierte en fondo de remate y pierde el efecto.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="costline"><strong>Arranque dentro de los $300 MXN:</strong> bolsa translúcida con impresión a 1–2 tintas en tiraje corto, etiquetas de cartulina en tira y un sello amarillo de estado. Sin stickers adicionales: la etiqueta-ficha hace ese trabajo.</div>
+  </div>
+</article>
+</div>
+
+<!-- ================= TERRITORIO 2 ================= -->
+<div class="wrap">
+<article class="terr t2" id="t2">
+  <div class="terr-head">
+    <div class="trow"><span class="tnum">TERRITORIO 02</span><span class="tcat">Comercio dinámico · cultura de la oportunidad</span></div>
+    <h2>El Precio Manda</h2>
+    <p class="concept"><strong>Concepto central:</strong> en el feed nadie lee marcas, lee precios. Esta ruta pone el precio al frente — grande, claro y con referencia honesta — y convierte la rotación semanal en un evento: entra mercancía, se anuncia con nombre y día, y lo que se fue, se fue.</p>
+  </div>
+  <div class="terr-body">
+    <div class="defgrid">
+      <div class="def full">
+        <div class="lab">Posicionamiento</div>
+        <p class="decl">«La tienda de oportunidades de la semana: precios que se entienden en dos segundos, piezas únicas que no esperan y novedades cada jueves a la misma hora.»</p>
+        <p style="margin-top:10px">Apunta al comprador práctico que ya caza en Marketplace y en GoTrendier, pero le quita el trabajo sucio: aquí no hay que regatear para saber el precio real ni preguntar «¿sigue disponible?» veinte veces. Para el consignante, la promesa es velocidad: su pieza entra a un lanzamiento con público esperando, no a un catálogo que nadie visita.</p>
+      </div>
+      <div class="def">
+        <div class="lab">Personalidad</div>
+        <div class="traits"><span>Despierta</span><span>Directa</span><span>Con chispa</span><span>Cero solemnidad</span></div>
+        <p class="noes"><strong>Tono:</strong> frases de anuncio, verbos de acción, urgencia solo cuando es real (la pieza es única y eso se dice una vez). <strong>No es:</strong> ni gritona de tianguis ni falsa urgencia permanente; si todo está «en oferta» siempre, nada lo está.</p>
+      </div>
+      <div class="def">
+        <div class="lab">Referencias de benchmarking</div>
+        <ul>
+          <li><strong>Primark</strong> — identidad renovada en 2024 pensando primero en avatar y feed, con un solo color firma que también firma la bolsa.</li>
+          <li><strong>H&amp;M</strong> — el color de marca reservado al logo y al precio de oferta, casi nunca de fondo: la señal vale porque se raciona.</li>
+          <li><strong>Depop</strong> — descubrimiento por precio cerrado («menos de $…») y por estilo nombrado, no solo por categoría.</li>
+          <li><strong>GoTrendier</strong> — la energía mexicana de la oportunidad («convierte tu clóset en dinero»); esta ruta toma la energía y le suma foto y ficha propias.</li>
+          <li><strong>Old Navy</strong> — el distintivo que funciona como etiqueta de ropa: avatar, sticker y bolsa con la misma pieza gráfica.</li>
+        </ul>
+      </div>
+      <div class="def full">
+        <div class="lab">Dirección de arte</div>
+        <p>Comercial y de alto contraste: tipografía condensada en mayúsculas, precios más grandes que los nombres de producto, bloques de violeta que cortan el feed como una etiqueta de remate bien hecho. Nada de textura, nada de nostalgia: superficies planas, sombra dura en la foto y stickers de precio como lenguaje. Es la ruta que más se parece a una tienda de moda accesible en temporada de rebajas — todo el año, pero con la urgencia real de la pieza única.</p>
+      </div>
+    </div>
+
+    <div class="subhead"><h3>Logotipo</h3><span>Propuesta: wordmark condensado + etiqueta de precio como distintivo</span></div>
+    <div class="logostage">
+      <div class="lock">
+        <div class="logo-main">El cuarto<br/>de <span class="lima">al lado</span></div>
+        <div style="max-width:300px">
+          <p style="font-weight:700">La etiqueta es el logo cuando el nombre sobra.</p>
+          <p class="logocap" style="margin-top:6px;color:#fff;opacity:.85">El bloque lima inclinado −2° se despega del wordmark y vive solo: como avatar, como sticker de precio sobre la foto y como sello en la bolsa. Es un gesto de retail (la etiqueta que se pega), no un símbolo del nombre.</p>
+        </div>
+      </div>
+      <div class="smallrow" style="border-top-color:rgba(255,255,255,.4)">
+        <div class="avatar">AL<br/>LADO</div>
+        <p class="logocap" style="color:#fff;opacity:.85">Avatar pensado primero para la miniatura de Marketplace (la lección del rediseño de Primark): tres golpes de lectura — violeta, lima, condensada — antes de leer una sola palabra.</p>
+      </div>
+    </div>
+
+    <div class="subhead"><h3>Paleta cromática</h3><span>Toca un color para copiar su código</span></div>
+    <div class="palette">
+      <button class="swatch" data-hex="#4A12E8"><span class="fill" style="background:#4A12E8"></span><span class="info"><span class="nm">Violeta señal</span><br/><span class="hx">#4A12E8</span><span class="use" style="display:block">Color firma: bloques de lanzamiento, distintivo, bolsa. Fuera del mapa tomado (ni verde azulado, ni rojo, ni borgoña, ni azul de cadena).</span></span></button>
+      <button class="swatch" data-hex="#D9F24F"><span class="fill" style="background:#D9F24F"></span><span class="info"><span class="nm">Lima precio</span><br/><span class="hx">#D9F24F</span><span class="use" style="display:block">Solo el precio y la etiqueta del distintivo. Dos apariciones por pieza, máximo.</span></span></button>
+      <button class="swatch" data-hex="#171321"><span class="fill" style="background:#171321"></span><span class="info"><span class="nm">Tinta violeta</span><br/><span class="hx">#171321</span><span class="use" style="display:block">Texto y contornos; da el contraste que el violeta solo no sostiene en texto largo.</span></span></button>
+      <button class="swatch" data-hex="#FFFFFF"><span class="fill" style="background:#FFFFFF;border-bottom:1px solid #e2e2dc"></span><span class="info"><span class="nm">Blanco feed</span><br/><span class="hx">#FFFFFF</span><span class="use" style="display:block">Fondo de foto y de sitio: el violeta y el lima necesitan blanco para explotar en pantalla.</span></span></button>
+    </div>
+
+    <div class="subhead"><h3>Sistema tipográfico</h3><span>Condensada para gritar lo justo, grotesca para explicar</span></div>
+    <div class="typerow">
+      <div class="typebox">
+        <div class="lab">Titulares y precios · Anton (condensada pesada)</div>
+        <div class="spec anton" style="font-size:2.1rem;text-transform:uppercase">Jueves de llegada</div>
+        <div class="spec anton" style="font-size:2.6rem;margin-top:6px">$289 <span style="font-size:1.1rem;text-decoration:line-through;opacity:.55">$599</span></div>
+        <p>Anton pone lanzamientos y precios al tamaño de un cartel de tienda. El precio tachado solo aparece con referencia verificable (etiqueta o catálogo de la marca original).</p>
+      </div>
+      <div class="typebox">
+        <div class="lab">Texto y fichas · Archivo</div>
+        <div class="spec" style="font-size:1.3rem;font-weight:800">Estado: muy bueno · Talla M</div>
+        <p style="margin-top:8px">La explicación va en Archivo, en minúsculas y con calma: la ruta grita el precio y susurra los datos. La ficha fija de estado, medidas y defecto se mantiene completa — la energía no sustituye a la información.</p>
+      </div>
+    </div>
+
+    <div class="subhead"><h3>Estilo fotográfico y recursos gráficos</h3><span>Blanco, sombra dura y la etiqueta dentro de la foto</span></div>
+    <div class="photorow">
+      <div class="photoframe" style="background:#fff;color:var(--t2-ink);border:1.5px solid var(--t2-ink)">
+        <svg width="120" height="104" viewBox="0 0 120 104" role="img" aria-label="Ilustración esquemática de una prenda con etiqueta de precio" style="display:block">
+          <path d="M38 14 L14 30 L24 48 L34 42 L34 92 L86 92 L86 42 L96 48 L106 30 L82 14 C78 24 68 28 60 28 C52 28 42 24 38 14 Z" fill="#f4f1ff" stroke="#171321" stroke-width="2.5"/>
+          <g transform="rotate(-8 92 78)"><rect x="72" y="66" width="42" height="24" fill="#D9F24F" stroke="#171321" stroke-width="2"/><text x="93" y="83" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="12" fill="#171321">$289</text></g>
+        </svg>
+        <p style="font-weight:700;margin-top:10px">Foto sobre blanco con sombra marcada, encuadre cerrado.</p>
+        <p style="font-size:.9rem;opacity:.8">La ropa se muestra puesta en maniquí o en gancho con escala cuando la prenda lo pide; el objeto, en mano. La etiqueta lima con el precio va <em>dentro</em> de la primera foto: el precio se ve aunque la publicación se comparta como imagen sola.</p>
+        <div class="seq"><span>1 · FOTO CON PRECIO</span><span>2 · PUESTA / ESCALA</span><span>3 · DETALLE</span><span>4 · DEFECTO, SI HAY</span><span>5 · REFERENCIA, SI ES VERIFICABLE</span></div>
+      </div>
+      <div class="reslist">
+        <div class="lab">Recursos gráficos propios</div>
+        <ul>
+          <li><strong>Sticker de precio lima</strong> inclinado, siempre en la misma esquina de la foto: el feed se recorre buscando limas.</li>
+          <li><strong>Cintas de estado comercial:</strong> «LLEGÓ HOY», «ÚLTIMA PIEZA», «SE FUE» — la cinta de vendido se publica, no se borra: es la prueba social de la ruta.</li>
+          <li><strong>Bloques violeta de lanzamiento</strong> con el nombre del día: portada del sitio, historia de WhatsApp y primera imagen del álbum semanal dicen lo mismo.</li>
+          <li><strong>Filtros por precio cerrado</strong> («Menos de $199 / $299 / $499») como recurso de descubrimiento, igual que las plataformas que ordenan por bolsillo.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="subhead"><h3>Aplicación en sitio web</h3><span>La portada es el lanzamiento, no el inventario completo</span></div>
+    <div class="apps">
+      <div class="browser">
+        <div class="bar"><i></i><i></i><i></i><span class="url">allado.customerhouse.mx</span></div>
+        <div class="view">
+          <div style="background:#4A12E8;color:#fff;padding:12px 14px">
+            <p class="anton" style="font-family:'Anton',sans-serif;text-transform:uppercase;font-size:1.25rem">Jueves de llegada · 6:00 pm</p>
+            <p style="font-size:.8rem;opacity:.9">38 piezas únicas. Cuando se van, se van.</p>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+            <span style="border:1.5px solid #171321;border-radius:999px;padding:5px 11px;font-size:.76rem;font-weight:700">Menos de $199</span>
+            <span style="border:1.5px solid #171321;border-radius:999px;padding:5px 11px;font-size:.76rem;font-weight:700">Menos de $299</span>
+            <span style="border:1.5px solid #171321;border-radius:999px;padding:5px 11px;font-size:.76rem;font-weight:700">Menos de $499</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+            <div style="border:1.5px solid #171321;padding:10px">
+              <div style="background:#f4f1ff;height:58px;position:relative"><span style="position:absolute;right:6px;bottom:6px;background:#D9F24F;border:1.5px solid #171321;font-weight:800;font-size:.8rem;padding:1px 7px;transform:rotate(-3deg)">$289</span></div>
+              <p style="font-weight:800;font-size:.86rem;margin-top:8px">Blusa de lino · M</p>
+              <p style="font-size:.74rem;color:#666">Muy bueno · Medidas en la ficha</p>
+            </div>
+            <div style="border:1.5px solid #171321;padding:10px;opacity:.65">
+              <div style="background:#f4f1ff;height:58px;position:relative"><span style="position:absolute;left:6px;top:6px;background:#171321;color:#fff;font-weight:800;font-size:.72rem;padding:2px 8px">SE FUE</span></div>
+              <p style="font-weight:800;font-size:.86rem;margin-top:8px">Mochila de piel</p>
+              <p style="font-size:.74rem;color:#666">Se vendió el mismo jueves</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="appnote">
+        <div class="lab">Cómo se aplica</div>
+        <ul>
+          <li><strong>El lanzamiento semanal manda:</strong> «Jueves de Llegada», a hora fija, con conteo de piezas. Entre lanzamientos, el sitio empuja lo que queda y anuncia el siguiente.</li>
+          <li><strong>Lo vendido se queda visible unas semanas</strong> con su cinta «SE FUE» y su precio: convierte el catálogo en evidencia de rotación.</li>
+          <li><strong>Consigna con lenguaje de velocidad:</strong> «Tu pieza puede entrar al Jueves de Llegada. La valuamos, te mandamos el detalle de precios estimados y la vendemos por ti.» Pago al primer mes, sin porcentaje publicado.</li>
+          <li><strong>El incentivo vive en la portada:</strong> quien llega por la bolsa activa su descuento en porcentaje en la categoría que elija para el siguiente lanzamiento.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="subhead"><h3>Aplicación en bolsas y etiquetas</h3><span>La bolsa como anuncio que camina por el metro</span></div>
+    <div class="bagzone">
+      <div class="bag" aria-hidden="true">
+        <div class="handles"><i></i><i></i></div>
+        <div class="body">
+          <p class="anton" style="font-family:'Anton',sans-serif;text-transform:uppercase;font-size:.95rem;line-height:1.05;color:#171321">El cuarto de <span style="background:#D9F24F;padding:0 4px">al lado</span></p>
+          <p style="font-size:.62rem;font-weight:800;color:#4A12E8;margin-top:8px;letter-spacing:.04em">CADA JUEVES LLEGA MERCANCÍA.<br/>LO QUE SE FUE, SE FUE.</p>
+          <div class="qr"><i></i><i></i><i class="o"></i><i></i><i></i><i class="o"></i><i></i><i></i><i class="o"></i><i></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i></i><i class="o"></i><i></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i></i><i class="o"></i></div>
+          <p style="font-size:.58rem;font-weight:800;color:#171321;margin-top:5px">WHATSAPP DIRECTO · ESCANEA Y PREGUNTA</p>
+        </div>
+      </div>
+      <div style="flex:1;min-width:250px">
+        <span class="tag" style="background:#4A12E8;color:#fff">STICKER-ETIQUETA · LLEGÓ HOY<br/><span style="font-weight:500">Precio, estado y medidas: en la ficha del catálogo.</span></span>
+        <ul style="margin:14px 0 0;padding-left:17px;font-size:.92rem;color:var(--ink2)">
+          <li><strong>Impresión a una tinta violeta</strong> sobre la bolsa translúcida: el violeta se lee a tres metros, que es la distancia a la que la bolsa trabaja en la calle y el metro.</li>
+          <li><strong>El sticker-etiqueta lima cierra la bolsa</strong> y repite el gesto de la foto: mismo color, misma inclinación. Al despegarlo se lee el incentivo (descuento en porcentaje en una categoría a elegir).</li>
+          <li><strong>Dos QR máximo:</strong> WhatsApp por la redirección medible (el grande, es la acción de esta ruta) y catálogo con origen «bolsa».</li>
+          <li><strong>Cabe en el tope de $300</strong>: una sola tinta y un solo sticker por entrega; la cinta «SE FUE» es digital, no se imprime.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="subhead"><h3>Ejemplo de comunicación comercial</h3><span>La oportunidad, dicha una sola vez y bien</span></div>
+    <div class="comms">
+      <div class="comm">
+        <div class="lab">Publicación en Marketplace · Jueves de Llegada</div>
+        <div class="bubble" style="background:#f4f1ff;color:var(--t2-ink)">
+          <strong>BLUSA DE LINO · TALLA M — $289</strong> (en tienda: $599, etiqueta en la foto 5)<br/>
+          Llegó hoy. Es pieza única: cuando se venda, esta publicación se marca «SE FUE».<br/>
+          Estado: muy bueno. Medidas: pecho 52 cm, largo 64 cm. Sin defectos.<br/>
+          Entrega en persona en metro CDMX, la revisas al entregar. Catálogo completo: allado.customerhouse.mx
+        </div>
+        <p class="after">El precio manda en el título y la ficha completa lo respalda: energía sin sacrificar información.</p>
+      </div>
+      <div class="comm">
+        <div class="lab">WhatsApp · aviso de lanzamiento</div>
+        <div class="bubble" style="background:#e7f6e3;color:#17351a">
+          Hoy 6:00 pm entra el Jueves de Llegada: 38 piezas, desde $99.<br/>
+          Si buscas algo en especial, dime la categoría y te aviso primero cuando entre.<br/>
+          Y si tienes cosas guardadas, pueden entrar al lanzamiento de la próxima semana: las vendemos por ti, sin que publiques nada.
+        </div>
+        <p class="after">El mismo mensaje vende, crea el hábito semanal y abre la puerta de la consigna.</p>
+      </div>
+    </div>
+
+    <div class="proscons">
+      <div class="pc" style="background:#f4f1ff;color:var(--t2-ink)">
+        <h4>Ventajas</h4>
+        <ul>
+          <li><strong>La de mayor impacto en el feed</strong>: es la ruta diseñada para la miniatura y el desplazamiento rápido, donde hoy se vende.</li>
+          <li><strong>Motor de regreso incorporado</strong>: el lanzamiento semanal con hora fija crea cita, no depende de que el cliente «se acuerde».</li>
+          <li><strong>El precio como identidad escala a todo</strong>: funciona igual para una blusa de $99 que para un mueble de $2,999.</li>
+          <li><strong>Consigna atractiva para quien quiere velocidad</strong>: entrar a un lanzamiento con público suena mejor que «subir tu pieza a un catálogo».</li>
+        </ul>
+      </div>
+      <div class="pc">
+        <h4>Desventajas y riesgos</h4>
+        <ul>
+          <li><strong>La confianza hay que ganarla contra el formato</strong>: precio grande y urgencia pueden leerse como remate informal si la ficha se afloja; la disciplina de datos es innegociable.</li>
+          <li><strong>Exige constancia semanal</strong>: un Jueves de Llegada que falla dos veces mata el hábito que la ruta promete.</li>
+          <li><strong>Riesgo de guerra de precios</strong>: si la comunicación se reduce a «barato», la tienda compite contra todo Marketplace y pierde el margen.</li>
+          <li><strong>El violeta envejece más rápido</strong> que un sistema editorial: es el color con más moda encima y pedirá refresco antes que los otros.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="costline"><strong>Arranque dentro de los $300 MXN:</strong> bolsa translúcida impresa a una tinta violeta + sticker-etiqueta lima en tiraje corto. Es la ruta con el material impreso más simple de las tres: dos piezas, un solo gesto.</div>
+  </div>
+</article>
+</div>
+
+<!-- ================= TERRITORIO 3 ================= -->
+<div class="wrap">
+<article class="terr t3" id="t3">
+  <div class="terr-head">
+    <div class="trow"><span class="tnum">TERRITORIO 03</span><span class="tcat">Tienda curada contemporánea · selección con criterio</span></div>
+    <h2>La Selección</h2>
+    <p class="concept"><strong>Concepto central:</strong> no todo lo que la gente ofrece merece entrar. Cada semana la tienda publica una selección corta, con tema y criterio declarados, y cada pieza destacada cuenta en tres líneas de quién era y por qué se va. El valor no es el volumen: es el ojo.</p>
+  </div>
+  <div class="terr-body">
+    <div class="defgrid">
+      <div class="def full">
+        <div class="lab">Posicionamiento</div>
+        <p class="decl">«Una tienda de segunda mano con selección: pocas piezas, bien elegidas, bien fotografiadas y con su historia contada en tres líneas. Si está aquí, es porque alguien con criterio dijo que vale la pena.»</p>
+        <p style="margin-top:10px">Apunta al comprador explorador, que disfruta descubrir y paga un poco más por una pieza con algo especial, y sobre todo al <strong>consignante que cuida sus cosas</strong>: entregar tu ropa a «una selección» se siente distinto que entregarla a «un montón». Esa diferencia es el motor de consignación más fuerte de las tres rutas — y la consignante, al compartir su propia pieza publicada, se vuelve el canal de recomendación.</p>
+      </div>
+      <div class="def">
+        <div class="lab">Personalidad</div>
+        <div class="traits"><span>Con gusto</span><span>Cercana</span><span>Segura</span><span>Conversadora</span></div>
+        <p class="noes"><strong>Tono:</strong> el de una persona que conoce su mercancía y te cuenta por qué eligió cada pieza, sin solemnidad. <strong>No es:</strong> ni boutique de lujo distante ni cuaderno artesanal: la curaduría se escribe en tipografía editorial, nunca en recursos hechos a mano.</p>
+      </div>
+      <div class="def">
+        <div class="lab">Referencias de benchmarking</div>
+        <ul>
+          <li><strong>Troquer (México)</strong> — el espejo del modelo: ellos valúan, fotografían y venden por la dueña; la cita con curadora es su ritual de entrada. Esta ruta toma el ritual y lo baja del lujo al precio cotidiano.</li>
+          <li><strong>Vestiaire Collective</strong> — solo la lección de curaduría nombrada y vocabulario de estado por grados; el tono de lujo se descarta expresamente.</li>
+          <li><strong>Depop</strong> — descubrimiento por estilo con nombre («temporada de…», «para la oficina»), no solo por categoría.</li>
+          <li><strong>C&amp;A México</strong> — un ritual propio, barato y repetible puede valer más que una campaña: aquí el ritual es el sello de selección con número de edición.</li>
+          <li><strong>ThredUp</strong> — la edición con nombre propio que se renueva; aquí es semanal y temática, no diaria e infinita.</li>
+        </ul>
+      </div>
+      <div class="def full">
+        <div class="lab">Dirección de arte</div>
+        <p>Editorial contemporánea con un punto de calor: fondos gris lila suaves, tipografía grotesca en minúsculas para el nombre — la única ruta que no grita — y notas de curaduría en serif itálica, como el comentario al margen de una revista. El magenta aparece poco y siempre con intención: sella lo seleccionado. Frente a la retícula fría de La Ficha y el cartel de El Precio Manda, esta ruta se reconoce por el <strong>sello circular y la nota breve</strong>.</p>
+      </div>
+    </div>
+
+    <div class="subhead"><h3>Logotipo</h3><span>Propuesta: wordmark en minúsculas con itálica + sello de selección</span></div>
+    <div class="logostage">
+      <div class="lock">
+        <div class="logo-main">el cuarto<br/>de <em>al lado</em></div>
+        <div style="max-width:300px">
+          <p style="font-weight:700">El distintivo no es el nombre: es el sello.</p>
+          <p class="logocap" style="margin-top:6px">Un círculo magenta que dice «seleccionado» con el número de la edición. Cambia cada semana sin cambiar la marca, se pega sobre la foto, se imprime en la bolsa y funciona como avatar. Ninguna referente accesible en México tiene un sello de curaduría así de simple.</p>
+        </div>
+      </div>
+      <div class="smallrow">
+        <div class="avatar">selección<br/>nº 12</div>
+        <p class="logocap">Avatar: el sello mismo. En el feed no se lee un logo, se lee una promesa: esto fue elegido. El número de edición se actualiza con cada lanzamiento.</p>
+      </div>
+    </div>
+
+    <div class="subhead"><h3>Paleta cromática</h3><span>Toca un color para copiar su código</span></div>
+    <div class="palette">
+      <button class="swatch" data-hex="#FF2E7E"><span class="fill" style="background:#FF2E7E"></span><span class="info"><span class="nm">Magenta sello</span><br/><span class="hx">#FF2E7E</span><span class="use" style="display:block">Solo el sello de selección, el precio de las piezas destacadas y la palabra «al lado». Nada más.</span></span></button>
+      <button class="swatch" data-hex="#221A26"><span class="fill" style="background:#221A26"></span><span class="info"><span class="nm">Tinta ciruela</span><br/><span class="hx">#221A26</span><span class="use" style="display:block">Texto y logotipo: un negro con temperatura, distinto del negro puro de lujo.</span></span></button>
+      <button class="swatch" data-hex="#E9E6EF"><span class="fill" style="background:#E9E6EF"></span><span class="info"><span class="nm">Gris lila</span><br/><span class="hx">#E9E6EF</span><span class="use" style="display:block">Fondo de foto y de sitio: suave y fotográfico, sin caer en beige ni en kraft.</span></span></button>
+      <button class="swatch" data-hex="#FFFFFF"><span class="fill" style="background:#FFFFFF;border-bottom:1px solid #e2e2dc"></span><span class="info"><span class="nm">Blanco nota</span><br/><span class="hx">#FFFFFF</span><span class="use" style="display:block">Tarjetas de curaduría, etiquetas y notas dentro de la bolsa.</span></span></button>
+    </div>
+
+    <div class="subhead"><h3>Sistema tipográfico</h3><span>Grotesca que conversa, serif que comenta</span></div>
+    <div class="typerow">
+      <div class="typebox">
+        <div class="lab">Voz principal · Archivo en minúsculas</div>
+        <div class="spec" style="font-size:1.7rem;font-weight:700;letter-spacing:-.02em;text-transform:lowercase">esta semana elegimos 24 piezas</div>
+        <p>Las minúsculas y el peso medio le dan a la tienda voz de persona, no de cadena. Los precios van en la misma familia, en peso fuerte: aquí el precio acompaña, no protagoniza.</p>
+      </div>
+      <div class="typebox">
+        <div class="lab">Notas de curaduría · Newsreader itálica</div>
+        <div class="spec serifit" style="font-family:'Newsreader',serif;font-size:1.45rem">«Era de una diseñadora que se mudó; está impecable y se nota el cuidado.»</div>
+        <p>La itálica serif firma cada nota de tres líneas: de quién era, por qué se va y cómo se revisó. Es el recurso que convierte una ficha en una recomendación.</p>
+      </div>
+    </div>
+
+    <div class="subhead"><h3>Estilo fotográfico y recursos gráficos</h3><span>La pieza con un poco de mundo alrededor</span></div>
+    <div class="photorow">
+      <div class="photoframe" style="background:var(--t3-mist);color:var(--t3-ink);border:1.5px solid var(--t3-ink)">
+        <svg width="120" height="104" viewBox="0 0 120 104" role="img" aria-label="Ilustración esquemática de una prenda con sello de selección" style="display:block">
+          <path d="M38 14 L14 30 L24 48 L34 42 L34 92 L86 92 L86 42 L96 48 L106 30 L82 14 C78 24 68 28 60 28 C52 28 42 24 38 14 Z" fill="#fff" stroke="#221A26" stroke-width="2.5"/>
+          <circle cx="90" cy="76" r="15" fill="#FF2E7E"/><text x="90" y="73" text-anchor="middle" font-size="6.5" fill="#fff" font-family="Archivo,sans-serif" font-weight="700">SELECCIÓN</text><text x="90" y="82" text-anchor="middle" font-size="7" fill="#fff" font-family="Archivo,sans-serif" font-weight="700">Nº 12</text>
+        </svg>
+        <p style="font-weight:700;margin-top:10px">Fondo gris lila uniforme, luz suave, un toque de contexto.</p>
+        <p style="font-size:.9rem;opacity:.8">La plantilla sigue siendo fija — frente, espalda, puesta o en gancho con escala, detalle, defecto — pero la foto principal admite un elemento de escala humana (la mano que sostiene, el gancho, la repisa). La honestidad no cambia: el defecto se fotografía y se nombra igual.</p>
+        <div class="seq"><span>1 · PRINCIPAL</span><span>2 · ESPALDA</span><span>3 · PUESTA / ESCALA</span><span>4 · DETALLE</span><span>5 · DEFECTO, SI HAY</span></div>
+      </div>
+      <div class="reslist">
+        <div class="lab">Recursos gráficos propios</div>
+        <ul>
+          <li><strong>El sello circular de selección</strong>, con número de edición: se pega en la foto, en la bolsa y en la etiqueta. Es el ritual barato y repetible de la ruta.</li>
+          <li><strong>Temas con nombre por lanzamiento</strong>: «Selección: de oficina», «Selección: fin de semana», «Selección: lo que casi no se encuentra».</li>
+          <li><strong>La nota de tres líneas</strong> en las piezas destacadas: origen, motivo y revisión. La consignante reconoce su pieza y la comparte.</li>
+          <li><strong>Ficha completa, siempre</strong>: estado con vocabulario cerrado, medidas en centímetros y precio total. La curaduría suma; no sustituye datos.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="subhead"><h3>Aplicación en sitio web</h3><span>La portada como portada de edición</span></div>
+    <div class="apps">
+      <div class="browser">
+        <div class="bar"><i></i><i></i><i></i><span class="url">allado.customerhouse.mx</span></div>
+        <div class="view">
+          <p style="font-size:1.25rem;font-weight:700;letter-spacing:-.02em;text-transform:lowercase">selección nº 12 · de oficina</p>
+          <p style="font-family:'Newsreader',serif;font-style:italic;font-size:.95rem;color:#555;margin-top:2px">24 piezas elegidas esta semana. La próxima selección abre el jueves.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+            <div style="border:1.5px solid #221A26;padding:10px;position:relative">
+              <span style="position:absolute;top:-9px;right:8px;background:#FF2E7E;color:#fff;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:.52rem;font-weight:800;text-align:center;line-height:1.1">SEL.<br/>Nº 12</span>
+              <div style="background:#E9E6EF;height:58px"></div>
+              <p style="font-weight:700;font-size:.88rem;margin-top:8px;text-transform:lowercase">blusa de lino · talla m</p>
+              <p style="font-family:'Newsreader',serif;font-style:italic;font-size:.76rem;color:#666">«Era de una diseñadora que se mudó; impecable.»</p>
+              <p style="font-weight:800;margin-top:3px;color:#FF2E7E">$289 <span style="color:#888;font-weight:500;font-size:.76rem">total, sin cargos extra</span></p>
+            </div>
+            <div style="border:1.5px solid #221A26;padding:10px">
+              <div style="background:#E9E6EF;height:58px"></div>
+              <p style="font-weight:700;font-size:.88rem;margin-top:8px;text-transform:lowercase">mochila de piel · única</p>
+              <p style="font-family:'Newsreader',serif;font-style:italic;font-size:.76rem;color:#666">«Se va porque su dueña cambió de ciudad.»</p>
+              <p style="font-weight:800;margin-top:3px;color:#FF2E7E">$449</p>
+            </div>
+          </div>
+          <p style="font-size:.78rem;color:#666;margin-top:12px">Consigna: tus piezas pueden entrar a la próxima selección. Las valuamos y te mandamos el detalle de precios estimados antes de publicar.</p>
+        </div>
+      </div>
+      <div class="appnote">
+        <div class="lab">Cómo se aplica</div>
+        <ul>
+          <li><strong>Portada = la selección vigente</strong>, con tema y fecha de la siguiente. El archivo de selecciones pasadas muestra qué se vendió y a qué precio: reputación acumulada.</li>
+          <li><strong>La sección de consigna es protagonista</strong>, no un pie de página: «¿Tu pieza entra a la selección?» con el proceso en tres pasos (valuación, detalle de precios al dueño, pago al primer mes).</li>
+          <li><strong>El incentivo se enmarca como invitación</strong>: quien compra recibe acceso a elegir categoría con descuento en porcentaje para la siguiente selección.</li>
+          <li><strong>Recomendación diseñada</strong>: cada pieza destacada tiene su nota lista para compartirse; la consignante comparte la suya y trae a su círculo.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="subhead"><h3>Aplicación en bolsas y etiquetas</h3><span>La bolsa lleva el sello, no un anuncio</span></div>
+    <div class="bagzone">
+      <div class="bag" aria-hidden="true">
+        <div class="handles"><i></i><i></i></div>
+        <div class="body">
+          <p style="font-weight:700;font-size:.9rem;letter-spacing:-.02em;text-transform:lowercase;color:#221A26">el cuarto de <span style="font-family:'Newsreader',serif;font-style:italic;color:#FF2E7E">al lado</span></p>
+          <p style="display:inline-flex;width:64px;height:64px;border-radius:50%;background:#FF2E7E;color:#fff;align-items:center;justify-content:center;text-align:center;font-size:.52rem;font-weight:800;line-height:1.15;margin-top:10px">SELECCIÓN<br/>Nº 12</p>
+          <div class="qr" style="margin-top:12px"><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i></i><i></i><i class="o"></i><i></i><i class="o"></i><i class="o"></i><i></i><i></i><i class="o"></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i></i><i></i><i class="o"></i><i></i><i></i><i class="o"></i></div>
+          <p style="font-size:.58rem;font-weight:700;color:#221A26;margin-top:5px">LA PRÓXIMA SELECCIÓN, CADA JUEVES</p>
+        </div>
+      </div>
+      <div style="flex:1;min-width:250px">
+        <span class="tag" style="background:#fff;color:#221A26;border:1.5px solid #221A26">TARJETA DE LA PIEZA<br/><span style="font-weight:500;font-family:'Newsreader',serif;font-style:italic">«Era de una diseñadora que se mudó. Está impecable.» — Revisada y medida por la tienda.</span></span>
+        <ul style="margin:14px 0 0;padding-left:17px;font-size:.92rem;color:var(--ink2)">
+          <li><strong>Impresión a una tinta magenta</strong> sobre la bolsa translúcida: nombre pequeño, sello grande. La bolsa se ve cuidada sin parecer de boutique: sigue siendo plástico translúcido con asas, económico y bien pensado.</li>
+          <li><strong>El sello se aplica con un sticker circular</strong> que además cierra la bolsa: una sola pieza hace de cierre, de distintivo y de invitación a la siguiente selección.</li>
+          <li><strong>La tarjeta de la pieza</strong> lleva la nota de tres líneas y, al reverso, los dos QR: catálogo con origen «bolsa» y WhatsApp por la redirección medible.</li>
+          <li><strong>Cabe en el tope de $300, justo</strong>: es la ruta con más piezas impresas (bolsa + sticker + tarjeta), así que arranca con tarjetas solo en piezas destacadas y se extiende si el margen lo permite.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="subhead"><h3>Ejemplo de comunicación comercial</h3><span>La recomendación de quien sí conoce la pieza</span></div>
+    <div class="comms">
+      <div class="comm">
+        <div class="lab">Publicación en Marketplace · Selección nº 12</div>
+        <div class="bubble" style="background:var(--t3-mist);color:var(--t3-ink)">
+          <strong>Blusa de lino, talla M — $289, precio total</strong><br/>
+          <em style="font-family:'Newsreader',serif">«Era de una diseñadora que se mudó de ciudad. Está impecable y se nota el cuidado.»</em><br/>
+          Estado: muy bueno. Pecho 52 cm, largo 64 cm. Sin defectos; la foto 5 muestra la tela de cerca.<br/>
+          Entra en la Selección nº 12, «de oficina». Entrega en persona en metro CDMX: la revisas al entregar.
+        </div>
+        <p class="after">La nota abre la publicación y la ficha la cierra: emoción primero, datos completos enseguida.</p>
+      </div>
+      <div class="comm">
+        <div class="lab">WhatsApp · invitación a consignar</div>
+        <div class="bubble" style="background:#e7f6e3;color:#17351a">
+          Gracias por tu compra de la Selección nº 12.<br/>
+          La próxima semana el tema es «fin de semana». Si tienes piezas guardadas que ya no usas, pueden entrar a la selección: las valuamos, te mandamos el detalle de precios estimados y las vendemos por ti. Tú solo las entregas.<br/>
+          Y para tu siguiente compra, eliges una categoría con descuento. Te aviso cuando abra la selección.
+        </div>
+        <p class="after">La consigna se ofrece como invitación con tema y fecha, no como formulario: entrar a una selección se siente como un logro, no como deshacerse de cosas.</p>
+      </div>
+    </div>
+
+    <div class="proscons">
+      <div class="pc" style="background:var(--t3-mist);color:var(--t3-ink)">
+        <h4>Ventajas</h4>
+        <ul>
+          <li><strong>La ruta más fuerte para consignar</strong>: el marco de «selección» dignifica entregar tus cosas y convierte a cada consignante en difusora de su propia pieza.</li>
+          <li><strong>Permite defender precio</strong>: una pieza elegida y contada no compite solo por ser la más barata; protege el margen.</li>
+          <li><strong>La identidad más propia</strong>: el sello con número de edición y la nota de tres líneas no se parecen a ninguna referente de la Fase 1.</li>
+          <li><strong>Contenido incorporado</strong>: cada selección temática es, por sí misma, material para publicar y compartir toda la semana.</li>
+        </ul>
+      </div>
+      <div class="pc">
+        <h4>Desventajas y riesgos</h4>
+        <ul>
+          <li><strong>La más cara en tiempo</strong>: elegir, escribir notas y sostener temas semanales exige horas que las otras rutas ahorran con plantillas.</li>
+          <li><strong>Riesgo de parecer boutique</strong>: si la curaduría se pasa de tono, puede alejar al comprador práctico que solo busca precio; la ficha completa y los precios totales son el contrapeso obligado.</li>
+          <li><strong>Escala con fricción</strong>: seleccionar implica rechazar piezas, y rechazar consignaciones mal comunicado puede costar reputación local.</li>
+          <li><strong>Depende de una persona con criterio</strong>: el «ojo» de la tienda hoy es una sola persona; si falta, la ruta se queda sin voz.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="costline"><strong>Arranque dentro de los $300 MXN, con recorte claro:</strong> bolsa translúcida a una tinta magenta + sticker-sello circular; la tarjeta con la nota se imprime solo para las piezas destacadas de cada selección. Si el presupuesto aprieta, la tarjeta es lo primero que se pospone, no el sello.</div>
+  </div>
+</article>
+</div>
+
+<!-- ================= COMPARATIVA ================= -->
+<section class="block" id="comparativa">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Comparativa para decidir en la Fase 3</h2>
+      <p>Las tres rutas comparten los fundamentos — foto propia estandarizada, ficha fija, precio total, lanzamiento semanal con nombre, confianza local — y difieren en dónde ponen el acento. Esta tabla resume el contraste; la elección y su justificación completa son la siguiente entrega.</p>
+    </div>
+    <div class="cmp">
+      <div class="cmp-row head"><div>Criterio</div><div>01 · La Ficha</div><div>02 · El Precio Manda</div><div>03 · La Selección</div></div>
+      <div class="cmp-row"><div>Promesa en una frase</div><div data-t="01 · La Ficha">«Nunca tienes que adivinar: todo está medido, revisado y con precio total.»</div><div data-t="02 · El Precio Manda">«Cada jueves hay oportunidades nuevas y el precio se entiende en dos segundos.»</div><div data-t="03 · La Selección">«Pocas piezas, bien elegidas, con su historia contada.»</div></div>
+      <div class="cmp-row"><div>Distintivo gráfico</div><div data-t="01 · La Ficha">El rectángulo amarillo de la ficha y la numeración de piezas</div><div data-t="02 · El Precio Manda">La etiqueta lima de precio dentro de la foto</div><div data-t="03 · La Selección">El sello circular magenta con número de edición</div></div>
+      <div class="cmp-row"><div>Color señal (racionado)</div><div data-t="01 · La Ficha">Amarillo señal #FFC800</div><div data-t="02 · El Precio Manda">Violeta #4A12E8 + lima #D9F24F en el precio</div><div data-t="03 · La Selección">Magenta #FF2E7E</div></div>
+      <div class="cmp-row"><div>Lanzamiento semanal</div><div data-t="01 · La Ficha">«Edición del Jueves» — el catálogo se renueva</div><div data-t="02 · El Precio Manda">«Jueves de Llegada» — el evento de precios</div><div data-t="03 · La Selección">«Selección nº …» con tema — la curaduría se renueva</div></div>
+      <div class="cmp-row"><div>Comprador que más gana</div><div data-t="01 · La Ficha">El práctico que compara y decide con datos</div><div data-t="02 · El Precio Manda">El cazador de oportunidades que vive en el feed</div><div data-t="03 · La Selección">El explorador que disfruta descubrir piezas con algo especial</div></div>
+      <div class="cmp-row"><div>Motor de consignación</div><div data-t="01 · La Ficha">«Tu pieza se presenta como en tienda nueva»</div><div data-t="02 · El Precio Manda">«Tu pieza entra a un lanzamiento con público esperando»</div><div data-t="03 · La Selección">«Tu pieza puede entrar a la selección» — el más fuerte de los tres</div></div>
+      <div class="cmp-row"><div>Confianza</div><div data-t="01 · La Ficha"><span class="dots">●●●●●</span> Es el sistema entero</div><div data-t="02 · El Precio Manda"><span class="dots">●●●○○</span> Depende de no aflojar la ficha</div><div data-t="03 · La Selección"><span class="dots">●●●●○</span> La suma curaduría + ficha</div></div>
+      <div class="cmp-row"><div>Energía comercial en el feed</div><div data-t="01 · La Ficha"><span class="dots">●●●○○</span> Se reconoce por orden, no por impacto</div><div data-t="02 · El Precio Manda"><span class="dots">●●●●●</span> Diseñada para la miniatura</div><div data-t="03 · La Selección"><span class="dots">●●●●○</span> El sello corta el feed sin gritar</div></div>
+      <div class="cmp-row"><div>Costo de operación semanal</div><div data-t="01 · La Ficha">El menor: plantilla y disciplina</div><div data-t="02 · El Precio Manda">Medio: constancia del lanzamiento y sus piezas gráficas</div><div data-t="03 · La Selección">El mayor: elegir, escribir notas y sostener temas</div></div>
+      <div class="cmp-row"><div>Riesgo principal</div><div data-t="01 · La Ficha">Leerse fría si el copy se descuida</div><div data-t="02 · El Precio Manda">Caer en guerra de precios y urgencia falsa</div><div data-t="03 · La Selección">Parecer boutique y depender de una sola persona con criterio</div></div>
+    </div>
+
+    <div class="closing">
+      <h2>Qué sigue</h2>
+      <p>Esta página cierra la Fase 2: tres territorios completos y comparables. Ninguno está recomendado todavía — elegir con prisa es como se pierde una identidad. La siguiente entrega toma esta comparativa y la cruza con potencial comercial, diferenciación, facilidad de implementación y escalabilidad.</p>
+      <div class="steps">
+        <div class="step"><strong>Fase 3 · Recomendación</strong><span>Una ruta elegida y justificada, con los ajustes que tome de las otras dos si los toma, y la tabla de porcentajes del incentivo por categoría.</span></div>
+        <div class="step"><strong>Fase 4 · Lámina base</strong><span>El póster integral de la ruta elegida: logotipo final, paleta, tipografía, sistema gráfico, estilo fotográfico y aplicaciones representativas.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Fundamentos: informe de benchmarking de la Fase 1 (consulta del 18 de diciembre de 2026) — referentes citados: <a href="https://www.vinted.es/">Vinted</a>, <a href="https://www.depop.com/">Depop</a>, <a href="https://www.thredup.com/">ThredUp</a>, <a href="https://www.uniqlo.com/">Uniqlo</a>, <a href="https://www.primark.com/">Primark</a>, <a href="https://www.hm.com/">H&amp;M</a>, <a href="https://www.ssense.com/">SSENSE</a>, Troquer, GoTrendier y C&amp;A México. Los códigos de color de las referentes son mediciones de terceros sobre sus logotipos, no especificaciones oficiales; los códigos de esta entrega son propuestas nuevas de cada territorio. Ningún porcentaje de consignación ni de incentivo se publica en esta fase porque aún no está definido.</p>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast'),timer=null;
+  function show(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show')},1800);}
+  var sw=document.querySelectorAll('.swatch');
+  for(var i=0;i<sw.length;i++){
+    sw[i].addEventListener('click',function(){
+      var hex=this.getAttribute('data-hex');
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(hex).then(function(){show('Copiado: '+hex)},function(){show(hex)});
+      }else{show(hex);}
+    });
+  }
+  var links=document.querySelectorAll('.topnav a.navlink');
+  var secs=[];
+  for(var j=0;j<links.length;j++){
+    var id=links[j].getAttribute('href');
+    if(id&&id.charAt(0)==='#'){var el=document.querySelector(id);if(el)secs.push({link:links[j],el:el});}
+  }
+  function onScroll(){
+    var pos=window.scrollY+140,cur=null;
+    for(var k=0;k<secs.length;k++){if(secs[k].el.offsetTop<=pos)cur=secs[k];}
+    for(var m=0;m<secs.length;m++){secs[m].link.classList.toggle('active',cur===secs[m]);}
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
+</body>
+</html>

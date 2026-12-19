@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Recomendación — El Cuarto de al Lado (Fase 3)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f2f2ee; --paper:#ffffff; --ink:#141414; --ink2:#3d3d3d; --mut:#6f6f6a;
+    --line:#dcdcd4; --line2:#b9b9ae;
+    --signal:#ffc800; --signal-ink:#141414;
+    --t2:#4a12e8; --t2lima:#d9f24f; --t3:#ff2e7e; --t3mist:#e9e6ef;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#131311; --paper:#1d1d1a; --ink:#f2f2ec; --ink2:#d5d5cc; --mut:#a5a59c; --line:#30302a; --line2:#4a4a40; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:16px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  button,[role="button"],summary,a.navlink{min-height:2.25rem}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{line-height:1.08;margin:0}
+  p{margin:0}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .serif{font-family:"Newsreader",serif}
+
+  /* ---------- Nav ---------- */
+  .topnav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--ink)}
+  .topnav .wrap{display:flex;align-items:center;gap:6px;padding-top:9px;padding-bottom:9px;flex-wrap:wrap}
+  .topnav .brand{font-weight:800;font-size:.86rem;margin-right:auto;display:flex;align-items:center;gap:9px;text-transform:uppercase;letter-spacing:.01em}
+  .topnav .brand .sq{width:12px;height:12px;background:var(--signal);border:1.5px solid var(--ink);display:inline-block;flex:none}
+  .topnav a.navlink{text-decoration:none;font-size:.83rem;font-weight:600;color:var(--ink2);padding:9px 11px;border-radius:999px;border:1px solid transparent;display:inline-flex;align-items:center}
+  .topnav a.navlink:hover{border-color:var(--line2)}
+  .topnav a.navlink.active{background:var(--ink);color:var(--bg)}
+
+  /* ---------- Hero / veredicto ---------- */
+  .hero{padding:54px 0 8px}
+  .fase{display:inline-block;font-size:.8rem;font-weight:700;border:1.5px solid var(--ink);padding:6px 13px;border-radius:999px;margin-bottom:22px;background:var(--paper)}
+  .hero h1{font-size:clamp(2.4rem,6.8vw,4.4rem);font-weight:900;letter-spacing:-.025em;max-width:16ch;text-transform:uppercase;line-height:1}
+  .hero h1 .y{background:var(--signal);color:var(--signal-ink);padding:0 .1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .hero .lede{margin-top:22px;font-size:clamp(1.05rem,2.4vw,1.28rem);color:var(--ink2);max-width:64ch}
+  .hero .lede strong{color:var(--ink)}
+  .verdict{margin-top:34px;border:2px solid var(--ink);background:var(--paper);border-radius:16px;overflow:hidden}
+  .verdict .vhead{background:var(--signal);color:var(--signal-ink);padding:14px 22px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;border-bottom:2px solid var(--ink)}
+  .verdict .vhead .vt{font-weight:900;text-transform:uppercase;font-size:1.05rem;letter-spacing:.01em}
+  .verdict .vhead .vn{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600}
+  .verdict .vbody{padding:24px 22px;display:grid;grid-template-columns:1.15fr .85fr;gap:26px}
+  .verdict .decl{font-size:clamp(1.15rem,2.6vw,1.45rem);font-weight:600;line-height:1.4}
+  .verdict .decl em{font-family:"Newsreader",serif;font-weight:500}
+  .verdict ul{margin:0;padding-left:18px}
+  .verdict li{margin-bottom:9px;color:var(--ink2);font-size:.95rem}
+  .verdict li strong{color:var(--ink)}
+  .logo-lock{border:1.5px solid var(--ink);background:var(--bg);padding:20px;border-radius:10px}
+  .logo-lock .lm{font-weight:800;text-transform:uppercase;line-height:.98;letter-spacing:-.015em;font-size:1.9rem}
+  .logo-lock .lm .thin{font-weight:500}
+  .logo-lock .lm .y{background:var(--signal);color:var(--signal-ink);padding:0 .12em}
+  .logo-lock .cap{font-size:.8rem;color:var(--mut);margin-top:12px}
+  .logo-lock .avatar{display:inline-flex;width:56px;height:56px;background:var(--signal);color:var(--signal-ink);border:2px solid var(--ink);border-radius:20%;align-items:center;justify-content:center;font-weight:900;font-size:.66rem;text-align:center;line-height:1.1;margin-top:14px}
+
+  /* ---------- Sections ---------- */
+  section.block{padding:54px 0 6px}
+  .sec-head{margin-bottom:24px}
+  .sec-head .kick{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;color:var(--mut);display:block;margin-bottom:10px}
+  .sec-head h2{font-size:clamp(1.7rem,4.4vw,2.5rem);font-weight:850;letter-spacing:-.02em}
+  .sec-head p{margin-top:10px;color:var(--ink2);max-width:68ch}
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .card h3{font-size:1.05rem;font-weight:800;margin-bottom:12px}
+  .card ul{margin:0;padding-left:18px}
+  .card li{margin-bottom:8px;color:var(--ink2);font-size:.94rem}
+  .card li strong{color:var(--ink)}
+  .note{font-size:.88rem;color:var(--mut);margin-top:14px}
+
+  /* ---------- Ejes ---------- */
+  .axis{border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);padding:22px;margin-bottom:14px}
+  .axis h3{font-size:1.15rem;font-weight:850}
+  .axis .why{color:var(--ink2);font-size:.95rem;margin-top:8px;max-width:72ch}
+  .axis .why strong{color:var(--ink)}
+  .scoregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .score{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .score.win{border:2px solid var(--ink);background:var(--bg)}
+  .score .sn{font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;display:flex;justify-content:space-between;gap:8px;align-items:center}
+  .score .bar{height:9px;border-radius:99px;background:var(--line);margin:10px 0 8px;overflow:hidden}
+  .score .bar i{display:block;height:100%;background:var(--ink)}
+  .score.win .bar i{background:var(--signal);outline:1px solid var(--ink)}
+  .score .sx{font-size:.85rem;color:var(--ink2)}
+  .score .tagwin{font-size:.68rem;font-weight:800;background:var(--signal);color:var(--signal-ink);border:1.5px solid var(--ink);border-radius:99px;padding:2px 8px;white-space:nowrap}
+  .total-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:4px}
+  .total{border:2px solid var(--ink);border-radius:12px;padding:16px 18px;background:var(--paper);text-align:left}
+  .total .tn{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+  .total .tv{font-size:2rem;font-weight:900;line-height:1.1;margin-top:4px}
+  .total .tv small{font-size:.95rem;font-weight:600;color:var(--mut)}
+  .total.win{background:var(--signal);color:var(--signal-ink)}
+
+  /* ---------- 10 criterios ---------- */
+  .crit{border:1px solid var(--line);border-radius:12px;background:var(--paper);margin-bottom:10px;overflow:hidden}
+  .crit summary{cursor:pointer;list-style:none;padding:16px 20px;display:flex;gap:14px;align-items:flex-start}
+  .crit summary::-webkit-details-marker{display:none}
+  .crit summary .n{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;border:1.5px solid var(--ink);border-radius:8px;padding:3px 8px;flex:none;margin-top:1px}
+  .crit summary .q{font-weight:750;font-size:1rem;flex:1}
+  .crit summary .verdict-pill{flex:none;font-size:.74rem;font-weight:800;border-radius:99px;padding:5px 11px;border:1.5px solid var(--ink);background:var(--signal);color:var(--signal-ink);white-space:nowrap}
+  .crit summary .verdict-pill.mid{background:var(--paper);color:var(--ink)}
+  .crit .cbody{border-top:1px solid var(--line);padding:16px 20px 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .crit .cell{font-size:.88rem;color:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .crit .cell strong{display:block;color:var(--ink);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+  .crit .cell.best{border-color:var(--ink);background:var(--bg)}
+  .tally{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .tally span{font-size:.86rem;font-weight:700;border:1.5px solid var(--ink);border-radius:99px;padding:8px 14px;background:var(--paper)}
+  .tally span.hl{background:var(--signal);color:var(--signal-ink)}
+
+  /* ---------- Gana / sacrifica ---------- */
+  .gain{border:2px solid var(--ink);border-radius:var(--radius);padding:22px;background:var(--paper)}
+  .gain h3,.sac h3{font-size:1.1rem;font-weight:850;margin-bottom:12px}
+  .gain ul,.sac ul{margin:0;padding-left:18px}
+  .gain li,.sac li{margin-bottom:9px;color:var(--ink2);font-size:.95rem}
+  .gain li strong,.sac li strong{color:var(--ink)}
+  .sac{border:1.5px dashed var(--line2);border-radius:var(--radius);padding:22px;background:transparent}
+
+  /* ---------- Elemento prestado ---------- */
+  .borrow{border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--paper)}
+  .borrow .bhead{padding:20px 22px;border-bottom:1px solid var(--line)}
+  .borrow .bhead h3{font-size:1.3rem;font-weight:850}
+  .borrow .bhead p{color:var(--ink2);margin-top:8px;max-width:70ch;font-size:.95rem}
+  .borrow .bbody{padding:22px;display:grid;grid-template-columns:.9fr 1.1fr;gap:22px}
+  .ficha{border:2px solid var(--ink);border-radius:10px;padding:18px;background:var(--bg)}
+  .ficha .fh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:1.5px solid var(--ink);padding-bottom:10px}
+  .ficha .fh .ft{font-weight:800;font-size:1rem}
+  .ficha .fh .fp{background:var(--signal);color:var(--signal-ink);font-weight:900;padding:2px 10px;border:1.5px solid var(--ink)}
+  .ficha dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.88rem}
+  .ficha dt{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;color:var(--mut);padding-top:2px}
+  .ficha dd{margin:0;color:var(--ink2)}
+  .ficha dd strong{color:var(--ink)}
+  .ficha .origen{background:color-mix(in srgb,var(--t3) 10%,var(--paper));border:1.5px dashed var(--t3);border-radius:8px;padding:10px 12px;margin-top:12px}
+  .ficha .origen .ol{font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--t3)}
+  .ficha .origen p{font-family:"Newsreader",serif;font-style:italic;font-size:.95rem;color:var(--ink);margin-top:4px}
+  .borrow ul{margin:0;padding-left:18px}
+  .borrow li{margin-bottom:9px;color:var(--ink2);font-size:.95rem}
+  .borrow li strong{color:var(--ink)}
+
+  /* ---------- No elegidas ---------- */
+  .notcard{border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);padding:22px}
+  .notcard .nh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .notcard .dotc{width:16px;height:16px;border-radius:4px;flex:none;border:1.5px solid var(--ink)}
+  .notcard h3{font-size:1.08rem;font-weight:850}
+  .notcard p{font-size:.94rem;color:var(--ink2);margin-bottom:9px}
+  .notcard p strong{color:var(--ink)}
+  .notcard .keep{font-size:.88rem;border-top:1px dashed var(--line2);padding-top:10px;margin-top:4px}
+
+  /* ---------- Riesgos ---------- */
+  .risk{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper);margin-bottom:10px}
+  .risk>div{padding:16px 20px;font-size:.93rem;color:var(--ink2)}
+  .risk>div:first-child{border-right:1px solid var(--line);font-weight:650;color:var(--ink)}
+  .risk>div .rl{display:block;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:5px}
+  .risk>div strong{color:var(--ink)}
+
+  /* ---------- Arranque ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .step{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:18px}
+  .step .sn2{font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:600;color:var(--mut)}
+  .step h3{font-size:1rem;font-weight:850;margin:7px 0 8px}
+  .step p,.step li{font-size:.88rem;color:var(--ink2)}
+  .step ul{margin:0;padding-left:16px}
+  .step li{margin-bottom:5px}
+  .budget{margin-top:16px;border:2px solid var(--ink);border-radius:var(--radius);background:var(--paper);padding:22px}
+  .budget h3{font-size:1.1rem;font-weight:850;margin-bottom:14px}
+  .brow{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:10px 0;border-top:1px solid var(--line);font-size:.93rem}
+  .brow:first-of-type{border-top:none}
+  .brow .bd{display:block;color:var(--mut);font-size:.84rem;margin-top:3px;line-height:1.45}
+  .brow .bv{font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap}
+  .brow.total{border-top:2px solid var(--ink);font-weight:800}
+  .brow.total .bv{background:var(--signal);color:var(--signal-ink);padding:1px 8px;border:1.5px solid var(--ink)}
+
+  /* ---------- Fase 4 ---------- */
+  .next{background:var(--ink);color:var(--bg);border-radius:18px;padding:30px;margin-top:8px}
+  .next h2{font-size:clamp(1.5rem,4vw,2.1rem);font-weight:850;letter-spacing:-.015em}
+  .next p{margin-top:12px;opacity:.88;max-width:68ch}
+  .next .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+  .next .cell{border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);border-radius:12px;padding:16px}
+  .next .cell strong{display:block;margin-bottom:5px}
+  .next .cell span{font-size:.9rem;opacity:.82}
+  .pending{margin-top:16px;border:1.5px dashed var(--line2);border-radius:var(--radius);padding:22px}
+  .pending h3{font-size:1.05rem;font-weight:850;margin-bottom:12px}
+  .pending ul{margin:0;padding-left:0;list-style:none}
+  .pending li{padding:9px 0;border-top:1px solid var(--line);font-size:.94rem;color:var(--ink2);display:flex;gap:12px}
+  .pending li:first-of-type{border-top:none}
+  .pending li .pn{font-family:"IBM Plex Mono",monospace;font-size:.75rem;font-weight:600;border:1.5px solid var(--ink);border-radius:7px;padding:2px 7px;height:fit-content;flex:none;color:var(--ink)}
+  .pending li strong{color:var(--ink)}
+  footer{padding:40px 0 30px;color:var(--mut);font-size:.84rem}
+  footer a{color:var(--ink2)}
+  #toast{position:fixed;left:50%;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);font-size:.85rem;font-weight:700;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:860px){
+    .verdict .vbody,.cols2,.borrow .bbody,.next .grid{grid-template-columns:1fr}
+    .cols3,.scoregrid,.total-strip,.steps{grid-template-columns:1fr}
+    .crit .cbody{grid-template-columns:1fr}
+    .risk{grid-template-columns:1fr}
+    .risk>div:first-child{border-right:none;border-bottom:1px solid var(--line)}
+    .crit summary{flex-wrap:wrap}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} #toast{transition:none} }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="wrap">
+    <span class="brand"><span class="sq"></span>El Cuarto de al Lado</span>
+    <a class="navlink" href="#veredicto">Veredicto</a>
+    <a class="navlink" href="#ejes">Los 4 ejes</a>
+    <a class="navlink" href="#criterios">Los 10 criterios</a>
+    <a class="navlink" href="#prestamo">Elemento prestado</a>
+    <a class="navlink" href="#arranque">Arranque</a>
+    <a class="navlink" href="#fase4">Fase 4</a>
+  </div>
+</nav>
+
+<header class="hero" id="veredicto">
+  <div class="wrap">
+    <span class="fase">Fase 3 de 4 · Recomendación</span>
+    <h1>La dirección recomendada es <span class="y">La Ficha</span></h1>
+    <p class="lede">De los tres territorios de la Fase 2, recomendamos construir la marca sobre <strong>01 · La Ficha</strong>: el retail editorial donde la ficha fija de estado, medidas y defecto es la identidad. No es la ruta más ruidosa ni la más emotiva: es la que ataca la fricción que de verdad frena este negocio — la desconfianza al comprar usado — con el sistema más barato de operar, el más difícil de copiar y el único que no se rompe cuando el inventario crezca. Esta página es la justificación completa: los cuatro ejes de negocio, los diez criterios del fundador, lo que se gana, lo que se sacrifica y cómo se arranca con $300.</p>
+
+    <div class="verdict">
+      <div class="vhead"><span class="vt">Veredicto</span><span class="vn">TERRITORIO 01 · RETAIL EDITORIAL · AMARILLO SEÑAL #FFC800</span></div>
+      <div class="vbody">
+        <div>
+          <p class="decl">«La tienda de segunda mano que se lee como catálogo de tienda nueva: cada pieza fotografiada por nosotros, medida, revisada y con su precio total desde la primera foto. <em>La confianza no se promete: se formatea.</em>»</p>
+          <ul style="margin-top:18px">
+            <li><strong>El problema que resuelve es el correcto.</strong> La Fase 1 lo dejó claro: en Vinted, ThredUp y Vestiaire la confianza no es un discurso, es un sistema visible en la ficha — estado con vocabulario cerrado, medidas, precio total. La Ficha convierte exactamente eso en identidad.</li>
+            <li><strong>El hueco en CDMX es suyo.</strong> GoTrendier, la referente accesible en México, no tiene foto estandarizada ni ficha fija: cada vendedora presenta como puede. Una retícula idéntica y reconocible en el feed de Marketplace es un territorio que hoy nadie ocupa aquí.</li>
+            <li><strong>Es la única ruta que mejora con el volumen.</strong> La pieza 500 se presenta igual que la 023. Ni el criterio de una persona (La Selección) ni la constancia de un evento semanal perfecto (El Precio Manda) son el cuello de botella.</li>
+          </ul>
+        </div>
+        <div class="logo-lock">
+          <div class="lm"><span class="thin">El cuarto</span><br/>de <span class="y">al lado</span></div>
+          <p class="cap">Wordmark editorial sin símbolo dibujado: el distintivo es el rectángulo amarillo de la ficha. Tipografía: Newsreader para titulares, Archivo para operar, IBM Plex Mono para los datos.</p>
+          <span class="avatar">AL<br/>LADO</span>
+          <p class="cap">Avatar de Marketplace y WhatsApp: el bloque amarillo se lee a 32 píxeles y no se parece a ningún wordmark de aplicación de la categoría.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 4 EJES ================= -->
+<section class="block" id="ejes">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">EVALUACIÓN 1 DE 2</span>
+      <h2>Los cuatro ejes de negocio</h2>
+      <p>Cada territorio se califica de 1 a 5 en potencial comercial, diferenciación, facilidad de implementación y escalabilidad. La lectura honesta: El Precio Manda gana el eje comercial de corto plazo; La Ficha gana los otros tres, y su potencial comercial es el que se acumula en vez de gastarse.</p>
+    </div>
+
+    <div class="axis">
+      <h3>1 · Potencial comercial</h3>
+      <p class="why">Vender hoy y seguir vendiendo en un año no es lo mismo. El Precio Manda tiene el mayor impacto inmediato en el feed, pero su motor — precio grande y urgencia — se desgasta: si todo urge siempre, nada urge, y la ruta deriva hacia la guerra de precios contra todo Marketplace. <strong>La Ficha convierte por reducción de fricción</strong>: una ficha completa baja las preguntas de «¿sigue disponible, qué talla es, tiene detalles?» y sube la tasa de cierre por publicación, en compradores y en consignantes. Su potencial es menor en el primer mes y mayor en el doceavo, porque cada pieza bien fichada es reputación acumulada que no se reinicia cada semana.</p>
+      <div class="scoregrid">
+        <div class="score win"><div class="sn">01 · La Ficha <span class="tagwin">Crece con el tiempo</span></div><div class="bar"><i style="width:80%"></i></div><p class="sx"><strong>4 / 5</strong> — Conversión por confianza; efecto acumulativo.</p></div>
+        <div class="score"><div class="sn">02 · El Precio Manda</div><div class="bar"><i style="width:100%"></i></div><p class="sx"><strong>5 / 5</strong> — Impacto inmediato en el feed; se desgasta y presiona el margen.</p></div>
+        <div class="score"><div class="sn">03 · La Selección</div><div class="bar"><i style="width:80%"></i></div><p class="sx"><strong>4 / 5</strong> — Defiende precio y margen; volumen limitado por diseño.</p></div>
+      </div>
+    </div>
+
+    <div class="axis">
+      <h3>2 · Diferenciación</h3>
+      <p class="why">Un color se copia en una tarde; <strong>un formato solo se copia copiando la disciplina completa</strong>: fotografiar todo igual, medir todo, declarar todo defecto, numerar cada pieza. Por eso la diferenciación de La Ficha es la más durable de las tres. La etiqueta lima de El Precio Manda es un gesto fuerte pero genérico del retail de remate — cualquier competidor lo imita mañana. El sello de La Selección es propio, pero su mecanismo (curaduría con nota) ya lo practican Troquer y Vestiaire en el segmento de lujo.</p>
+      <div class="scoregrid">
+        <div class="score win"><div class="sn">01 · La Ficha <span class="tagwin">La más durable</span></div><div class="bar"><i style="width:100%"></i></div><p class="sx"><strong>5 / 5</strong> — El sistema es la marca; copiarlo exige operar igual.</p></div>
+        <div class="score"><div class="sn">02 · El Precio Manda</div><div class="bar"><i style="width:60%"></i></div><p class="sx"><strong>3 / 5</strong> — Gesto visible, imitable en un día.</p></div>
+        <div class="score"><div class="sn">03 · La Selección</div><div class="bar"><i style="width:80%"></i></div><p class="sx"><strong>4 / 5</strong> — Sello propio; mecanismo ya usado en lujo.</p></div>
+      </div>
+    </div>
+
+    <div class="axis">
+      <h3>3 · Facilidad de implementación</h3>
+      <p class="why">Esta tienda la opera una persona, con entregas en persona y un tope de arranque de $300. La Ficha es, en esencia, <strong>una plantilla y una disciplina</strong>: fondo fijo, cinco fotos en orden, una ficha que se llena igual siempre. No pide campañas nuevas cada semana ni textos con criterio editorial. El Precio Manda exige que el lanzamiento semanal nunca falle; La Selección exige, además, el tiempo y el ojo de escribir una nota por pieza destacada, semana tras semana.</p>
+      <div class="scoregrid">
+        <div class="score win"><div class="sn">01 · La Ficha <span class="tagwin">La más ligera</span></div><div class="bar"><i style="width:100%"></i></div><p class="sx"><strong>5 / 5</strong> — Plantilla única; cabe en el tope de $300 sin recortes.</p></div>
+        <div class="score"><div class="sn">02 · El Precio Manda</div><div class="bar"><i style="width:60%"></i></div><p class="sx"><strong>3 / 5</strong> — Material simple, pero constancia semanal innegociable.</p></div>
+        <div class="score"><div class="sn">03 · La Selección</div><div class="bar"><i style="width:40%"></i></div><p class="sx"><strong>2 / 5</strong> — La más cara en horas; en el presupuesto entra solo recortada.</p></div>
+      </div>
+    </div>
+
+    <div class="axis">
+      <h3>4 · Escalabilidad</h3>
+      <p class="why">La Ficha escala en tres direcciones sin rediseño: <strong>más piezas</strong> (la numeración y la retícula absorben cualquier volumen y cualquier categoría, de una blusa a un mueble), <strong>más canales</strong> (la misma ficha sirve en el sitio, en Marketplace y mañana en envíos, porque el formato ya trae medidas y estado declarados) y <strong>más personas operando</strong> (cualquiera puede llenar la plantilla; el «ojo» de La Selección no se delega y el evento de El Precio Manda pierde fuerza si el volumen obliga a publicar a diario).</p>
+      <div class="scoregrid">
+        <div class="score win"><div class="sn">01 · La Ficha <span class="tagwin">Escala sin romperse</span></div><div class="bar"><i style="width:100%"></i></div><p class="sx"><strong>5 / 5</strong> — Volumen, categorías, canales y operadores.</p></div>
+        <div class="score"><div class="sn">02 · El Precio Manda</div><div class="bar"><i style="width:60%"></i></div><p class="sx"><strong>3 / 5</strong> — El evento semanal se diluye con volumen diario.</p></div>
+        <div class="score"><div class="sn">03 · La Selección</div><div class="bar"><i style="width:40%"></i></div><p class="sx"><strong>2 / 5</strong> — Escasez por diseño; depende de una sola persona.</p></div>
+      </div>
+    </div>
+
+    <div class="total-strip">
+      <div class="total win"><div class="tn">01 · La Ficha</div><div class="tv">19 <small>/ 20</small></div></div>
+      <div class="total"><div class="tn">02 · El Precio Manda</div><div class="tv">14 <small>/ 20</small></div></div>
+      <div class="total"><div class="tn">03 · La Selección</div><div class="tv">12 <small>/ 20</small></div></div>
+    </div>
+    <p class="note">Las calificaciones son el juicio del equipo sobre lo construido en la Fase 2 y los hallazgos de la Fase 1, no mediciones de mercado. Donde una ruta gana un eje, se dice; la recomendación sale de la suma y, sobre todo, de qué eje pesa más para un negocio de una persona que necesita durar.</p>
+  </div>
+</section>
+
+<!-- ================= 10 CRITERIOS ================= -->
+<section class="block" id="criterios">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">EVALUACIÓN 2 DE 2</span>
+      <h2>Los diez criterios del fundador, uno por uno</h2>
+      <p>Las diez preguntas con las que se juzga este proyecto, aplicadas a las tres rutas. Toca cada criterio para ver el razonamiento completo. La Ficha gana siete, empata en la práctica uno y cede dos — y esos dos son exactamente los que corrige el elemento prestado y el lanzamiento semanal que la propia ruta ya trae.</p>
+    </div>
+
+    <details class="crit" open>
+      <summary><span class="n">01</span><span class="q">¿Podría competir visualmente con una tienda contemporánea de retail?</span><span class="verdict-pill">La Ficha · Sí</span></summary>
+      <div class="cbody">
+        <div class="cell best"><strong>01 · La Ficha</strong>Retícula modular, un solo color de acento racionado y foto uniforme: es literalmente el sistema de Uniqlo, la referente que lleva casi 20 años sin cambiarlo. Se ve como tienda porque opera como tienda.</div>
+        <div class="cell"><strong>02 · El Precio Manda</strong>También sí: se parece a una cadena accesible en rebajas. Compite, pero en el registro más común del retail promocional.</div>
+        <div class="cell"><strong>03 · La Selección</strong>Sí, con un matiz: su aire editorial la acerca a la boutique contemporánea; compite, pero en un registro más estrecho.</div>
+      </div>
+    </details>
+
+    <details class="crit">
+      <summary><span class="n">02</span><span class="q">¿Tiene identidad propia y no parece una extensión de Customer House?</span><span class="verdict-pill">Empate · Las tres</span></summary>
+      <div class="cbody">
+        <div class="cell best"><strong>Las tres rutas</strong>Las tres nacieron bajo la misma regla de la Fase 2: nada de puerta, casa, ladrillo ni crema heredados. En este criterio no hay ganadora: hay un piso que las tres cumplen.</div>
+        <div class="cell"><strong>El matiz de La Ficha</strong>Su identidad es un formato de información, el recurso más alejado posible del lenguaje de «casa» del ecosistema: una ficha no se parece a un cuarto.</div>
+        <div class="cell"><strong>El matiz de La Selección</strong>Es la que más podría leerse como «marca hermana con personalidad» dentro de un portafolio; no la invalida, pero la acerca más al ecosistema.</div>
+      </div>
+    </details>
+
+    <details class="crit">
+      <summary><span class="n">03</span><span class="q">¿Podría reconocerse sin mostrar el nombre?</span><span class="verdict-pill">La Ficha · Sí</span></summary>
+      <div class="cbody">
+        <div class="cell best"><strong>01 · La Ficha</strong>Foto sobre papel frío, número de pieza, sello amarillo de estado y precio en bloque amarillo: cuatro señales simultáneas en cada imagen. Se reconoce por acumulación de formato, no por un logo.</div>
+        <div class="cell"><strong>02 · El Precio Manda</strong>La etiqueta lima se reconoce rápido, pero es una sola señal y es el gesto estándar de cualquier remate: sin el nombre, puede ser de cualquiera.</div>
+        <div class="cell"><strong>03 · La Selección</strong>El sello circular con número de edición es muy reconocible; es su mejor activo en este criterio, y aun así es una señal única frente a las cuatro de La Ficha.</div>
+      </div>
+    </details>
+
+    <details class="crit">
+      <summary><span class="n">04</span><span class="q">¿Transmite confianza para comprar productos de segunda mano?</span><span class="verdict-pill">La Ficha · Es su centro</span></summary>
+      <div class="cbody">
+        <div class="cell best"><strong>01 · La Ficha</strong>Es el sistema entero: estado con vocabulario cerrado, medidas en centímetros, defecto fotografiado y señalado con círculo amarillo, precio total y precio de referencia solo cuando es verificable. Es lo que la Fase 1 documentó en Vinted (ventana de 2 días para reportar) y en las plataformas de consignación seria.</div>
+        <div class="cell"><strong>02 · El Precio Manda</strong>Su formato empuja en contra: precio enorme y urgencia es exactamente el lenguaje del remate informal. La confianza depende de que la ficha nunca se afloje — es decir, de importar el sistema de La Ficha.</div>
+        <div class="cell"><strong>03 · La Selección</strong>Confianza por criterio: «alguien eligió esto». Funciona, pero es confianza en una persona; la de La Ficha es confianza en un procedimiento, y el procedimiento se puede mostrar.</div>
+      </div>
+    </details>
+
+    <details class="crit">
+      <summary><span class="n">05</span><span class="q">¿Hace atractiva la experiencia de descubrir productos?</span><span class="verdict-pill mid">La Ficha · Con condición</span></summary>
+      <div class="cbody">
+        <div class="cell best"><strong>01 · La Ficha</strong>Su punto más débil en frío: el orden no emociona por sí solo. Se corrige con lo que la ruta ya incluye — la «Edición del Jueves», un lanzamiento semanal con fecha, hora y número de piezas, a la manera de la edición diaria de ThredUp llevada a escala local — y con el índice por categoría con conteo real, que invita a hojear.</div>
+        <div class="cell"><strong>02 · El Precio Manda</strong>La mejor en descubrimiento inmediato: filtros por precio cerrado y la energía del lanzamiento. Es su criterio más fuerte.</div>
+        <div class="cell"><strong>03 · La Selección</strong>Descubrimiento por temas y por historias: muy atractivo para el explorador, menos para quien busca algo concreto y rápido.</div>
+      </div>
+    </details>
+
+    <details class="crit">
+      <summary><span class="n">06</span><span class="q">¿Tiene capacidad de atraer compradores recurrentes?</span><span class="verdict-pill">La Ficha · Sí</span></summary>
+      <div class="cbody">
+        <div class="cell best"><strong>01 · La Ficha</strong>La recurrencia se apoya en tres patas: la edición semanal con día fijo (una cita, no un catálogo infinito), el QR de WhatsApp medible que convierte cada entrega en contacto guardado, y el incentivo de descuento en porcentaje sobre la categoría que el cliente elija. La confianza, además, es lo que hace que alguien vuelva a comprar usado sin miedo.</div>
+        <div class="cell"><strong>02 · El Precio Manda</strong>Recurrencia fuerte mientras el evento se sostenga; frágil si el evento falla o si el cliente aprende que «la oferta» es permanente.</div>
+        <div class="cell"><strong>03 · La Selección</strong>Recurrencia por afinidad con el criterio de la tienda: real, pero de nicho más pequeño y dependiente de que el tema semanal conecte.</div>
+      </div>
+    </details>
+
+    <details class="crit">
+      <summary><span class="n">07</span><span class="q">¿Puede convencer a personas de consignar sus productos?</span><span class="verdict-pill mid">La Selección gana · La Ficha se corrige</span></summary>
+      <div class="cbody">
+        <div class="cell best"><strong>03 · La Selección</strong>Honestamente, es la ganadora natural de este criterio: «tu pieza puede entrar a la selección» dignifica entregar tus cosas como ninguna otra ruta. Por eso la recomendación toma prestado su mecanismo central — ver la sección del elemento prestado.</div>
+        <div class="cell"><strong>01 · La Ficha</strong>Su argumento de consigna es sólido pero funcional: «tu pieza se presenta como en tienda nueva, con el detalle de precios estimados antes de publicar y pago al primer mes». Convence por transparencia; le falta el componente emocional que aporta la nota de origen prestada.</div>
+        <div class="cell"><strong>02 · El Precio Manda</strong>«Tu pieza entra a un lanzamiento con público» promete velocidad, pero el marco de precio-grande puede hacer sentir al consignante que lo suyo se va a rematar.</div>
+      </div>
+    </details>
+
+    <details class="crit">
+      <summary><span class="n">08</span><span class="q">¿Es comercial y escalable?</span><span class="verdict-pill">La Ficha · Sí</span></summary>
+      <div class="cbody">
+        <div class="cell best"><strong>01 · La Ficha</strong>Comercial porque vende certeza en el canal donde la desconfianza frena la compra, y escalable porque el formato absorbe volumen, categorías, canales (incluidos los envíos futuros: la ficha ya trae medidas y estado) y operadores.</div>
+        <div class="cell"><strong>02 · El Precio Manda</strong>Comercial en el corto plazo; su escalabilidad choca con su propio evento: a más volumen, menos «evento».</div>
+        <div class="cell"><strong>03 · La Selección</strong>La escasez es su valor y su techo: escalarla significa dejar de seleccionar, es decir, dejar de ser ella.</div>
+      </div>
+    </details>
+
+    <details class="crit">
+      <summary><span class="n">09</span><span class="q">¿Funciona con presupuestos pequeños?</span><span class="verdict-pill">La Ficha · La mejor</span></summary>
+      <div class="cbody">
+        <div class="cell best"><strong>01 · La Ficha</strong>Es la única que cabe en los $300 sin recortar nada: bolsa translúcida impresa a 1–2 tintas, etiquetas de cartulina en tira que son la ficha en miniatura y un sello de estado. Ni siquiera necesita stickers adicionales. Y su costo semanal en horas es el menor de los tres.</div>
+        <div class="cell"><strong>02 · El Precio Manda</strong>También cabe en materiales (una tinta + un sticker), pero su presupuesto oculto es el tiempo de producir el evento cada semana sin falta.</div>
+        <div class="cell"><strong>03 · La Selección</strong>Cabe solo con el recorte que la propia Fase 2 declaró: la tarjeta con la nota se imprime únicamente para piezas destacadas. Arranca incompleta por diseño presupuestal.</div>
+      </div>
+    </details>
+
+    <details class="crit">
+      <summary><span class="n">10</span><span class="q">¿Tiene una personalidad que no podría confundirse con La Trastienda?</span><span class="verdict-pill">La Ficha · La más lejana</span></summary>
+      <div class="cbody">
+        <div class="cell best"><strong>01 · La Ficha</strong>Precisa, serena, de datos: es el polo opuesto a la puerta en labial, la tinta única y el gesto nocturno de La Trastienda. Ningún elemento se toca: ni el trazo a mano, ni el rojo sobre negro, ni el tono de escape.</div>
+        <div class="cell"><strong>02 · El Precio Manda</strong>Tampoco se confunde: su energía es de anuncio diurno y precio, no de puerta trasera. Distancia suficiente.</div>
+        <div class="cell"><strong>03 · La Selección</strong>Se distingue, pero comparte con La Trastienda un aire de «círculo con criterio» y de pieza con historia; de las tres, es la que vive más cerca en temperatura emocional.</div>
+      </div>
+    </details>
+
+    <div class="tally">
+      <span class="hl">La Ficha gana 7 de 10</span>
+      <span>1 empate (identidad propia, piso común)</span>
+      <span>Cede 2: descubrimiento en frío (05) y consigna emocional (07)</span>
+      <span>Ambos se corrigen dentro de la ruta — ver abajo</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GANA / SACRIFICA ================= -->
+<section class="block" id="balance">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">EL BALANCE HONESTO</span>
+      <h2>Qué se gana y qué se sacrifica</h2>
+      <p>Toda elección de identidad es un intercambio. Esto es lo que La Ficha pone sobre la mesa y lo que deja fuera, sin maquillarlo.</p>
+    </div>
+    <div class="cols2">
+      <div class="gain">
+        <h3>Lo que se gana</h3>
+        <ul>
+          <li><strong>Confianza que se puede mostrar.</strong> Cada publicación responde antes de que pregunten: estado, medidas, defecto, precio total. Menos mensajes de duda, más cierres.</li>
+          <li><strong>Reconocimiento sin logo.</strong> La retícula amarilla y tinta se identifica en el feed de Marketplace a media pantalla de distancia, donde hoy se decide casi todo.</li>
+          <li><strong>La operación más ligera posible.</strong> Una plantilla gobierna foto, ficha, sitio, bolsa y etiqueta. El tiempo semanal se va en vender, no en diseñar.</li>
+          <li><strong>Un activo que se acumula.</strong> La sección «Ya se fueron», con número de pieza y precio, convierte el historial de ventas en prueba pública permanente.</li>
+          <li><strong>Puente natural a los envíos.</strong> Cuando la tienda envíe, la ficha ya trae medidas, estado y defecto declarados: el formato no cambia, solo cambia la entrega.</li>
+          <li><strong>Distancia total del portafolio.</strong> Nada de casa, puerta, labial ni crema: no se confunde con Customer House ni con La Trastienda ni siquiera de reojo.</li>
+        </ul>
+      </div>
+      <div class="sac">
+        <h3>Lo que se sacrifica</h3>
+        <ul>
+          <li><strong>El golpe de primer scroll.</strong> La Ficha no detiene el pulgar como lo detiene un precio lima gigante. Su reconocimiento es por repetición y orden, y eso toma semanas, no un día.</li>
+          <li><strong>La emoción de la cacería.</strong> El comprador que disfruta el caos de Marketplace no encontrará aquí caos: encontrará un índice. Parte de ese público simplemente no es de esta tienda.</li>
+          <li><strong>El calor de la historia por pieza.</strong> En su forma pura, la ruta no cuenta de quién era cada cosa. Por eso se toma prestada la nota de origen — solo para consigna, ver la siguiente sección.</li>
+          <li><strong>Margen de error cero en la foto.</strong> Un sistema de orden se rompe con una sola foto fuera de plantilla; las rutas «con energía» perdonan más el desorden.</li>
+          <li><strong>La defensa del precio es por certeza, no por deseo.</strong> La Selección puede cobrar un poco más por una pieza «elegida»; La Ficha defiende su precio con datos, y hay piezas donde el dato vale menos que el relato.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cols2" style="margin-top:14px">
+      <div class="notcard">
+        <div class="nh"><span class="dotc" style="background:var(--t2)"></span><h3>Por qué no El Precio Manda</h3></div>
+        <p>Es la mejor ruta para vender <strong>esta semana</strong> y la más riesgosa para construir una tienda. Su lenguaje — precio enorme, urgencia, cintas — es el mismo del remate informal del que Marketplace ya desconfía; la Fase 1 lo marca como recurso a evitar cuando no hay respaldo: sin referencia verificable, el porcentaje gigante «se lee como gancho poco creíble».</p>
+        <p>Además, su motor exige un evento semanal perfecto de forma permanente y empuja el precio al centro de la conversación, justo donde una tienda de pieza única tiene menos margen para competir.</p>
+        <p class="keep"><strong>Lo que se rescata de ella:</strong> nada como sistema. Su energía queda disponible como recurso táctico ocasional (una cinta de «se fue» en lo vendido), sin convertirse en la identidad.</p>
+      </div>
+      <div class="notcard">
+        <div class="nh"><span class="dotc" style="background:var(--t3);border-radius:50%"></span><h3>Por qué no La Selección</h3></div>
+        <p>Es la ruta con más encanto y la peor pareja para esta operación concreta: <strong>una sola persona, entregas en persona, $300 de arranque</strong>. Su valor depende de horas de criterio semanal que no existen todavía, y su techo es estructural: si todo entra, ya no es una selección.</p>
+        <p>También es la más cercana en temperatura a La Trastienda — círculo, criterio, piezas con historia — y la que más riesgo corre de leerse boutique y alejar al comprador práctico, que es el grueso del mercado local según la Fase 1.</p>
+        <p class="keep"><strong>Lo que se rescata de ella:</strong> su mejor pieza — la nota de origen de tres líneas — entra a La Ficha como elemento prestado, acotado a la consignación. Siguiente sección.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ELEMENTO PRESTADO ================= -->
+<section class="block" id="prestamo">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">UN SOLO ELEMENTO PRESTADO</span>
+      <h2>La nota de origen, solo para piezas en consigna</h2>
+      <p>La recomendación toma de La Selección exactamente un elemento: la nota breve de tres líneas que cuenta de quién era la pieza y por qué se va. Entra acotada, con reglas, y vive <em>dentro</em> de la ficha — no al lado ni encima de ella.</p>
+    </div>
+    <div class="borrow">
+      <div class="bhead">
+        <h3>Por qué este elemento y por qué no diluye la ruta</h3>
+        <p>El criterio 07 — convencer a alguien de consignar — es el único donde La Ficha pierde con claridad, y la consignación no es un adorno: es la mitad del modelo de negocio, el inventario que no cuesta comprarlo. La nota de origen ataca ese punto exacto sin tocar nada más del sistema.</p>
+      </div>
+      <div class="bbody">
+        <div class="ficha" aria-label="Ejemplo de ficha con nota de origen">
+          <div class="fh"><span class="ft">Blusa de lino · Talla M</span><span class="fp">$289</span></div>
+          <dl>
+            <dt>PIEZA</dt><dd><strong>023</strong> · Numeración continua de la tienda</dd>
+            <dt>ESTADO</dt><dd><strong>Muy bueno</strong> · Vocabulario cerrado de 4 grados</dd>
+            <dt>MEDIDAS</dt><dd>Pecho 52 cm · Largo 64 cm</dd>
+            <dt>DEFECTO</dt><dd>Ninguno visible · Foto 5: la tela de cerca</dd>
+            <dt>PRECIO</dt><dd><strong>$289 total</strong>, sin cargos extra · En tienda: $599 (etiqueta, foto 4)</dd>
+          </dl>
+          <div class="origen">
+            <span class="ol">Origen · Pieza en consigna</span>
+            <p>«Era de una diseñadora que se mudó de ciudad. Está impecable y se nota el cuidado. Se revisó y se midió aquí, como todas.»</p>
+          </div>
+        </div>
+        <div>
+          <ul>
+            <li><strong>Es un campo más de la ficha, no una capa editorial.</strong> Lleva su renglón («Origen») con la misma jerarquía que «Medidas» o «Defecto». La retícula manda; la nota obedece.</li>
+            <li><strong>Solo aparece en piezas de consignación.</strong> El inventario propio no lleva nota. Así, la nota se convierte además en una señal útil: lo que trae nota es de alguien que confió sus cosas a la tienda — la mejor publicidad de consigna posible, publicada pieza por pieza.</li>
+            <li><strong>Tres líneas máximo, siempre las mismas tres preguntas:</strong> de quién era, por qué se va, cómo se revisó. Sin preguntas nuevas no hay deriva de tono; escribirla toma dos minutos por pieza.</li>
+            <li><strong>La consignante se reconoce y comparte.</strong> Es el mecanismo que la Fase 1 documentó en la consignación gestionada: quien entrega una pieza y la ve bien presentada la presume en su círculo. Cada nota es, en la práctica, una invitación a consignar dirigida a las amistades de la consignante.</li>
+            <li><strong>Lo que NO se toma de La Selección:</strong> ni el sello magenta, ni los temas semanales, ni el wordmark en minúsculas, ni la curaduría como filtro de entrada. En La Ficha entra todo lo que se puede vender bien; la nota no selecciona, acompaña.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RIESGOS ================= -->
+<section class="block" id="riesgos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">RIESGOS DE LA RUTA ELEGIDA</span>
+      <h2>Lo que puede salir mal, y su antídoto</h2>
+      <p>Recomendar La Ficha no es declararla perfecta. Estos son sus cuatro riesgos reales, cada uno con la mitigación que la Fase 4 debe dejar escrita en la lámina base.</p>
+    </div>
+    <div class="risk">
+      <div><span class="rl">Riesgo 1 · Frialdad</span>Si el texto se descuida, la tienda se lee como inventario de oficina y no como tienda: datos correctos que nadie desea.</div>
+      <div><span class="rl">Mitigación</span>La serif editorial de Newsreader en los titulares y una regla de copy: <strong>cada ficha abre con una frase de tienda, no de almacén</strong> («Lo nuevo de esta semana, medido y revisado»). La lámina base de la Fase 4 fijará ejemplos cerrados de tono.</div>
+    </div>
+    <div class="risk">
+      <div><span class="rl">Riesgo 2 · Disciplina fotográfica</span>Una foto oscura o fuera de fondo rompe el efecto completo en el feed: el sistema es tan visible que sus fallas también.</div>
+      <div><span class="rl">Mitigación</span>Plantilla física única (mismo fondo papel frío, misma luz, mismo orden de 5 fotos) y una regla dura: <strong>pieza que no se pudo fotografiar en plantilla, no se publica ese día</strong>. La constancia importa más que la velocidad.</div>
+    </div>
+    <div class="risk">
+      <div><span class="rl">Riesgo 3 · El amarillo se gasta</span>El amarillo señal funciona porque está racionado (precio, sello, avatar, lanzamiento). Si empieza a aparecer en fondos y adornos, se convierte en color de remate y pierde el efecto.</div>
+      <div><span class="rl">Mitigación</span>Regla de racionamiento escrita en la lámina base, como la de Uniqlo y H&amp;M con su rojo: <strong>cuatro apariciones permitidas y ninguna más</strong>. Cada uso nuevo tiene que quitarle el lugar a uno existente.</div>
+    </div>
+    <div class="risk">
+      <div><span class="rl">Riesgo 4 · Descubrimiento lento al inicio</span>Las primeras semanas, sin historial de ediciones, el catálogo puede sentirse quieto frente a competidores que gritan ofertas.</div>
+      <div><span class="rl">Mitigación</span>La «Edición del Jueves» arranca desde la semana 1 aunque sea con pocas piezas, y la sección «Ya se fueron» se publica desde la primera venta: <strong>el movimiento se demuestra con el archivo, no con anuncios</strong>. La cinta «se fue» de El Precio Manda se usa solo aquí, como dato en el archivo, no como grito en la foto.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ARRANQUE ================= -->
+<section class="block" id="arranque">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">PLAN DE ARRANQUE MÍNIMO</span>
+      <h2>Cuatro semanas y $300 para estar operando como La Ficha</h2>
+      <p>El plan usa solo decisiones ya tomadas: QR de WhatsApp medible por redirección propia, consignación tipo Troquer sin porcentaje publicado, incentivo de descuento en porcentaje por categoría, bolsa translúcida con asas y tope de $300. Nada del plan espera a la Fase 4 para empezar a vender: la identidad se aplica primero donde el cliente ya está — Marketplace — y el sitio la sigue.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="sn2">SEMANA 1</span>
+        <h3>La plantilla</h3>
+        <ul>
+          <li>Fijar el fondo papel frío y la luz de siempre; fotografiar 10 piezas de prueba hasta que las 5 fotos salgan idénticas en orden.</li>
+          <li>Cerrar la ficha: campos, vocabulario de estado en 4 grados y formato de medidas en centímetros.</li>
+          <li>Cambiar el avatar de Marketplace y de WhatsApp al bloque amarillo «AL LADO».</li>
+        </ul>
+      </div>
+      <div class="step">
+        <span class="sn2">SEMANA 2</span>
+        <h3>El inventario, re-fichado</h3>
+        <ul>
+          <li>Re-fotografiar y re-fichar el inventario vivo en la plantilla nueva, con numeración continua desde la Pieza 001.</li>
+          <li>Republicar en Marketplace con el formato de ficha; el sitio espeja la misma foto 1 y el mismo orden de datos.</li>
+          <li>Abrir la sección «Ya se fueron» con las ventas ya hechas y su precio.</li>
+        </ul>
+      </div>
+      <div class="step">
+        <span class="sn2">SEMANA 3</span>
+        <h3>La primera Edición del Jueves</h3>
+        <ul>
+          <li>Lanzar la primera edición semanal con día y hora fijos, aunque sea corta: la cita importa más que el tamaño.</li>
+          <li>Activar la ruta puente del QR de WhatsApp para que cada escaneo se cuente antes de abrir la conversación.</li>
+          <li>Primeras piezas de consigna publicadas con su nota de origen.</li>
+        </ul>
+      </div>
+      <div class="step">
+        <span class="sn2">SEMANA 4</span>
+        <h3>La entrega que recluta</h3>
+        <ul>
+          <li>Entran la bolsa impresa y la etiqueta-ficha: cada entrega sale con sus dos QR (catálogo con origen «bolsa» y WhatsApp medible).</li>
+          <li>El incentivo se ofrece al entregar: descuento en porcentaje en la categoría que el cliente elija para su siguiente compra.</li>
+          <li>Revisión de los primeros números: escaneos, conversaciones y fichas vistas, con los parámetros de origen ya activos en el sitio.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="budget">
+      <h3>En qué se van los $300 (estimaciones, no cotizaciones)</h3>
+      <div class="brow"><span>Bolsa plástica translúcida con asas, impresión sencilla a 1–2 tintas (amarillo y negro), tiraje corto<span class="bd">La cara principal repite la retícula de la ficha. Es la pieza que el cliente se lleva puesta por la calle y el metro.</span></span><span class="bv">$140 – $180</span></div>
+      <div class="brow"><span>Etiquetas de cartulina blanca en tira<span class="bd">La ficha en miniatura: número de pieza, estado y defecto si lo hay. Se engrapan a la pieza y cierran el sistema impreso.</span></span><span class="bv">$50 – $70</span></div>
+      <div class="brow"><span>Sello de estado en amarillo señal<span class="bd">Para marcar «Revisado» y el grado de estado en etiqueta y bolsa sin imprimir de nuevo.</span></span><span class="bv">$30 – $50</span></div>
+      <div class="brow total"><span>Total de arranque<span class="bd" style="color:var(--mut)">Dentro del tope autorizado de $300 MXN. Rangos estimados a partir de tirajes cortos locales; se confirman con cotización antes de imprimir.</span></span><span class="bv">$220 – $300</span></div>
+      <p class="note">Sin stickers adicionales: en esta ruta la etiqueta-ficha hace el trabajo del sticker. El diseño de las piezas impresas sale de la lámina base de la Fase 4; el plan no depende de ningún gasto fuera de esta tabla.</p>
+    </div>
+
+    <div class="cols2" style="margin-top:14px">
+      <div class="card">
+        <h3>El incentivo, sin inventar porcentajes</h3>
+        <ul>
+          <li><strong>Mecánica ya decidida:</strong> descuento en porcentaje sobre una categoría a elegir por el cliente, válido en su siguiente compra.</li>
+          <li><strong>Lo que falta:</strong> el porcentaje de cada categoría. No está definido y esta recomendación no lo inventa: queda como decisión del fundador antes de imprimir la bolsa, porque el texto del incentivo va impreso en ella.</li>
+          <li><strong>La estructura sí queda lista:</strong> una fila por categoría del catálogo, un solo porcentaje por fila, revisable cada temporada. En cuanto el fundador fije los números, la tabla se cierra en la Fase 4 sin tocar nada más del sistema.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>La consignación, con lo ya acordado</h3>
+        <ul>
+          <li><strong>Modelo tipo Troquer:</strong> la tienda valúa la pieza, manda al dueño el detalle de precios estimados de venta y paga al primer mes de que el cliente ha conservado su producto (garantía).</li>
+          <li><strong>Sin porcentaje publicado:</strong> el porcentaje que se queda la tienda no está definido; ningún texto de La Ficha lo menciona hasta que exista.</li>
+          <li><strong>La nota de origen es su escaparate:</strong> cada pieza consignada se publica con su nota, y esa publicación es la invitación permanente a consignar para quien la lee.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FASE 4 ================= -->
+<section class="block" id="fase4">
+  <div class="wrap">
+    <div class="next">
+      <h2>Si apruebas La Ficha, sigue la Fase 4: la lámina base</h2>
+      <p>La lámina base es el póster integral de la ruta elegida: la referencia única de la que saldrán el sitio, las publicaciones, la bolsa y las etiquetas. No es un resumen de esta página: es la marca ya dibujada, lista para producirse.</p>
+      <div class="grid">
+        <div class="cell"><strong>Identidad cerrada</strong><span>Logotipo final en sus versiones (completo, bloque «AL LADO», avatar), paleta con códigos y reglas de racionamiento del amarillo, y el sistema tipográfico aplicado: Newsreader, Archivo e IBM Plex Mono en sus jerarquías reales.</span></div>
+        <div class="cell"><strong>Sistema gráfico y foto</strong><span>La ficha maestra en tamaño real, los sellos de estado en sus 4 grados, la numeración de piezas y la guía fotográfica de 5 fotos con la plantilla física descrita paso a paso.</span></div>
+        <div class="cell"><strong>Aplicaciones representativas</strong><span>Portada del sitio con la Edición del Jueves, una publicación de Marketplace lista para copiar, la bolsa translúcida impresa, la etiqueta-ficha frente y reverso con sus dos QR, y la tarjeta de pieza en consigna con su nota de origen.</span></div>
+        <div class="cell"><strong>Copy cerrado</strong><span>Los textos finales en español para sitio, WhatsApp y Marketplace, con la tabla del incentivo por categoría en cuanto el fundador fije los porcentajes, y la frase de tono que protege a la ruta de su riesgo de frialdad.</span></div>
+      </div>
+    </div>
+
+    <div class="pending">
+      <h3>Decisiones que quedan en manos del fundador</h3>
+      <ul>
+        <li><span class="pn">D1</span><span><strong>Aprobar o no esta recomendación.</strong> Tú tienes una favorita desde la Fase 2: si coincide con La Ficha, la Fase 4 arranca de inmediato; si era otra, esta evaluación queda como el contraste documentado y la lámina se construye sobre tu elección con los riesgos de esa ruta declarados.</span></li>
+        <li><span class="pn">D2</span><span><strong>Los porcentajes del incentivo por categoría.</strong> Indispensables antes de imprimir la bolsa, porque el texto del incentivo va en ella. Todo lo demás del arranque puede avanzar sin ellos.</span></li>
+        <li><span class="pn">D3</span><span><strong>El porcentaje de consignación.</strong> No se publica en ningún texto mientras no exista; definirlo cierra la página de consigna del sitio y el mensaje de invitación.</span></li>
+        <li><span class="pn">D4</span><span><strong>Día y hora de la Edición del Jueves.</strong> La recomendación conserva el jueves por continuidad con lo ya publicado en la Fase 2; la hora se fija según cuándo responde mejor el público de Marketplace, y una vez fijada no se mueve: la cita es el producto.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Fundamentos: informe de benchmarking de la Fase 1 (consulta del 18 de diciembre de 2026) y territorios creativos de la Fase 2. Referentes citados: <a href="https://www.vinted.es/">Vinted</a> (ficha uniforme y ventana de 2 días para reportar), <a href="https://www.thredup.com/">ThredUp</a> (edición diaria de 100 piezas), <a href="https://www.uniqlo.com/">Uniqlo</a> y <a href="https://www.hm.com/">H&amp;M</a> (un solo color de acento racionado), Troquer (consignación gestionada en México) y GoTrendier (sin foto estandarizada ni ficha fija, según la Fase 1). Las cifras de presupuesto son estimaciones de arranque, no cotizaciones verificadas. Ningún porcentaje de consignación ni de incentivo aparece en esta página porque ninguno está definido todavía.</p>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var links=document.querySelectorAll('.topnav a.navlink');
+  var secs=[];
+  for(var j=0;j<links.length;j++){
+    var id=links[j].getAttribute('href');
+    if(id&&id.charAt(0)==='#'){var el=document.querySelector(id);if(el)secs.push({link:links[j],el:el});}
+  }
+  function onScroll(){
+    var pos=window.scrollY+140,cur=null;
+    for(var k=0;k<secs.length;k++){if(secs[k].el.offsetTop<=pos)cur=secs[k];}
+    for(var m=0;m<secs.length;m++){secs[m].link.classList.toggle('active',cur===secs[m]);}
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
+</body>
+</html>
