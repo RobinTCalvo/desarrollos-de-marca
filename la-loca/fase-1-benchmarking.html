@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Benchmarking — La Loca (Fase 1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --ink:#131313; --muted:#5c5c58; --line:#131313; --soft:#f2f2ed; --card:#ffffff;
+  --red:#e8420c; --orange:#ff5c1c; --yellow:#ffc800; --green:#177245; --blue:#2438d6; --pink:#ff8fb1; --lilac:#c9b8ff;
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#101010; --ink:#f4f4ee; --muted:#a9a9a0; --line:#f4f4ee; --soft:#1b1b1b; --card:#171717; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--blue);text-underline-offset:3px}
+@media (prefers-color-scheme: dark){ a{color:#9db0ff} }
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px 64px}
+.mono{font-family:"IBM Plex Mono",monospace}
+.display{font-family:"Anton",sans-serif;text-transform:uppercase;line-height:.92;letter-spacing:.01em;font-weight:400}
+
+/* TOP */
+.topbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 0 14px;border-bottom:2px solid var(--line);font-family:"IBM Plex Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.topbar strong{background:var(--ink);color:var(--bg);padding:4px 8px}
+.hero{padding:28px 0 8px}
+.hero h1{font-size:clamp(52px,11vw,118px);margin:6px 0 0}
+.hero h1 .r{color:var(--red)} .hero h1 .outline{-webkit-text-stroke:2px var(--ink);color:transparent}
+@media (prefers-color-scheme: dark){ .hero h1 .outline{-webkit-text-stroke:2px var(--ink)} }
+.kicker{display:inline-block;background:var(--red);color:#fff;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:12px;padding:7px 10px}
+.sub{font-size:clamp(18px,2.4vw,24px);font-weight:600;max-width:820px;margin:18px 0 0;line-height:1.35}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{border:1.5px solid var(--line);padding:8px 11px;font-size:13px;font-weight:600;background:var(--card)}
+.meta span b{background:var(--yellow);color:#111;padding:1px 5px}
+
+/* Pattern strip - founder territory demo */
+.pattern{margin:26px 0 0;border:2px solid var(--line);overflow:hidden}
+.pattern-row{display:flex;white-space:nowrap;font-family:"Anton",sans-serif;text-transform:uppercase;font-size:28px;line-height:1;padding:10px 0}
+.pattern-row.red{background:var(--red);color:#fff}
+.pattern-row.blue{background:#bfe0ff;color:var(--red)}
+.pattern-row.yellow{background:var(--yellow);color:#111}
+.blocks{display:grid;grid-template-columns:repeat(4,1fr)}
+.blocks div{padding:16px 12px;font-family:"Anton",sans-serif;text-transform:uppercase;font-size:18px;line-height:1.05;min-height:92px;display:flex;align-items:flex-end}
+.blocks div:nth-child(1){background:#111;color:#fff}.blocks div:nth-child(2){background:var(--green);color:#fff}.blocks div:nth-child(3){background:var(--orange);color:#fff}.blocks div:nth-child(4){background:var(--pink);color:#111}
+.caption{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted);margin-top:8px}
+
+/* Legend */
+.legend{margin-top:26px;border:2px solid var(--line);padding:16px;background:var(--soft)}
+.legend h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;border:1.5px solid var(--line);padding:5px 8px;background:var(--card);min-height:28px}
+.tag i{width:10px;height:10px;display:inline-block;border:1.5px solid var(--line);flex:none}
+.tag.vivo i{background:var(--green)} .tag.comp i{background:var(--blue)} .tag.ind i{background:var(--yellow)} .tag.fund i{background:var(--red)} .tag.hip i{background:var(--lilac)} .tag.rec i{background:var(--orange)} .tag.no i{background:transparent;position:relative}
+.legend p{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
+
+/* Sections */
+section{margin-top:52px}
+.sec-head{display:flex;gap:16px;align-items:flex-start;border-top:3px solid var(--line);padding-top:16px}
+.sec-num{font-family:"Anton",sans-serif;font-size:34px;background:var(--ink);color:var(--bg);width:52px;height:52px;flex:none;display:grid;place-items:center}
+.sec-head h2{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(28px,4.5vw,44px);line-height:.95;margin:2px 0 6px}
+.sec-head p{margin:0;color:var(--muted);max-width:760px;font-size:15.5px}
+h3.subh{font-size:20px;margin:28px 0 10px;font-weight:800}
+p{font-size:15.5px}
+.small{font-size:13.5px;color:var(--muted)}
+ul.tight{margin:8px 0;padding-left:20px} ul.tight li{margin:6px 0;font-size:15px}
+
+/* Executive cards */
+.exec{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.exec article{border:2px solid var(--line);padding:18px;background:var(--card)}
+.exec article:nth-child(1){box-shadow:8px 8px 0 var(--red)} .exec article:nth-child(2){box-shadow:8px 8px 0 var(--yellow)} .exec article:nth-child(3){box-shadow:8px 8px 0 var(--blue)}
+.exec .n{font-family:"Anton",sans-serif;font-size:40px;line-height:1}
+.exec h3{margin:8px 0 6px;font-size:17px;line-height:1.25}
+.exec p{margin:0;font-size:14.5px;color:var(--muted)}
+.callout{margin-top:18px;border:2px solid var(--line);background:#111;color:#fff;padding:18px}
+@media (prefers-color-scheme: dark){ .callout{background:#f4f4ee;color:#111} }
+.callout strong{color:var(--yellow)} @media (prefers-color-scheme: dark){ .callout strong{color:var(--red)} }
+.callout p{margin:0;font-size:16px}
+
+/* Founder context */
+.founder{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:18px}
+.founder .box{border:2px solid var(--line);padding:18px}
+.founder .box.red{ background:var(--red);color:#fff;border-color:var(--red)}
+.founder .box.red a{color:#fff}
+.founder dl{margin:0} .founder dt{font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;opacity:.85;margin-top:12px} .founder dt:first-child{margin-top:0}
+.founder dd{margin:2px 0 0;font-weight:700;font-size:15.5px;line-height:1.4}
+
+/* Filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.filters button{min-height:40px;padding:9px 14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:13.5px;cursor:pointer;text-transform:uppercase;letter-spacing:.03em}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.filters button:focus-visible, a:focus-visible, summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* Competitor cards */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.card{border:2px solid var(--line);background:var(--card);padding:18px;display:flex;flex-direction:column;gap:10px}
+.card.hide{display:none}
+.card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h3{margin:0;font-size:19px;line-height:1.2}
+.card h3 span{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:3px}
+.price{font-family:"Anton",sans-serif;font-size:26px;line-height:1;white-space:nowrap}
+.price small{display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:500;color:var(--muted);margin-top:4px;white-space:normal;text-align:right}
+.card dl{margin:0;display:grid;gap:7px}
+.card dt{font-family:"IBM Plex Mono",monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.card dd{margin:1px 0 0;font-size:14.5px}
+.card .foot{margin-top:auto;padding-top:10px;border-top:1.5px dashed var(--line);font-size:13px;color:var(--muted)}
+.card.star{border-width:3px}
+.badge-star{background:var(--yellow);color:#111;font-weight:900;font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:4px 7px;display:inline-block}
+
+/* Price bars */
+.bars{border:2px solid var(--line);padding:18px;margin-top:18px;background:var(--card)}
+.bars h3{margin:0 0 4px;font-size:16px}
+.bar-row{display:grid;grid-template-columns:190px 1fr 92px;gap:10px;align-items:center;margin-top:12px;font-size:13.5px}
+.bar-track{height:22px;background:var(--soft);border:1.5px solid var(--line);position:relative}
+.bar-fill{height:100%}
+.bar-val{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;text-align:right}
+
+/* Matrix table -> cards on mobile */
+.matrix{width:100%;border-collapse:collapse;margin-top:16px;font-size:13.5px}
+.matrix th,.matrix td{border:1.5px solid var(--line);padding:10px;vertical-align:top;text-align:left}
+.matrix th{background:var(--ink);color:var(--bg);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.matrix tr.hl td{background:color-mix(in srgb, var(--yellow) 22%, var(--card));font-weight:600}
+
+/* Saturated vs free */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.vs .col{border:2px solid var(--line);padding:18px}
+.vs .col.bad{background:#111;color:#f4f4ee} .vs .col.bad .small{color:#c9c9c0}
+.vs .col.good{background:color-mix(in srgb, var(--green) 10%, var(--card))}
+.vs h3{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:22px;margin:0 0 10px}
+.vs ul{margin:0;padding-left:18px} .vs li{margin:9px 0;font-size:14.5px} .vs li b{display:block}
+
+/* Territory table */
+.terr{margin-top:16px;display:grid;gap:10px}
+.terr-row{display:grid;grid-template-columns:1.2fr .55fr 1.6fr;gap:0;border:2px solid var(--line)}
+.terr-row>div{padding:13px 14px;font-size:14.5px}
+.terr-row>div+div{border-left:1.5px solid var(--line)}
+.terr-row .res{font-weight:800}
+.verdict{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:20px;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--green);color:#fff}
+.terr-head{display:grid;grid-template-columns:1.2fr .55fr 1.6fr;font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+
+/* Market data */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.stat{border:2px solid var(--line);padding:18px;background:var(--card)}
+.stat .big{font-family:"Anton",sans-serif;font-size:clamp(30px,4vw,42px);line-height:1}
+.stat p{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.no-list{border:2px dashed var(--red);padding:18px;margin-top:16px}
+.no-list h3{margin:0 0 8px;color:var(--red);font-size:17px}
+.no-list li{font-size:14.5px;margin:7px 0}
+
+/* Gaps */
+.gaps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.gap{border:2px solid var(--line);padding:18px;background:var(--card)}
+.gap .num{font-family:"IBM Plex Mono",monospace;font-size:12px;background:var(--ink);color:var(--bg);display:inline-block;padding:3px 7px}
+.gap h3{margin:10px 0 6px;font-size:17px;line-height:1.3}
+.gap p{margin:0;font-size:14.5px;color:var(--muted)}
+.gap.hero-gap{grid-column:1/-1;background:var(--red);color:#fff;border-color:var(--red)}
+.gap.hero-gap p{color:#ffe9e2}.gap.hero-gap .num{background:#fff;color:var(--red)}
+
+/* Close */
+.close-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.close-grid .box{border:2px solid var(--line);padding:18px}
+.close-grid .box.decide{background:var(--yellow);color:#111;border-color:#111}
+details{border:2px solid var(--line);margin-top:12px;background:var(--card)}
+summary{min-height:44px;padding:12px 16px;font-weight:800;cursor:pointer;font-size:15px}
+details .inside{padding:0 16px 16px;font-size:14px}
+details li{margin:6px 0;word-break:break-word}
+footer{margin-top:52px;border-top:3px solid var(--line);padding-top:16px;font-size:13px;color:var(--muted)}
+.quote{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(24px,4vw,38px);line-height:1.05;margin:22px 0 0}
+.quote span{color:var(--red)}
+
+@media (max-width:820px){
+  .exec,.stats{grid-template-columns:1fr}
+  .grid,.vs,.founder,.gaps,.close-grid{grid-template-columns:1fr}
+  .blocks{grid-template-columns:1fr 1fr}
+  .bar-row{grid-template-columns:1fr;gap:4px}.bar-val{text-align:left}
+  .terr-head{display:none}.terr-row{grid-template-columns:1fr}.terr-row>div+div{border-left:none;border-top:1.5px solid var(--line)}.verdict{padding:10px}
+  .matrix thead{display:none}.matrix,.matrix tbody,.matrix tr,.matrix td{display:block;width:100%}
+  .matrix tr{margin-bottom:12px;border:2px solid var(--line)}
+  .matrix td{border:none;border-top:1px solid var(--line);padding:9px 12px}
+  .matrix td:first-child{border-top:none;font-weight:800;font-size:15px;background:var(--soft)}
+  .matrix td::before{content:attr(data-l);display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:2px}
+  .matrix td:first-child::before{display:none}
+  .price small{text-align:left}.card-top{flex-direction:column}
+}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar"><span><strong>La Loca</strong> &nbsp;Desarrollo integral de marca</span><span>Fase 1 de 7 · Entrega para aprobación</span></div>
+
+  <header class="hero">
+    <span class="kicker">Investigación y benchmarking</span>
+    <h1><span class="r">Bench</span><br><span class="outline">marking</span></h1>
+    <p class="sub">Qué vende hoy el mercado de despedidas de soltera y cumpleaños de mascotas en México, a qué precio, con qué códigos — y dónde está el espacio libre para La Loca.</p>
+    <div class="meta">
+      <span>Consulta: <b>19 de diciembre de 2026</b></span>
+      <span>Nichos: <b>Despedidas + Mascotas</b></span>
+      <span>Presupuesto confirmado: <b>$2,000 MXN revolventes</b></span>
+      <span>Promesa: <b>Entrega en menos de 1 semana</b></span>
+    </div>
+
+    <div class="pattern" aria-hidden="true">
+      <div class="pattern-row blue"><span>FIESTA&nbsp;·&nbsp;FIESTA&nbsp;·&nbsp;FIESTA&nbsp;·&nbsp;FIESTA&nbsp;·&nbsp;FIESTA&nbsp;·&nbsp;</span></div>
+      <div class="blocks"><div>New idea!</div><div>It's now or never!</div><div>Every day!</div><div>Tu idea, bien loca</div></div>
+      <div class="pattern-row red"><span>HANGRY&nbsp;&nbsp;HANGRY&nbsp;&nbsp;HANGRY&nbsp;&nbsp;HANGRY&nbsp;&nbsp;</span></div>
+    </div>
+    <p class="caption">Referencias del tablero Pinterest del fundador, recibidas el 19-dic-2026 en video: tipografía editorial gigante, bloques de color saturado, etiqueta como diseño y repetición tipográfica. El contraste con la competencia está en la sección 06: ese territorio está libre.</p>
+
+    <div class="legend">
+      <h3>Cómo leer esta página — cada dato lleva su etiqueta</h3>
+      <div class="tags">
+        <span class="tag comp"><i></i>Comprobado · fuente oficial</span>
+        <span class="tag vivo"><i></i>Verificado en vivo 19-dic-2026</span>
+        <span class="tag ind"><i></i>Índice · buscador, sin abrir en vivo</span>
+        <span class="tag fund"><i></i>Dato del fundador</span>
+        <span class="tag hip"><i></i>Hipótesis</span>
+        <span class="tag rec"><i></i>Recomendación</span>
+        <span class="tag no"><i></i>No verificado</span>
+      </div>
+      <p>Los precios de índice vienen de crawls de buscador de hasta 362 días: sirven como piso de mercado, no como precio vigente confirmado. Solo dos fichas se abrieron y verificaron en vivo el 19 de diciembre de 2026: ENGAGED y Mister Lukas. Nada en esta página es una cifra inventada: lo que no se pudo comprobar está listado como «No verificado» en la sección 07.</p>
+    </div>
+  </header>
+
+  <!-- 01 RESUMEN -->
+  <section id="resumen">
+    <div class="sec-head"><div class="sec-num">01</div><div><h2>Resumen ejecutivo</h2><p>Tres hallazgos sostienen toda la fase. El resto del documento es la evidencia detrás de cada uno.</p></div></div>
+    <div class="exec">
+      <article><div class="n">01</div><h3>Nadie une los dos nichos en México</h3><p>En la evidencia reunida no hay una marca dominante que combine despedida + mascota bajo una misma arquitectura de kit en 3 modalidades —prearmado, semipersonalizable y desde cero— con entrega en menos de una semana. La competencia está fragmentada en cuatro mundos que no se hablan entre sí.</p></article>
+      <article><div class="n">02</div><h3>El hueco más claro: la fiesta de mascota sin pastel</h3><p>Nadie vende en México el kit de fiesta <strong>no comestible</strong> para mascotas —decoración, disfraz y papelería personalizada— como producto central. Hoy ese formato lo cubren importados genéricos de Amazon ($195.65) y Etsy, sin nombre, sin español y sin personalización.</p></article>
+      <article><div class="n">03</div><h3>El gusto del fundador coincide con el hueco visual</h3><p>El territorio editorial del tablero —tipo condensada gigante, bloques saturados, ancla rojo/naranja, etiqueta protagonista— no lo ocupa ningún competidor observado en ninguno de los dos nichos. Despedidas = rosa/dorado + script. Mascotas = crema/pastel + huellita + script vintage.</p></article>
+    </div>
+    <div class="callout"><p><strong>Sobre la velocidad:</strong> entregar en menos de una semana sí diferencia frente a talleres (10–30 días de anticipación), pero <strong>no</strong> frente a Amazon (1–2 días) ni frente a pastelerías caninas (24 h). La diferenciación tiene que venir de curaduría, español mexicano, personalización real con nombre y fecha, y presentación — no solo de rapidez.</p></div>
+
+    <div class="founder">
+      <div class="box red">
+        <span class="tag fund" style="background:#fff"><i></i>Dato del fundador — confirmado</span>
+        <dl>
+          <dt>Presupuesto de arranque</dt><dd>~$2,000 MXN, revolventes: lo que se vende repone el siguiente lote. Confirmado en MXN — ya no es hipótesis.</dd>
+          <dt>Canales</dt><dd>Tienda en línea propia, Facebook Marketplace y WhatsApp.</dd>
+          <dt>Alcance probable del presupuesto · Hipótesis fundada, a costear en la Fase 2</dt><dd>Incompatible con inventario amplio de totebags + playeras + vasos. Sí compatible con papelería, stickers, papel china y sobres: bajo costo unitario y personalización por impresión bajo demanda.</dd>
+        </dl>
+      </div>
+      <div class="box">
+        <span class="tag rec"><i></i>Recomendación</span>
+        <h3 style="margin:12px 0 6px;font-size:18px">Los cuatro mundos de la competencia</h3>
+        <ul class="tight">
+          <li><b>Marketplaces genéricos importados:</b> $165–$399 MXN, sin marca ni personalización.</li>
+          <li><b>Boutique nupcial premium local:</b> ENGAGED (Monterrey), piezas de $25 a $1,300.</li>
+          <li><b>Talleres de personalización por WhatsApp:</b> trabajo real a la medida, pero cotización opaca y 10–30 días.</li>
+          <li><b>Pastelerías caninas locales:</b> paquetes de fiesta comestibles $350–$550, listos en 24 h.</li>
+        </ul>
+        <p class="small">La Loca no compite de frente con ninguno: ocuparía el espacio entre ellos — kit cerrado, con precio público, personalizado y con diseño propio.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 DESPEDIDAS -->
+  <section id="despedidas">
+    <div class="sec-head"><div class="sec-num">02</div><div><h2>Directos · Despedidas de soltera</h2><p>El piso de precio lo pone el importado sin marca; el techo local, una boutique de Monterrey. En medio, talleres que personalizan de verdad pero tardan semanas y no publican precio de kit.</p></div></div>
+
+    <div class="filters" role="group" aria-label="Filtrar competidores">
+      <button type="button" data-filter="all" aria-pressed="true">Todos</button>
+      <button type="button" data-filter="despedida" aria-pressed="false">Despedidas</button>
+      <button type="button" data-filter="mascotas" aria-pressed="false">Mascotas</button>
+      <button type="button" data-filter="internacional" aria-pressed="false">Internacional / otras categorías</button>
+    </div>
+
+    <div class="grid" id="compGrid">
+      <article class="card" data-cat="despedida">
+        <div class="card-top"><h3>Amazon MX — genéricos sin marca<span>Marketplace · el piso de precio</span></h3><div class="price">$165–$399<small>kits base · Índice</small></div></div>
+        <span class="tag ind"><i></i>Índice · crawl 277–362 días, no re-verificado en vivo</span>
+        <dl>
+          <dt>Oferta</dt><dd>Grupo Carnavallia Kit Novia (velo + banda + tiara + tatuajes) <b>$165</b>; set 3 pzs Bride To Be <b>$178</b>; AivaToba 5 pzs <b>$194.65</b>; VASA NAMA 16 pzs <b>$219</b>; Naler 16 pzs <b>$399</b>; decoración globos rosa <b>$199.90</b>. Sets por invitada: Wavyknot 40 pzs / 8 personas <b>$777.69</b>; Irenare 36 pzs / 6 personas <b>$892.31</b>; FillTouch 64 pzs <b>$1,921.40</b> (~$34/unidad).</dd>
+          <dt>Posicionamiento e identidad</dt><dd>Ninguno: SEO por palabras clave, el título es la lista de contenido. Foto sobre fondo blanco, rosa / rose gold / dorado.</dd>
+          <dt>Tono y experiencia</dt><dd>Ficha técnica traducida. Personalización cero (solo talla/color). Entrega Prime declarada de 1–2 días en índice.</dd>
+        </dl>
+        <div class="foot">Lectura: esto es lo que La Loca <b>no</b> puede ganar por precio. Fuente: <a href="https://www.amazon.com.mx/despedida-de-soltera-kit/s?k=despedida+de+soltera+kit" target="_blank" rel="noopener">amazon.com.mx — búsqueda «despedida de soltera kit»</a> (&gt;60,000 resultados).</div>
+      </article>
+
+      <article class="card star" data-cat="despedida">
+        <div class="card-top"><h3>ENGAGED — Monterrey <span class="badge-star">★ Referente directo más cercano</span><span>Boutique nupcial · Shopify propia + tienda física</span></h3><div class="price">$400<small>Kit Bride Must Have · Vivo</small></div></div>
+        <span class="tag vivo"><i></i>Verificado en vivo · 19-dic-2026</span>
+        <dl>
+          <dt>Oferta verificada</dt><dd><b>Kit Bride Must Have $400</b> — kit de <i>emergencia</i> para el día de la boda, no de fiesta: rehidratación, alcohol, curitas, aspirinas, costurero, chicle, mentas, pasadores, Alka-Seltzer, toallitas, hilo dental. En stock («solo quedan 10»). En la misma página: <b>Bridal Starter Pack $2,619</b>, Bridal Planner Combo $1,549, Bridal Sash $480.</dd>
+          <dt>Resto del catálogo · Índice</dt><dd>10 Play Ten Bride Edition $658 · Tote Bag Personalizada $400 · Diadema Bride Diamond $350 · Termo XL White Bride $1,250 · Pareja de termos Bride &amp; Groom $1,300 · Carta For The Bride $60 · Tatuajes Bride $25.</dd>
+          <dt>Identidad y tono</dt><dd>Rosa pálido + blanco + negro; logotipo serif «ENGAGED» con «bridal house» en script; «Bride» en script blanco sobre foto rosa. Inglés aspiracional con español funcional: textos de envío en inglés sin localizar — fricción visible.</dd>
+          <dt>Experiencia</dt><dd>Recogida en Calzada del Valle 111, Monterrey, «normalmente listo en 24 horas»; WhatsApp flotante. Personalización por variante (color/frase), sin configurador por nombre/fecha visible en la ficha verificada.</dd>
+        </dl>
+        <div class="foot">Lectura: premium y novia-céntrico. Sin línea de invitadas en kit y sin línea de mascotas. Fuente: <a href="https://engaged.mx/products/kit-bride-must-have-21813" target="_blank" rel="noopener">engaged.mx — Kit Bride Must Have</a>.</div>
+      </article>
+
+      <article class="card" data-cat="despedida">
+        <div class="card-top"><h3>Talleres de personalización<span>Bodas.com.mx · Zapopan, GDL, Toluca, SLP y nacionales</span></h3><div class="price">desde $25<small>recuerdos · Índice dic-2026</small></div></div>
+        <span class="tag ind"><i></i>Índice</span>
+        <dl>
+          <dt>Amarelo Party Studio (Zapopan)</dt><dd>Kits de despedida a la carta: playeras, gorras, termos, tutús, diademas, collares, sombreros, bolsas de playa, batas de satín y pantuflas personalizadas. Recuerdos <b>desde $25</b>. <b>Mínimo 15 días de anticipación; entrega 10–15 días</b> según artículo. Pago por tienda en línea vía Facebook, depósito, OXXO/7-Eleven; envíos a todo México.</dd>
+          <dt>Even T-Shirts GDL</dt><dd>Playeras, gorras, cilindros, pantuflas, batas, cosmetiqueras y tazas, <b>hasta $600</b>. <b>30 días de anticipación; entrega 7–10 días hábiles</b>.</dd>
+          <dt>FOS · Kong Merch · Nova Contralux · ROBES</dt><dd>FOS: playeras <b>desde $189</b>, bordado desde 12 pzs, impresión digital desde 1 pz, foto de aprobación en tiempo real. Kong: editor en línea y «pedidos urgentes», con frases de catálogo como «Team Bride». Nova (Toluca): solo WhatsApp y cotización, sin precio público. ROBES (SLP): batas, kits para damas, termos, cosmetiqueras <b>y tote bags</b>, todo por WhatsApp/Instagram.</dd>
+        </dl>
+        <div class="foot">Patrón: personalización real (nombre / rol / fecha) pero <b>cotización opaca, sin precio de kit cerrado y tiempos de 1 a 4 semanas</b>. Ahí está la brecha operativa de La Loca. Fuentes: <a href="https://www.bodas.com.mx/recuerdos-para-boda/amarelo-party-studio--e134836" target="_blank" rel="noopener">Bodas.com.mx — Amarelo</a> · <a href="https://www.bodas.com.mx/recuerdos-para-boda/even-t-shirts-gdl--e192635" target="_blank" rel="noopener">Even</a> · <a href="https://fos.com.mx/pages/camisetas-para-despedida-de-soltera" target="_blank" rel="noopener">FOS</a> · <a href="https://www.kongmerch.com.mx/blogs/kong-blog/playeras-para-despedida-de-soltera-personalizadas" target="_blank" rel="noopener">Kong Merch</a>.</div>
+      </article>
+
+      <article class="card" data-cat="despedida">
+        <div class="card-top"><h3>Fantasías Miguel<span>Cadena generalista de papelería y fiesta · 35+ sucursales</span></h3><div class="price">—<small>sin kit cerrado observado</small></div></div>
+        <span class="tag ind"><i></i>Índice</span>
+        <dl>
+          <dt>Oferta</dt><dd>Manualidades, papelería y decoración con secciones por ocasión (cumpleaños, baby shower, bautizo). Guías de terceros la citan, junto a Party City, como tienda con sección de despedida.</dd>
+          <dt>Lectura</dt><dd>Compite como <b>proveedor de insumos para hacerlo tú misma</b>, no como kit curado. Es competencia por el peso, no por la ocasión resuelta.</dd>
+          <dt>No verificado</dt><dd>No se encontró en esta pasada una cadena mexicana de fiesta con <i>línea propia</i> de despedida/mascotas, con branding y kit cerrado. Se marca como hueco, no como hecho absoluto.</dd>
+        </dl>
+        <div class="foot">Fuente: <a href="https://tienda.fantasiasmiguel.com/pages/fantasias-miguel-sucursales-cdmx" target="_blank" rel="noopener">tienda.fantasiasmiguel.com</a> · guía citada: lasamigasdelanovia.com.</div>
+      </article>
+    </div>
+
+    <div class="bars" aria-label="Comparación de precios de kits">
+      <h3>Piso de precio observado por formato <span class="mono" style="font-size:11px;color:var(--muted)">MXN · consulta dic-2026 · ver etiqueta de cada competidor</span></h3>
+      <p class="small" style="margin:0">Barras en escala proporcional al precio mayor ($2,619). Compara el producto de entrada de cada formato, no productos equivalentes: sirve para ver dónde queda el dinero, no para fijar el precio de La Loca (eso se costea en fases posteriores).</p>
+      <div class="bar-row"><span>Amazon MX — kit genérico</span><div class="bar-track"><div class="bar-fill" style="width:6.3%;background:var(--muted)"></div></div><span class="bar-val">$165</span></div>
+      <div class="bar-row"><span>Elvess (Amazon) — kit mascota importado</span><div class="bar-track"><div class="bar-fill" style="width:7.5%;background:var(--pink)"></div></div><span class="bar-val">$195.65</span></div>
+      <div class="bar-row"><span>Mister Lukas — Paquete Fiesta Individual</span><div class="bar-track"><div class="bar-fill" style="width:13.4%;background:var(--green)"></div></div><span class="bar-val">$350</span></div>
+      <div class="bar-row"><span>ENGAGED — Kit Bride Must Have</span><div class="bar-track"><div class="bar-fill" style="width:15.3%;background:var(--red)"></div></div><span class="bar-val">$400</span></div>
+      <div class="bar-row"><span>Mister Lukas — Paquete Fiesta Amigos</span><div class="bar-track"><div class="bar-fill" style="width:21%;background:var(--green)"></div></div><span class="bar-val">$550</span></div>
+      <div class="bar-row"><span>ENGAGED — Bridal Starter Pack</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--ink)"></div></div><span class="bar-val">$2,619</span></div>
+    </div>
+  </section>
+
+  <!-- 03 MASCOTAS -->
+  <section id="mascotas">
+    <div class="sec-head"><div class="sec-num">03</div><div><h2>Directos · Cumpleaños de mascotas</h2><p>El mercado mexicano de fiesta para mascotas es, hoy, un mercado de pasteles. Todo lo demás —decoración, papelería, disfraz coordinado— llega importado y genérico.</p></div></div>
+    <div class="grid">
+      <article class="card star" data-cat="mascotas">
+        <div class="card-top"><h3>Mister Lukas — Coyoacán, CDMX <span class="badge-star">★ Referente directo en mascotas</span><span>Pastelería canina gourmet · desde 2018 · 4.8★ Google (+237 reseñas, según su banner)</span></h3><div class="price">$350–$550<small>paquetes fiesta · Vivo</small></div></div>
+        <span class="tag vivo"><i></i>Verificado en vivo · 19-dic-2026</span>
+        <dl>
+          <dt>Oferta verificada</dt><dd><b>Pastel Hueso $299</b> (700 g, +letrero). <b>Paquete Fiesta Individual Minis $350 / Medianas $450</b> (pastel + helado + galletas + bandana). <b>Paquete Fiesta Amigos / Manada / Mega / Consentidos $550</b> (pastel + 3 helados + 3 bolsas de galletas + 3 bandanas; Manada = 12 cupcakes con toppers con <b>foto de la mascota</b>). Docena de cupcakes personalizados <b>$399</b>.</dd>
+          <dt>Personalización</dt><dd>Drip rosa/azul/verde/amarillo incluido; nombre desde <b>$20</b>; chispas de tocino +$29.</dd>
+          <dt>Experiencia</dt><dd><b>Pedidos listos en 24 horas</b>. Pick Up Express o Uber Flash/DiDi. Pedido por WhatsApp; pago por transferencia, OXXO o 7-Eleven.</dd>
+          <dt>Identidad y tono</dt><dd>Crema / café / verde; logo script rojo tipo sello vintage; huellitas y hueso como iconos centrales. Tono «perrijo / consentido».</dd>
+        </dl>
+        <div class="foot">Lectura: es el estándar operativo a igualar en tiempo (24 h) — pero vende comida, no la fiesta completa. Fuente: <a href="https://www.pastelesparaperros.com/" target="_blank" rel="noopener">pastelesparaperros.com</a>.</div>
+      </article>
+
+      <article class="card" data-cat="mascotas">
+        <div class="card-top"><h3>Pastelerías locales y adyacentes<span>Galletería Orejitas · Punky Bakery · Dog Cake Factory · Suhuellita</span></h3><div class="price">desde $120<small>cupcakes · Índice</small></div></div>
+        <span class="tag ind"><i></i>Índice</span>
+        <dl>
+          <dt>Galletería Orejitas (CDMX, desde 2017)</dt><dd>Repostería artesanal, pasteles y cupcakes personalizados y «complementos de fiesta personalizados»; +1,000 celebraciones declaradas. Pedido por WhatsApp, entregas CDMX/Tizayuca. Sin precios públicos en el extracto de índice.</dd>
+          <dt>Punky Bakery (Guadalajara)</dt><dd>Paquetes <b>desde $230</b>; 6 cupcakes <b>$120</b>. Pedido por WhatsApp.</dd>
+          <dt>Dog Cake Factory (Tecámac)</dt><dd>«Viva Box» <b>$129</b> (premios + <b>sticker personalizado</b>); productos temáticos $99–$169; preventa por teléfono. Es el único actor local visto que mete un sticker personalizado en una caja de celebración.</dd>
+          <dt>Suhuellita — tote con foto de mascota</dt><dd>Tote de algodón 38×40 cm estampada con foto + nombre de la mascota: <b>$190 una cara / $250 dos caras</b>, sobrepedido con 50% de anticipo, solo entregas personales en CDMX. Prueba que la tote + mascota tiene demanda — y muestra la fricción del modelo artesanal.</dd>
+        </dl>
+        <div class="foot">Fuentes: <a href="https://www.galleteriaorejitas.com/" target="_blank" rel="noopener">galleteriaorejitas.com</a> · Punky Bakery vía Voofla · Dog Cake Factory vía nota de sep-2025 en conociendoamiperro.com · <a href="https://sites.google.com/view/suhuellita/tote-bags/bolsitas-personalizadas" target="_blank" rel="noopener">Suhuellita</a>.</div>
+      </article>
+
+      <article class="card" data-cat="mascotas">
+        <div class="card-top"><h3>Petco México<span>Cadena · tienda + app · 141+ tiendas</span></h3><div class="price">Gratis<small>galleta con registro · Índice</small></div></div>
+        <span class="tag ind"><i></i>Índice</span>
+        <dl>
+          <dt>Oferta</dt><dd>En la evidencia reunida, Petco <b>no vende un kit de fiesta</b>: blog de ideas (fiesta, pastel, spa, grooming) y <b>galleta de cumpleaños gratis</b> registrando a la mascota en la Petco App.</dd>
+          <dt>Lectura</dt><dd>Su rol es canal y tráfico, y celebración dentro de tienda — no papelería de fiesta. Es un posible aliado o escaparate mental, no un competidor de kit.</dd>
+          <dt>Advertencia · No verificado</dt><dd>Un sitio de terceros atribuye a «Petco» pasteles de $9.99–$19.99 USD. No es fuente oficial: <b>no usar</b>.</dd>
+        </dl>
+        <div class="foot">Fuentes: <a href="https://blog.petco.com.mx/como-puedo-festejar-a-mi-perro/" target="_blank" rel="noopener">blog.petco.com.mx</a> · <a href="https://www.petco.com.mx/somospetco" target="_blank" rel="noopener">petco.com.mx/somospetco</a>.</div>
+      </article>
+
+      <article class="card" data-cat="mascotas">
+        <div class="card-top"><h3>Elvess — kit importado en Amazon MX<span>El formato que La Loca podría nacionalizar</span></h3><div class="price">$195.65<small>lista $269.99 · Índice</small></div></div>
+        <span class="tag ind"><i></i>Índice</span>
+        <dl>
+          <dt>Oferta</dt><dd>Kit Cumpleaños Perro: gorro + pañuelo + 2 banderines «¡Feliz Cumpleaños!», en rosa. Sin personalización alguna.</dd>
+          <dt>Lectura</dt><dd>Es exactamente el formato de kit no comestible que falta en México — hoy cubierto por un importado genérico. La oportunidad no es inventar el formato: es hacerlo con nombre, edad, español y papelería coordinada.</dd>
+          <dt>Referencia oficial de precios · CONDUSEF, oct-2024</dt><dd>Pasteles para mascotas de <b>$150</b> (4 mascotas) a <b>$420</b> (16); fiestas de <b>$600</b> (individual) a <b>$1,700</b> (con amigos y regalos). Precios levantados en ago-2024: piso histórico, no precio vigente.</dd>
+        </dl>
+        <div class="foot">Fuentes: <a href="https://www.amazon.com.mx/dp/B0CJ84KGRK/ref=cm_sw_r_cso_fm_apin_dp_5G5TKQW9X1DVQTYTD8NE" target="_blank" rel="noopener">amazon.com.mx — Elvess B0CJ84KGRK</a> · <a href="https://revista.condusef.gob.mx/presupuesto/2024/10/cuanto-cuesta-consentir-mascota/" target="_blank" rel="noopener">CONDUSEF — ¿Cuánto cuesta consentir a tu mascota?</a></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 04 INDIRECTOS -->
+  <section id="indirectos">
+    <div class="sec-head"><div class="sec-num">04</div><div><h2>Indirectos y plataformas</h2><p>Etsy enseña dos modelos opuestos: la plantilla digital que la clienta edita sola, y el bundle físico coordinado. Las plataformas de bodas generan leads, no venden kits.</p></div></div>
+    <div class="grid">
+      <article class="card" data-cat="despedida">
+        <div class="card-top"><h3>Etsy — digitales<span>La personalización la hace la clienta</span></h3><div class="price">$5–$15<small>USD por descarga · Índice</small></div></div>
+        <span class="tag ind"><i></i>Índice</span>
+        <dl>
+          <dt>Oferta</dt><dd>DahliaPaperBoutique: juegos imprimibles «Last Rodeo» <b>MX$201.65</b>. BerryDesignsShop: invitación editable en Templett <b>MX$304.40</b>. MegPartyDesigns: bundles editables en Canva (invitación + itinerario de 20 págs. + 10 juegos + hangover kit) <b>~$14.55–$14.64 USD</b>. CattykatShop: «newspaper kit» <b>$5.43 USD</b>.</dd>
+          <dt>Modelo</dt><dd>Plantilla editable (Canva/Templett), descarga instantánea, cero inventario.</dd>
+          <dt>Relevancia para La Loca</dt><dd>Con $2,000 MXN confirmados, la capa digital/imprimible es el activo barato: se diseña una vez y se personaliza por impresión corta.</dd>
+        </dl>
+        <div class="foot">Fuentes: <a href="https://www.etsy.com/mx/listing/4326535691/juegos-para-despedidas-de-soltera-de" target="_blank" rel="noopener">Etsy — DahliaPaperBoutique</a> y listings citados en el informe.</div>
+      </article>
+      <article class="card" data-cat="despedida">
+        <div class="card-top"><h3>Etsy — físicos<span>Bundles por tema</span></h3><div class="price">$45–$75<small>USD por bundle · Índice</small></div></div>
+        <span class="tag ind"><i></i>Índice</span>
+        <dl>
+          <dt>Oferta</dt><dd>Bolsas de hangover kit $0.55–$10.70 USD por pieza; tote martini personalizada $9.99 USD; piñata + set de cumpleaños para perro de AllPartyArt <b>MX$804.15+</b> (Paquete 1: piñata + bandana + gorro + números; Paquete 2: +60 globos).</dd>
+          <dt>Dato de guía de vendedores (Cuttabl)</dt><dd>Los bundles físicos que mejor venden combinan banda + vaso + letrero, a <b>$45–$75 USD</b>; bandas solas, $15–$25 USD.</dd>
+          <dt>No verificado</dt><dd>No se identificó en esta pasada un vendedor mexicano destacado de kits físicos de bachelorette/pet party en Etsy. No se afirma su ausencia total.</dd>
+        </dl>
+        <div class="foot">Fuentes: <a href="https://www.etsy.com/mx/listing/1775063410/pink-tennis-ball-pinata-3d-round-14in" target="_blank" rel="noopener">Etsy — AllPartyArt</a> · <a href="https://www.cuttabl.co/blog/cricut-bachelorette-party-ideas" target="_blank" rel="noopener">Cuttabl — guía de bundles</a>.</div>
+      </article>
+      <article class="card" data-cat="despedida">
+        <div class="card-top"><h3>Plataformas de ocasión<span>Directorio y experiencias, no checkout de kit</span></h3><div class="price">—<small>sin venta de kit</small></div></div>
+        <span class="tag ind"><i></i>Índice</span>
+        <dl>
+          <dt>Bodas.com.mx</dt><dd>Funciona como directorio y cotización (ahí viven Amarelo y Even): genera leads, no vende el kit cerrado.</dd>
+          <dt>Let's Roam</dt><dd>Vende una <i>experiencia</i> —búsqueda del tesoro para despedida en Cancún desde $59.99 USD / 6 personas—. Muestra que el «kit» también compite contra experiencias, no solo contra productos.</dd>
+        </dl>
+        <div class="foot">Fuente: <a href="https://www.letsroam.com/es/bachelorette/cancun_bachelorette_party_scavenger_hunt" target="_blank" rel="noopener">letsroam.com — Cancún bachelorette</a>.</div>
+      </article>
+      <article class="card" data-cat="internacional">
+        <div class="card-top"><h3>Qué mirar de los indirectos<span>Lectura de la fase</span></h3><div class="price">3<small>modelos</small></div></div>
+        <span class="tag rec"><i></i>Recomendación</span>
+        <dl>
+          <dt>1 · Digital imprimible</dt><dd>Margen sin inventario; útil como capa de personalización, no como producto único (la clienta hace el trabajo).</dd>
+          <dt>2 · Bundle coordinado</dt><dd>El valor no es la pieza suelta: es que todo combine. Banda + vaso + letrero se vende junto.</dd>
+          <dt>3 · Experiencia</dt><dd>Juegos, retos e itinerario son contenido vendible dentro del kit, a costo de papelería.</dd>
+        </dl>
+        <div class="foot">Estas tres lecturas alimentan los huecos de diferenciación de la sección 08.</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 05 INTERNACIONALES -->
+  <section id="internacionales">
+    <div class="sec-head"><div class="sec-num">05</div><div><h2>Referentes internacionales</h2><p>No para copiar identidad: para aprender estructura de kit, arquitectura de precios y experiencia de caja.</p></div></div>
+    <div class="grid">
+      <article class="card" data-cat="internacional">
+        <div class="card-top"><h3>Stag &amp; Hen — EE. UU.<span>Especializada en bachelorette · desde 2018</span></h3><div class="price">$4–$30<small>USD por pieza · Índice</small></div></div>
+        <span class="tag ind"><i></i>Índice</span>
+        <dl>
+          <dt>Estructura</dt><dd>Compra <b>por tema/destino</b> (Nash, disco, Final Fiesta, Bach &amp; Boujee, Same Penis Forever, Two Brides Are Better Than One — incluye línea LGBTQ+), con piezas coordinadas: sombrero vaquero $29.99 USD, vasos 12 pzs, banners $18, juegos $4–$22.</dd>
+          <dt>Lección</dt><dd>El tema vende el set completo; la novia y cada invitada tienen su pieza espejo. Bachette (desde 2012) es su par histórico.</dd>
+          <dt>Referencia de gasto EE. UU. · Índice</dt><dd>Supplies típicos $130–$180 USD por fiesta de 10 ($13–$18 por persona, atribuido a WeddingWire 2024 en la página agregadora — <b>no verificado en fuente primaria</b>). Rally Bag: hangover kits 10-pack $40–$55. KatchOn: decoración rose gold 59 pzs $20–$30.</dd>
+          <dt>Por invitada · Índice</dt><dd>Playeras personalizadas sin mínimo $16.99 USD (+$3 con nombre atrás), entrega 5–9 días. Favors útiles $5–$15 por invitada; tote $15–$30; drinkware $12–$25.</dd>
+        </dl>
+        <div class="foot">Fuentes: <a href="https://www.shopstagandhen.com/collections/stag-hen-staff-favorites" target="_blank" rel="noopener">shopstagandhen.com</a> · <a href="https://www.giftedpicks.com/picks/best-bachelorette-party-supplies-amazon" target="_blank" rel="noopener">Gifted Picks — agregador 2026</a> · dreamtomerch.com · riptrip.co.</div>
+      </article>
+
+      <article class="card" data-cat="internacional">
+        <div class="card-top"><h3>Pet party — EE. UU.<span>Pooch Cake / Puppy Cake en Chewy · K9 Kremery</span></h3><div class="price">$7.49<small>USD mezcla · Índice</small></div></div>
+        <span class="tag ind"><i></i>Índice</span>
+        <dl>
+          <dt>Oferta</dt><dd>Pooch Cake: mezcla + glaseado + sprinkles <b>$7.49 USD</b>; kit con molde + helado $26.99. K9 Kremery documenta tiers explícitos para boutiques: kit de pastel $14.99–$15.99 de entrada, +helado $8.49 como bundle.</dd>
+          <dt>El gesto que vale</dt><dd>Chewy envía <b>tarjeta de cumpleaños manuscrita</b> a las mascotas registradas (vía Parade Pets, índice).</dd>
+          <dt>Lección</dt><dd>Kit comestible barato + decoración vendida aparte + gesto manuscrito. Y un formato extra que México casi no toca: el «gotcha day» / día de adopción (Best Friends vende su cake kit en $16 USD, índice).</dd>
+        </dl>
+        <div class="foot">Fuentes: <a href="https://www.chewy.com/pooch-cake-birthday-cake-mix-frosting/dp/784414" target="_blank" rel="noopener">chewy.com — Pooch Cake</a> · <a href="https://k9kremery.com/blogs/k9-nutrition/dog-birthday-kit-ideas-for-pet-boutiques" target="_blank" rel="noopener">k9kremery.com — tiers de kit</a>.</div>
+      </article>
+
+      <article class="card star" data-cat="internacional">
+        <div class="card-top"><h3>BOXFOX — EE. UU. <span class="badge-star">★ La lección de arquitectura</span><span>Otra categoría: cajas de regalo DTC</span></h3><div class="price">$76<small>USD caja ejemplo · Índice</small></div></div>
+        <span class="tag ind"><i></i>Índice</span>
+        <dl>
+          <dt>Las 3 superficies = las 3 modalidades de La Loca</dt><dd>Cajas curadas listas (<b>prearmado</b>) · <b>Build a BOXFOX</b> (armar desde cero) · marketplace de piezas. Es el espejo más claro de la arquitectura que La Loca ya planteó.</dd>
+          <dt>Experiencia</dt><dd>Nota <b>manuscrita</b>, <b>sin precios ni packing slip dentro</b>, caja keepsake. Caja ejemplo $76 USD; entrega 3–8 días hábiles.</dd>
+          <dt>Nota gráfica</dt><dd>BOXFOX es minimalismo premium en tonos neutros — tampoco es el territorio editorial/saturado del fundador. La lección es de estructura y experiencia, no de identidad.</dd>
+        </dl>
+        <div class="foot">Fuentes: <a href="https://www.rakuten.com/products/winter-wonderland/boxfox-8301671284854-0" target="_blank" rel="noopener">Rakuten — BOXFOX Winter Wonderland</a> · perfil en akta.pro.</div>
+      </article>
+
+      <article class="card" data-cat="internacional">
+        <div class="card-top"><h3>Qué se trae — y qué no<span>Síntesis de referentes</span></h3><div class="price">—<small>lectura</small></div></div>
+        <span class="tag rec"><i></i>Recomendación</span>
+        <dl>
+          <dt>Se trae</dt><dd>Venta por tema (Stag &amp; Hen), tiers de precio explícitos (K9 Kremery), tarjeta manuscrita y caja sin precios (BOXFOX/Chewy), pieza espejo novia/invitada.</dd>
+          <dt>No se trae</dt><dd>El inglés como idioma de fiesta, el rose gold como identidad, ni el minimalismo neutro premium. Ningún referente internacional resuelve el español mexicano ni la entrega local en días.</dd>
+        </dl>
+        <div class="foot">La identidad se decide en fases posteriores, con aprobación del fundador. Esta fase solo deja la evidencia.</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 06 TERRITORIO -->
+  <section id="territorio">
+    <div class="sec-head"><div class="sec-num">06</div><div><h2>Códigos saturados, espacios libres y el tablero del fundador</h2><p>Recurso por recurso: lo que la competencia ya ocupa hasta el cansancio, y si el territorio visual que trajo el fundador está libre o no.</p></div></div>
+
+    <div class="vs">
+      <div class="col bad">
+        <h3>Saturado — evitar como eje</h3>
+        <ul>
+          <li><b>«Team Bride / Bride Tribe / Bride Squad» en inglés</b><span class="small">Kong, Amazon, Etsy y ENGAGED (variante Bride Squad).</span></li>
+          <li><b>Rosa + dorado / rose gold + script caligráfica</b><span class="small">Amazon MX, ENGAGED, KatchOn, Elvess.</span></li>
+          <li><b>Velo + banda + tiara como «kit» completo</b><span class="small">Carnavallia $165, Naler, VASA NAMA.</span></li>
+          <li><b>Tatuajes temporales metálicos dorados</b><span class="small">Carnavallia; ENGAGED los vende a $25.</span></li>
+          <li><b>Huellita + huesito + pastel como único lenguaje pet</b><span class="small">Mister Lukas, Dog Cake Factory, Elvess.</span></li>
+          <li><b>«Perrhijo / consentido» como tono único</b><span class="small">Mister Lukas; CONDUSEF y prensa.</span></li>
+          <li><b>Gorro cónico + bandana genérica importada</b><span class="small">Elvess, $195.65.</span></li>
+          <li><b>Cotización opaca por WhatsApp, sin precio</b><span class="small">Nova, ROBES, Galletería Orejitas.</span></li>
+        </ul>
+      </div>
+      <div class="col good">
+        <h3>Espacio libre — oportunidad</h3>
+        <ul>
+          <li><b>Español mexicano propio</b>Roles en español, humor local y los nombres reales de las invitadas.</li>
+          <li><b>Paleta no-rosa y tipografía no-script</b>O rosa usado de otro modo — ver la distinción fina abajo.</li>
+          <li><b>Kit por momentos y por persona</b>Previa / fiesta / día después; novia vs. cada invitada con pieza espejo.</li>
+          <li><b>Stickers temáticos ilustrados por evento</b>El activo ya previsto por La Loca, contra el tatuaje dorado genérico.</li>
+          <li><b>Mascota protagonista: nombre, foto e ilustración</b>Y fiesta para <b>gatos</b>: casi todo el mercado observado es de perros.</li>
+          <li><b>Tono celebratorio sin infantilizar</b>Humor para los humanos que festejan, no solo para «consentir».</li>
+          <li><b>Ese mismo kit de mascota, personalizado</b>Nombre/edad, en español, con papelería coordinada.</li>
+          <li><b>Precio cerrado de kit en tienda en línea</b>WhatsApp como cierre y acompañamiento, no como única vía de cotización.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="subh">El contraste, recurso por recurso <span class="tag fund"><i></i>Referencias: dato del fundador</span> <span class="tag rec"><i></i>Contraste: análisis sobre la evidencia</span></h3>
+    <p class="small" style="max-width:820px">Referencias recibidas el 19-dic-2026 en video del tablero Pinterest «La Loca» (no son fuentes web y no se buscaron): kit de bienvenida de SK telecom con etiqueta grande rojo/naranja y tipografía azul gigante «Hello, new.»; bloques saturados con frases cortas («NEW IDEA!», «IT'S NOW OR NEVER!», «EVERY DAY!»); repetición «HANGRY HANGRY»; cajas «COULEUR» con cuadros y ventana troquelada; cartas «Late Night Talks» con confeti; letrero «PICOSO» en tipo gruesa.</p>
+    <div class="terr" role="table" aria-label="Contraste del territorio visual del fundador">
+      <div class="terr-head"><div>Recurso del tablero</div><div>¿Lo usa la competencia?</div><div>Evidencia</div></div>
+      <div class="terr-row"><div class="res">Tipografía condensada gigante en mayúsculas como protagonista</div><div class="verdict">No</div><div>Despedidas: script caligráfica (ENGAGED «Bride», Carnavallia, Amazon) o serif aspiracional. Mascotas: script vintage (Mister Lukas) o tipo genérica de marketplace (Elvess).</div></div>
+      <div class="terr-row"><div class="res">Bloques de color saturado — rojo, verde, amarillo, azul, negro</div><div class="verdict">No</div><div>Paletas observadas: rosa pálido / rose gold / dorado (despedida, casi universal) y crema / café / verde apagado o pastel (mascotas).</div></div>
+      <div class="terr-row"><div class="res">Ancla rojo/naranja como firma</div><div class="verdict">No</div><div>El rojo aparece solo como acento menor: el logo script de Mister Lukas sobre crema. Ningún actor lo usa como bloque o etiqueta protagonista.</div></div>
+      <div class="terr-row"><div class="res">La etiqueta de la caja como pieza editorial de diseño</div><div class="verdict">No</div><div>Empaque observado: caja rosa genérica (ENGAGED Play Ten), foto sobre fondo blanco (Amazon), y en talleres ninguna presentación comercial visible — todo se cotiza por WhatsApp.</div></div>
+      <div class="terr-row"><div class="res">Repetición tipográfica como patrón · ventana troquelada · cuadros</div><div class="verdict">No</div><div>Los patrones observados son huellitas, huesitos, confeti dorado y globos. Nunca un patrón tipográfico.</div></div>
+      <div class="terr-row"><div class="res">Frases cortas en mayúsculas, tono de consigna</div><div class="verdict">No</div><div>Tono verbal observado: inglés de catálogo («Team Bride»), diminutivos e infantilización pet («perrijo», «consentido») o ficha técnica SEO.</div></div>
+      <div class="terr-row"><div class="res">Rosa como UN bloque entre varios — no como identidad total</div><div class="verdict">No</div><div><b>La distinción fina:</b> en el tablero, el rosa convive con naranja, verde lima y azul en sistema; en la competencia, el rosa <i>es</i> la marca (ENGAGED, Elvess, KatchOn). Usar rosa en bloque no copia el código saturado; usar rosa + dorado + script, sí.</div></div>
+    </div>
+    <div class="callout"><p><strong>Conclusión:</strong> el territorio «editorial + color bloque + ancla rojo/naranja + aire» está <strong>libre en ambos nichos en México</strong> según toda la evidencia reunida, y coincide con la preferencia declarada del fundador. Tres cautelas para la fase de identidad: <strong>(1)</strong> es territorio de <i>otras</i> categorías (telecom, velas, editorial) — sin un ancla de ocasión clara (nombre de la novia/mascota, fecha y frase del evento en esa misma tipo condensada), la marca podría parecer de otra categoría; <strong>(2)</strong> la ventana troquelada y la etiqueta gigante son decisiones de empaque baratas en papelería, compatibles con los $2,000 MXN — a diferencia de las prendas; <strong>(3)</strong> el patrón de repetición tipográfica se traduce directo a papel china y stickers, los dos insumos ya previstos, sin inventario nuevo.</p></div>
+  </section>
+
+  <!-- 07 MERCADO -->
+  <section id="mercado">
+    <div class="sec-head"><div class="sec-num">07</div><div><h2>Datos de mercado comprobables</h2><p>Solo cifras con fuente. Lo que circula sin fuente primaria está aparte, marcado como no verificado — y no debe usarse para decidir precios ni tamaño de mercado.</p></div></div>
+    <div class="stats">
+      <div class="stat"><div class="big">486,645</div><p><span class="tag comp"><i></i>Comprobado</span><br><b>Matrimonios en México, 2024.</b> Tasa de 5.4 por cada mil habitantes de 18+; edad promedio: mujeres 32.1, hombres 35.0; 6,312 matrimonios entre personas del mismo sexo. INEGI, EMAT 2024, comunicado 131/25, 29-sep-2025.</p><p><a href="https://inegi.org.mx/contenidos/saladeprensa/boletines/2025/emat/emat2024_CP.pdf" target="_blank" rel="noopener">INEGI — EMAT 2024 (PDF)</a></p></div>
+      <div class="stat"><div class="big">77.3 M</div><p><span class="tag comp"><i></i>Comprobado vía prensa sobre fuente oficial</span><br><b>Mascotas en México, ENBIARE 2025 (INEGI):</b> 41.2 millones de perros y 19.2 millones de gatos. Viviendas con mascota: circulan <b>dos</b> cifras — ~66.4% (cálculo con microdatos, Tracción Media) y 68.3% (Milenio) — <b>no unificarlas</b> sin el boletín primario. Serie anterior, ENBIARE 2021: 69.8% de hogares, ~80 millones de animales.</p><p><a href="https://amp.milenio.com/comunidad/mascotas-en-casi-7-de-cada-10-hogares-en-mexico-reporta-inegi?utm_cmp_rs=Nota%20Recomendada%202%20Articulos" target="_blank" rel="noopener">Milenio — ENBIARE 2025</a> · <a href="https://traccionmedia.com/cuantas-mascotas-hay-en-mexico-por-estado-en-2025-y-el-estado-donde-ya-hay-mas-de-6-gatos-por-cada-10-perros" target="_blank" rel="noopener">Tracción Media</a></p></div>
+      <div class="stat"><div class="big">$2,884 / $3,500</div><p><span class="tag ind"><i></i>Índice — citados por prensa, dic-2025</span><br><b>Gasto mensual en mascotas:</b> Deloitte estima $2,884 MXN y AMIS $3,500 MXN — dos fuentes, dos cifras; se reportan ambas. Deloitte matiza por capas: alimento promedio $462 (perro) / $306 (gato); total discrecional hasta ~$1,674 por perro.</p><p><a href="https://www.deloitte.com/latam/es/industries/consumer/perspectives/presencia-de-mascotas-redefine-consumo-mexico.html" target="_blank" rel="noopener">Deloitte — mascotas y consumo en México</a> · <a href="https://www.publimetro.com.mx/noticias/2025/12/01/cuanto-cuesta-mantener-una-mascota-en-mexico-en-2025-conoce-el-gasto-anual-promedio/" target="_blank" rel="noopener">Publimetro, 1-dic-2025</a></p></div>
+    </div>
+    <p class="small" style="margin-top:12px"><span class="tag ind"><i></i>Índice secundario:</span> matrimonios 2025 = 491,640, según comunicado 90/26 citado por weddingplanner-app.com, sin apertura en fuente primaria. Tratar como índice, no como dato cerrado.</p>
+
+    <div class="no-list">
+      <h3>✕ No verificado — explícito, para que nadie lo use como hecho</h3>
+      <ul style="margin:0;padding-left:20px">
+        <li><b>Qué % de bodas tiene despedida</b>, qué % de tutores celebra el cumpleaños de su mascota y cuánto se gasta en <b>personalización</b> en México: sin fuente verificable localizada. Ninguna fuente oficial cuenta despedidas: el dato de matrimonios de INEGI <b>no</b> equivale a número de despedidas.</li>
+        <li><b>«Bride Thru México, kits $880–$1,520»</b> y <b>«Team Bride MX, diadema $250»</b>: aparecen solo en un blog (mariiachi.com), sin tienda verificable en esta pasada. No usar como precio de mercado.</li>
+        <li><b>Pasteles «Petco» de $9.99–$19.99 USD</b> atribuidos por un sitio de terceros: no es fuente oficial.</li>
+        <li><b>Precios de Amazon MX y Etsy en vivo</b>: solo índice, con crawls de hasta 362 días. Y disponibilidad/stock real en Mercado Libre y Facebook Marketplace: la búsqueda no devolvió fichas utilizables — queda pendiente una pasada específica en ML con sesión de navegación.</li>
+        <li><b>Precios por Instagram/DM</b>: no observables sin interactuar; no se contactó a ningún vendedor.</li>
+        <li><b>Tiempos nacionales de ENGAGED</b> (solo se verificó recogida en Monterrey en 24 h) y <b>envíos de Mister Lukas fuera de CDMX</b>.</li>
+        <li><b>Gasto típico de supplies en EE. UU.</b> ($130–$180 USD por fiesta de 10): atribuido a WeddingWire 2024 por un agregador, sin confirmar en fuente primaria.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 08 HUECOS -->
+  <section id="huecos">
+    <div class="sec-head"><div class="sec-num">08</div><div><h2>Huecos de diferenciación</h2><p>Seis movimientos que la evidencia sostiene. Todos están etiquetados como recomendación: son la propuesta de esta fase, no decisiones tomadas.</p></div></div>
+    <div class="gaps">
+      <article class="gap hero-gap"><span class="num">Recomendación 01 · El hueco central</span><h3>Vender la fiesta de la mascota, no el pastel</h3><p>Kit <b>no comestible</b> personalizado para mascotas como producto central: banderín con nombre y edad, gorro, bandana, stickers, tarjeta y empaque — hoy cubierto solo por el importado Elvess ($195.65, sin personalizar). Con alianza o referencia a una pastelería local para quien además quiera el pastel. Incluir <b>versión para gatos</b> y formato de <b>«gotcha day» / adopción</b>, que en EE. UU. ya existe y en México casi nadie toca.</p></article>
+      <article class="gap"><span class="num">Recomendación 02</span><h3>Las tres modalidades en un solo flujo de compra</h3><p>Arquitectura espejo de BOXFOX, en español y para fiesta: <b>prearmado</b> (curado) / <b>semipersonalizable</b> (tema + nombre/fecha) / <b>desde cero</b> (configurador simple). Ningún competidor mexicano observado ofrece las tres en un solo checkout.</p></article>
+      <article class="gap"><span class="num">Recomendación 03</span><h3>Precio cerrado y entrega con fecha</h3><p>Publicar kit de novia, kit por invitada y kit de mascota con precio y «listo en X días». Ataca la opacidad de WhatsApp de los talleres y sus 10–30 días, e iguala el estándar de 24 h – 1 semana de Mister Lukas y ENGAGED.</p></article>
+      <article class="gap"><span class="num">Recomendación 04</span><h3>Papelería como núcleo, con los $2,000 MXN</h3><p>Stickers, tarjetas, papel china impreso, sobres y empaque: personalizables por impresión corta, sin inventario de prendas. La totebag como <i>add-on</i> bajo pedido (benchmark en México: $190–$400), no como stock inicial. <span class="tag hip"><i></i>Hipótesis a costear en la siguiente fase</span> — el monto y la moneda ya son dato del fundador.</p></article>
+      <article class="gap"><span class="num">Recomendación 05</span><h3>El unboxing como firma</h3><p>Caja sin precios visibles, tarjeta manuscrita con el nombre de la novia o la mascota y orden de apertura numerado. Aprendido de BOXFOX y Chewy; ejecutable con papelería propia a bajo costo.</p></article>
+      <article class="gap"><span class="num">Recomendación 06</span><h3>Identidad editorial + color bloque</h3><p>Adoptar el territorio del tablero del fundador como sistema —etiqueta protagonista, tipo condensada, ancla rojo/naranja, patrón de repetición en papel china— precisamente porque ningún competidor lo ocupa y porque se produce con los mismos insumos de papelería de la recomendación 04.</p></article>
+    </div>
+  </section>
+
+  <!-- MATRIZ -->
+  <section id="matriz">
+    <div class="sec-head"><div class="sec-num">09</div><div><h2>Matriz comparativa</h2><p>Todos los competidores y referentes, lado a lado. ✓vivo = verificado en vivo el 19-dic-2026; el resto es índice de diciembre de 2026.</p></div></div>
+    <table class="matrix">
+      <thead><tr><th>Competidor</th><th>Tipo / canal</th><th>Oferta de kit</th><th>Precio (MXN)</th><th>Personalización</th><th>Entrega declarada</th><th>Identidad / tono</th></tr></thead>
+      <tbody>
+        <tr><td>Amazon MX genéricos (Carnavallia, Naler)</td><td data-l="Tipo / canal">Marketplace</td><td data-l="Oferta">Velo+banda+tiara+tatuajes; sets para 8 invitadas</td><td data-l="Precio">$165–$399; sets $777–$1,921 [Índice]</td><td data-l="Personalización">Nula</td><td data-l="Entrega">1–2 días (índice)</td><td data-l="Identidad / tono">Rosa/rose gold, script, ficha SEO</td></tr>
+        <tr><td>ENGAGED (Monterrey)</td><td data-l="Tipo / canal">Boutique propia Shopify + tienda</td><td data-l="Oferta">Kit de emergencia de novia; starter pack; piezas sueltas</td><td data-l="Precio">Kit $400 ✓vivo; Pack $2,619 ✓vivo; piezas $25–$1,300 [Índice]</td><td data-l="Personalización">Por variante</td><td data-l="Entrega">Recogida 24 h ✓vivo</td><td data-l="Identidad / tono">Rosa pálido, serif + script, inglés aspiracional</td></tr>
+        <tr><td>Amarelo Party Studio</td><td data-l="Tipo / canal">Taller / Bodas.com.mx + FB</td><td data-l="Oferta">Kit de despedida a la carta (playeras, termos, tutús…)</td><td data-l="Precio">Recuerdos desde $25 [Índice]</td><td data-l="Personalización">Total, por cotización</td><td data-l="Entrega">10–15 días; mín. 15 días de anticipación</td><td data-l="Identidad / tono">Catálogo funcional, sin marca visual fuerte en ficha</td></tr>
+        <tr><td>Even T-Shirts GDL</td><td data-l="Tipo / canal">Taller / Bodas.com.mx</td><td data-l="Oferta">Playeras y recuerdos personalizados</td><td data-l="Precio">Hasta $600 [Índice]</td><td data-l="Personalización">Total, por cotización</td><td data-l="Entrega">7–10 días hábiles; 30 días de anticipación</td><td data-l="Identidad / tono">Funcional</td></tr>
+        <tr><td>FOS / Kong Merch</td><td data-l="Tipo / canal">Print-on-demand en línea</td><td data-l="Oferta">Playeras de despedida</td><td data-l="Precio">Desde $189 (FOS) [Índice]</td><td data-l="Personalización">Editor en línea / aprobación por foto</td><td data-l="Entrega">Días; exprés en Kong, sin plazo fijo en índice</td><td data-l="Identidad / tono">«Team Bride», frases de catálogo</td></tr>
+        <tr><td>Mister Lukas (CDMX)</td><td data-l="Tipo / canal">Pastelería canina · WhatsApp + pick up</td><td data-l="Oferta">Paquetes fiesta comestibles + bandanas</td><td data-l="Precio">$350–$550 ✓vivo; pastel $299 ✓vivo</td><td data-l="Personalización">Nombre, foto (toppers), drip</td><td data-l="Entrega"><b>24 h</b> ✓vivo</td><td data-l="Identidad / tono">Crema/café/verde, script vintage, «perrijo»</td></tr>
+        <tr><td>Galletería Orejitas / Punky Bakery</td><td data-l="Tipo / canal">Pastelería de mascotas · WhatsApp</td><td data-l="Oferta">Pasteles + complementos de fiesta</td><td data-l="Precio">Punky desde $230 [Índice]; Orejitas sin precio público</td><td data-l="Personalización">Nombre/diseño por pedido</td><td data-l="Entrega">No declarada en índice</td><td data-l="Identidad / tono">Artesanal, huellitas, emojis</td></tr>
+        <tr><td>Petco México</td><td data-l="Tipo / canal">Cadena · tienda + app</td><td data-l="Oferta">Sin kit: blog de ideas + galleta gratis en la app</td><td data-l="Precio">Gratis (galleta, con registro) [Índice]</td><td data-l="Personalización">Nula</td><td data-l="Entrega">En tienda</td><td data-l="Identidad / tono">Corporativo, bienestar</td></tr>
+        <tr><td>Elvess (Amazon MX)</td><td data-l="Tipo / canal">Importado · marketplace</td><td data-l="Oferta">Gorro + pañuelo + banderines para mascota</td><td data-l="Precio">$195.65 [Índice]</td><td data-l="Personalización">Nula</td><td data-l="Entrega">Marketplace</td><td data-l="Identidad / tono">Rosa, genérico</td></tr>
+        <tr><td>Etsy físicos / digitales</td><td data-l="Tipo / canal">Marketplace global</td><td data-l="Oferta">Bundles banda+vaso+letrero; imprimibles editables</td><td data-l="Precio">Físicos $45–$75 USD; digitales $5–$15 USD [Índice]</td><td data-l="Personalización">Plantilla Canva/Templett (la hace la clienta) o por mensaje</td><td data-l="Entrega">Descarga inmediata / envío internacional</td><td data-l="Identidad / tono">Temas por destino, en inglés</td></tr>
+        <tr><td>Stag &amp; Hen (EE. UU.)</td><td data-l="Tipo / canal">DTC especializada</td><td data-l="Oferta">Sets por tema/destino, novia + invitadas</td><td data-l="Precio">Piezas $4–$30 USD [Índice]</td><td data-l="Personalización">Limitada (tema/talla)</td><td data-l="Entrega">No verificada</td><td data-l="Identidad / tono">Temática fuerte, humor, inclusiva</td></tr>
+        <tr><td>BOXFOX (EE. UU., otra categoría)</td><td data-l="Tipo / canal">DTC gift boxes</td><td data-l="Oferta">Curada / Build-a-box / marketplace</td><td data-l="Precio">Ejemplo $76 USD [Índice]</td><td data-l="Personalización">Nota manuscrita, selección</td><td data-l="Entrega">3–8 días hábiles</td><td data-l="Identidad / tono">Premium minimal neutro, unboxing sin precios</td></tr>
+        <tr class="hl"><td>Territorio del fundador (referencia, no competidor)</td><td data-l="Tipo / canal">Tablero Pinterest «La Loca» [Dato del fundador]</td><td data-l="Oferta">—</td><td data-l="Precio">—</td><td data-l="Personalización">—</td><td data-l="Entrega">—</td><td data-l="Identidad / tono"><b>Editorial: tipo condensada gigante, bloques saturados, ancla rojo/naranja, etiqueta protagonista, aire — libre en ambos nichos</b></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- CIERRE -->
+  <section id="cierre">
+    <div class="sec-head"><div class="sec-num">10</div><div><h2>Cierre de la Fase 1 — qué sigue</h2><p>Esta página es solo la Fase 1: investigación y benchmarking. No incluye diagnóstico, territorios creativos ni identidad nueva — eso viene en fases posteriores, cada una con aprobación del fundador.</p></div></div>
+    <div class="close-grid">
+      <div class="box">
+        <h3 style="margin:0 0 10px;font-size:18px">Lo que se lleva a la Fase 2 · Diagnóstico y auditoría</h3>
+        <ul class="tight">
+          <li>La <b>hipótesis de alcance de los $2,000 MXN</b> (papelería sí, prendas no) — para costearla contra la operación real.</li>
+          <li>El <b>territorio visual libre</b> y sus tres cautelas — para contrastarlo con la identidad actual de La Loca (crema, rojo ladrillo, condensada gigante, «Tu idea, bien loca»), pieza por pieza: qué se conserva, qué se elimina y por qué.</li>
+          <li>Los <b>códigos saturados</b> como lista de exclusión para auditar el póster actual y el diseño de stickers Team Bride / The Bride ya existente.</li>
+          <li>Los <b>huecos de diferenciación</b> como criterios de evaluación del posicionamiento actual: FODA, contradicciones (fresa sofisticada vs. loca; variedad de color vs. pesadez visual) y vacíos de identidad.</li>
+          <li>Lo <b>no verificado</b>: pasada específica en Mercado Libre y, si se decide, verificación de precios en vivo antes de fijar precios propios.</li>
+        </ul>
+      </div>
+      <div class="box decide">
+        <h3 style="margin:0 0 10px;font-size:18px">Decisiones pendientes del fundador</h3>
+        <ul class="tight">
+          <li><b>Aprobar esta Fase 1</b> para pasar a la Fase 2 — el fundador pidió: «Comienza con la Fase 1 y confirma conmigo antes de pasar a la Fase 2.»</li>
+          <li><b>Proveedores disponibles</b> de impresión y personalización en México, y sus tiempos reales.</li>
+          <li><b>Precios objetivo</b> de kit de novia, kit por invitada y kit de mascota (hoy solo hay pisos de mercado, no precios de La Loca).</li>
+          <li><b>Plazos de entrega reales</b> que la operación puede sostener dentro de la promesa de menos de una semana.</li>
+          <li><b>Stock base inicial</b> que se compra con los $2,000 MXN revolventes.</li>
+          <li><b>Nombre definitivo</b> de la marca.</li>
+        </ul>
+        <p style="font-size:14px;margin:12px 0 0">Ya resuelto en esta fase: la moneda del presupuesto — <b>MXN, confirmado por el fundador</b> — y las referencias visuales del tablero, ya integradas al contraste de la sección 06.</p>
+      </div>
+    </div>
+
+    <details>
+      <summary>Fuentes completas de la investigación — consulta 19 de diciembre de 2026</summary>
+      <div class="inside">
+        <p><b>Verificadas en vivo (19-dic-2026):</b></p>
+        <ul>
+          <li>ENGAGED — Kit Bride Must Have, $400 MXN: <a href="https://engaged.mx/products/kit-bride-must-have-21813" target="_blank" rel="noopener">engaged.mx/products/kit-bride-must-have-21813</a></li>
+          <li>Mister Lukas — menú y paquetes fiesta $299–$550 MXN, listos en 24 h: <a href="https://www.pastelesparaperros.com/" target="_blank" rel="noopener">pastelesparaperros.com</a></li>
+        </ul>
+        <p><b>Índice (buscador, diciembre de 2026):</b></p>
+        <ul>
+          <li>Amazon MX — kits de despedida: <a href="https://www.amazon.com.mx/despedida-de-soltera-kit/s?k=despedida+de+soltera+kit" target="_blank" rel="noopener">amazon.com.mx/despedida-de-soltera-kit</a> · Elvess: <a href="https://www.amazon.com.mx/dp/B0CJ84KGRK/ref=cm_sw_r_cso_fm_apin_dp_5G5TKQW9X1DVQTYTD8NE" target="_blank" rel="noopener">amazon.com.mx/dp/B0CJ84KGRK</a></li>
+          <li>ENGAGED — Play Ten $658: <a href="https://engaged.mx/products/10-play-ten-bride-edition" target="_blank" rel="noopener">engaged.mx/products/10-play-ten-bride-edition</a> · Tote $400: <a href="https://engaged.mx/products/tote-bag-personalizada-23211" target="_blank" rel="noopener">engaged.mx/products/tote-bag-personalizada-23211</a></li>
+          <li>Bodas.com.mx — <a href="https://www.bodas.com.mx/recuerdos-para-boda/amarelo-party-studio--e134836" target="_blank" rel="noopener">Amarelo Party Studio</a> · <a href="https://www.bodas.com.mx/recuerdos-para-boda/even-t-shirts-gdl--e192635" target="_blank" rel="noopener">Even T-Shirts GDL</a></li>
+          <li><a href="https://fos.com.mx/pages/camisetas-para-despedida-de-soltera" target="_blank" rel="noopener">FOS</a> · <a href="https://www.kongmerch.com.mx/blogs/kong-blog/playeras-para-despedida-de-soltera-personalizadas" target="_blank" rel="noopener">Kong Merch</a> · <a href="https://novacontralux.com/personalizados/playeras/" target="_blank" rel="noopener">Nova Contralux</a> · <a href="https://www.fashyas.com/MX/San-Luis-Potos%C3%AD/183987422130355/ROBES" target="_blank" rel="noopener">ROBES (Fashyas)</a></li>
+          <li><a href="https://tienda.fantasiasmiguel.com/pages/fantasias-miguel-sucursales-cdmx" target="_blank" rel="noopener">Fantasías Miguel</a> · <a href="https://lasamigasdelanovia.com/donde-comprar-accesorios-para-despedida-de-soltera" target="_blank" rel="noopener">lasamigasdelanovia.com — dónde comprar accesorios</a></li>
+          <li><a href="https://www.galleteriaorejitas.com/" target="_blank" rel="noopener">Galletería Orejitas</a> · <a href="https://www.voofla.com/MX/Guadalajara/101403826121667/Punky-Bakery-pastel-para-perro-y-gato" target="_blank" rel="noopener">Punky Bakery (Voofla)</a> · <a href="https://conociendoamiperro.com/dog-cake-factory-anuncia-productos-para-los-perritos-en-las-fiestas-patrias/" target="_blank" rel="noopener">Dog Cake Factory (nota sep-2025)</a> · <a href="https://sites.google.com/view/suhuellita/tote-bags/bolsitas-personalizadas" target="_blank" rel="noopener">Suhuellita — tote bags</a></li>
+          <li>CONDUSEF: <a href="https://revista.condusef.gob.mx/presupuesto/2024/10/cuanto-cuesta-consentir-mascota/" target="_blank" rel="noopener">revista.condusef.gob.mx — ¿Cuánto cuesta consentir a tu mascota? (oct-2024)</a> · Petco: <a href="https://blog.petco.com.mx/como-puedo-festejar-a-mi-perro/" target="_blank" rel="noopener">blog.petco.com.mx</a> · <a href="https://www.petco.com.mx/somospetco" target="_blank" rel="noopener">petco.com.mx/somospetco</a></li>
+          <li>INEGI EMAT 2024: <a href="https://inegi.org.mx/contenidos/saladeprensa/boletines/2025/emat/emat2024_CP.pdf" target="_blank" rel="noopener">inegi.org.mx — comunicado 131/25 (PDF)</a> · ENBIARE 2025 vía <a href="https://amp.milenio.com/comunidad/mascotas-en-casi-7-de-cada-10-hogares-en-mexico-reporta-inegi?utm_cmp_rs=Nota%20Recomendada%202%20Articulos" target="_blank" rel="noopener">Milenio</a> y <a href="https://traccionmedia.com/cuantas-mascotas-hay-en-mexico-por-estado-en-2025-y-el-estado-donde-ya-hay-mas-de-6-gatos-por-cada-10-perros" target="_blank" rel="noopener">Tracción Media</a> · <a href="https://www.deloitte.com/latam/es/industries/consumer/perspectives/presencia-de-mascostas-redefine-consumo-mexico.html" target="_blank" rel="noopener">Deloitte — presencia de mascotas y consumo</a></li>
+          <li>Etsy: <a href="https://www.etsy.com/mx/listing/4326535691/juegos-para-despedidas-de-soltera-de" target="_blank" rel="noopener">DahliaPaperBoutique</a> · <a href="https://www.etsy.com/mx/listing/1775063410/pink-tennis-ball-pinata-3d-round-14in" target="_blank" rel="noopener">AllPartyArt</a> · <a href="https://www.cuttabl.co/blog/cricut-bachelorette-party-ideas" target="_blank" rel="noopener">Cuttabl</a> · <a href="https://www.letsroam.com/es/bachelorette/cancun_bachelorette_party_scavenger_hunt" target="_blank" rel="noopener">Let's Roam Cancún</a></li>
+          <li>Internacional: <a href="https://www.shopstagandhen.com/collections/stag-hen-staff-favorites" target="_blank" rel="noopener">Stag &amp; Hen</a> · <a href="https://bachette.com/blogs/blog/how-we-collaborated-with-our-competition-to-make-something-awesome" target="_blank" rel="noopener">Bachette</a> · <a href="https://www.giftedpicks.com/picks/best-bachelorette-party-supplies-amazon" target="_blank" rel="noopener">Gifted Picks</a> · <a href="https://dreamtomerch.com/blogs/news/bachelorette-party-shirts-bride-squad-cost-no-minimum" target="_blank" rel="noopener">DreamToMerch</a> · <a href="https://riptrip.co/blog/bachelorette-party-favor-ideas" target="_blank" rel="noopener">RipTrip</a> · <a href="https://www.chewy.com/pooch-cake-birthday-cake-mix-frosting/dp/784414" target="_blank" rel="noopener">Chewy — Pooch Cake</a> · <a href="https://k9kremery.com/blogs/k9-nutrition/dog-birthday-kit-ideas-for-pet-boutiques" target="_blank" rel="noopener">K9 Kremery</a> · BOXFOX vía <a href="https://www.rakuten.com/products/winter-wonderland/boxfox-8301671284854-0" target="_blank" rel="noopener">Rakuten</a> y <a href="https://akta.pro/company-profiles/0007hzn/boxfox" target="_blank" rel="noopener">Akta</a></li>
+        </ul>
+        <p><b>Dato del fundador (no es fuente web):</b> presupuesto confirmado de ~$2,000 MXN revolventes y referencias visuales del tablero Pinterest «La Loca», recibidos el 19-dic-2026.</p>
+      </div>
+    </details>
+
+    <p class="quote">Fase 1 lista.<br><span>¿Confirmas y pasamos a la Fase 2?</span></p>
+  </section>
+
+  <footer>
+    <p>La Loca · Desarrollo integral de marca · Fase 1 — Investigación y benchmarking · Consulta: 19 de diciembre de 2026. Precios en MXN salvo USD indicado, cada uno con su fuente y nivel de evidencia en el cuerpo de la página. La Fase 2 (diagnóstico y auditoría de la identidad actual) no forma parte de esta entrega.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll('.filters button');
+  var cards = document.querySelectorAll('#compGrid .card, #mascotas .card, #indirectos .card, #internacionales .card');
+  // Only filter the first grid's section set: apply across all competitor grids by category, scrolling not needed.
+  var allCards = document.querySelectorAll('.card[data-cat]');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      var f = b.getAttribute('data-filter');
+      allCards.forEach(function(c){
+        var show = (f==='all' || c.getAttribute('data-cat')===f);
+        c.classList.toggle('hide', !show);
+      });
+      var map = {all:'despedidas', despedida:'despedidas', mascotas:'mascotas', internacional:'internacionales'};
+      var target = document.getElementById(map[f] || 'despedidas');
+      if(target){ target.scrollIntoView({behavior:'smooth', block:'start'}); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Diagnóstico y auditoría — La Loca (Fase 2)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --paper:#ffffff;
+        --paper-2:#f4f4f1;
+        --paper-3:#ececea;
+        --ink:#171713;
+        --ink-2:#45453f;
+        --ink-3:#74746c;
+        --line:#d9d9d2;
+        --line-strong:#171713;
+        --signal:#b3261e;
+        --keep:#146c43;
+        --keep-bg:#e6f4ec;
+        --upd:#8a5a00;
+        --upd-bg:#fdf0d3;
+        --del:#b3261e;
+        --del-bg:#fbeae8;
+        --val:#5b50a6;
+        --val-bg:#eceafd;
+        --none:#5c5c55;
+        --none-bg:#eeeEEa;
+        --radius:14px;
+        --bottom-padding:0px;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;background:var(--paper);color:var(--ink);
+        font-family:"Archivo",system-ui,sans-serif;
+        font-size:16px;line-height:1.55;
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+        -webkit-font-smoothing:antialiased;
+      }
+      ::selection{background:var(--ink);color:#fff}
+      a{color:var(--ink);text-decoration-color:var(--signal);text-underline-offset:3px}
+      a:hover{text-decoration-thickness:2px}
+      .mono{font-family:"Space Mono",monospace}
+      .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+      @media(min-width:760px){.wrap{padding:0 32px}}
+
+      /* ---------- header del documento ---------- */
+      .doc-head{border-bottom:3px solid var(--line-strong);padding:34px 0 26px}
+      .doc-meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);margin-bottom:18px}
+      .doc-meta b{color:var(--ink)}
+      h1{font-size:clamp(34px,6.4vw,58px);line-height:.98;font-weight:900;letter-spacing:-.015em;margin:0 0 14px;text-transform:uppercase}
+      h1 .thin{display:block;font-weight:500;font-size:.52em;letter-spacing:0;text-transform:none;color:var(--ink-2);margin-top:12px;line-height:1.25}
+      .doc-lede{font-size:17px;line-height:1.6;color:var(--ink-2);max-width:46em;margin:0}
+      .doc-lede strong{color:var(--ink)}
+
+      /* ---------- navegación ---------- */
+      .doc-nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+      .doc-nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+      .doc-nav .wrap::-webkit-scrollbar{display:none}
+      .doc-nav a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:38px;padding:6px 12px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink-2);text-decoration:none;border:1px solid transparent}
+      .doc-nav a .n{font-family:"Space Mono",monospace;font-size:11px;margin-right:6px;color:var(--ink-3)}
+      .doc-nav a:hover{color:var(--ink);border-color:var(--line)}
+      .doc-nav a.active{background:var(--ink);color:#fff}
+      .doc-nav a.active .n{color:#c9c9c2}
+
+      /* ---------- secciones ---------- */
+      section{padding:44px 0 8px;scroll-margin-top:70px}
+      .sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--line-strong);padding-bottom:12px;margin-bottom:22px}
+      .sec-num{font-family:"Space Mono",monospace;font-size:13px;font-weight:700;background:var(--ink);color:#fff;padding:4px 9px;border-radius:6px;flex:0 0 auto;transform:translateY(-2px)}
+      h2{font-size:clamp(24px,4vw,34px);font-weight:800;line-height:1.08;margin:0;letter-spacing:-.01em}
+      .sec-sub{color:var(--ink-2);font-size:15.5px;max-width:52em;margin:0 0 20px}
+      h3{font-size:19px;font-weight:800;margin:26px 0 10px;line-height:1.2}
+      p{margin:0 0 12px}
+      ul{margin:0 0 12px;padding-left:20px}
+      li{margin-bottom:6px}
+      li::marker{color:var(--ink-3)}
+      .small{font-size:13.5px;color:var(--ink-2)}
+      .note{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:18px 0}
+      .note p:last-child{margin-bottom:0}
+
+      /* ---------- etiquetas de evidencia ---------- */
+      .tag{display:inline-block;font-family:"Space Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:5px;vertical-align:2px;white-space:nowrap}
+      .tag.hecho{background:var(--ink);color:#fff}
+      .tag.hip{background:var(--upd-bg);color:var(--upd);border:1px solid #e3c878}
+      .tag.jui{background:var(--paper-3);color:var(--ink-2);border:1px solid var(--line)}
+      .tag.pv{background:var(--val-bg);color:var(--val);border:1px solid #c9c2f2}
+      .legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin:22px 0 4px;font-size:13.5px;color:var(--ink-2)}
+      .legend b{color:var(--ink)}
+
+      /* ---------- veredictos ---------- */
+      .verdict{display:inline-flex;align-items:center;gap:6px;font-family:"Space Mono",monospace;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;white-space:nowrap}
+      .verdict.keep{background:var(--keep-bg);color:var(--keep);border:1.5px solid var(--keep)}
+      .verdict.upd{background:var(--upd-bg);color:var(--upd);border:1.5px solid #d9a92c}
+      .verdict.del{background:var(--del-bg);color:var(--del);border:1.5px solid var(--del)}
+      .verdict::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+
+      .verdict-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 6px}
+      .verdict-cell{border:1.5px solid var(--line-strong);border-radius:var(--radius);padding:14px 16px;background:var(--paper)}
+      .verdict-cell .big{font-size:32px;font-weight:900;line-height:1}
+      .verdict-cell .lbl{font-family:"Space Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);margin-top:6px}
+      .verdict-cell.k{border-color:var(--keep)} .verdict-cell.k .big{color:var(--keep)}
+      .verdict-cell.u{border-color:#d9a92c} .verdict-cell.u .big{color:var(--upd)}
+      .verdict-cell.d{border-color:var(--del)} .verdict-cell.d .big{color:var(--del)}
+      @media(max-width:560px){.verdict-strip{grid-template-columns:1fr 1fr 1fr;gap:8px}.verdict-cell{padding:10px 12px}.verdict-cell .big{font-size:24px}}
+
+      /* ---------- FODA ---------- */
+      .foda{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      @media(max-width:720px){.foda{grid-template-columns:1fr}}
+      .foda-cell{border:1.5px solid var(--line-strong);border-radius:var(--radius);padding:18px 20px;background:var(--paper)}
+      .foda-cell h3{margin:0 0 4px;font-size:17px;display:flex;align-items:center;gap:10px}
+      .foda-cell h3 .f-letter{font-family:"Space Mono",monospace;font-size:12px;font-weight:700;width:26px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;flex:0 0 auto}
+      .foda-cell.neg h3 .f-letter{background:var(--signal)}
+      .foda-cell .f-sub{font-size:12.5px;color:var(--ink-3);font-family:"Space Mono",monospace;text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px}
+      .foda-cell ul{padding-left:18px;margin-bottom:0}
+      .foda-cell li{font-size:14.5px;margin-bottom:9px}
+      .foda-cell li:last-child{margin-bottom:0}
+
+      /* ---------- tablas ---------- */
+      .tbl{width:100%;border-collapse:collapse;margin:14px 0 22px;font-size:14.5px}
+      .tbl caption{text-align:left;font-family:"Space Mono",monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);padding-bottom:8px}
+      .tbl th{text-align:left;font-size:12px;font-family:"Space Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2);border-bottom:2px solid var(--line-strong);padding:8px 10px 8px 0;vertical-align:top}
+      .tbl td{border-bottom:1px solid var(--line);padding:11px 10px 11px 0;vertical-align:top}
+      .tbl td:first-child{font-weight:700}
+      .tbl tr:last-child td{border-bottom:none}
+      @media(max-width:720px){
+        .tbl thead{display:none}
+        .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+        .tbl tr{border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin-bottom:10px;background:var(--paper)}
+        .tbl td{border-bottom:none;padding:3px 0}
+        .tbl td::before{content:attr(data-th);display:block;font-family:"Space Mono",monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);margin-bottom:2px}
+        .tbl td:first-child{font-size:16px}
+        .tbl td:first-child::before{display:none}
+      }
+      .status{display:inline-block;font-family:"Space Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap}
+      .status.def{background:var(--keep-bg);color:var(--keep);border:1.5px solid var(--keep)}
+      .status.par{background:var(--upd-bg);color:var(--upd);border:1.5px solid #d9a92c}
+      .status.ine{background:var(--none-bg);color:var(--none);border:1.5px solid #b9b9b0}
+      .status.con{background:var(--del-bg);color:var(--del);border:1.5px solid var(--del)}
+      .status.pva{background:var(--val-bg);color:var(--val);border:1.5px solid #a99df0}
+      .risk{font-family:"Space Mono",monospace;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:3px 9px;border-radius:999px;white-space:nowrap}
+      .risk.alto{background:var(--del);color:#fff}
+      .risk.medio{background:#e9a13b;color:#3d2703}
+      .risk.bajo{background:var(--paper-3);color:var(--ink-2);border:1px solid var(--line)}
+
+      /* barra de clasificación */
+      .classbar{display:flex;height:34px;border-radius:9px;overflow:hidden;border:1.5px solid var(--line-strong);margin:16px 0 8px}
+      .classbar div{display:flex;align-items:center;justify-content:center;color:#fff;font-family:"Space Mono",monospace;font-size:12px;font-weight:700;min-width:0}
+      .classbar .b-def{background:var(--keep)} .classbar .b-par{background:#d9a92c;color:#3d2703}
+      .classbar .b-ine{background:#8a8a81} .classbar .b-con{background:var(--del)}
+      .classbar-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink-2);font-family:"Space Mono",monospace}
+
+      /* ---------- contradicciones ---------- */
+      .contra{border:1.5px solid var(--line-strong);border-radius:var(--radius);padding:20px 22px;margin-bottom:14px;background:var(--paper)}
+      .contra .c-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+      .contra .c-num{font-family:"Space Mono",monospace;font-size:12px;font-weight:700;color:var(--ink-3)}
+      .contra h3{margin:0;font-size:18.5px;flex:1 1 260px}
+      .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:12px 0}
+      .vs .side{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14.5px}
+      .vs .side b{display:block;margin-bottom:3px}
+      .vs .vs-x{align-self:center;font-family:"Space Mono",monospace;font-weight:700;font-size:13px;background:var(--signal);color:#fff;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+      @media(max-width:640px){.vs{grid-template-columns:1fr}.vs .vs-x{margin:0 auto}}
+      .contra p{font-size:14.5px}
+      .contra p:last-child{margin-bottom:0}
+      .contra .c-label{font-family:"Space Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);display:block;margin-bottom:2px}
+
+      /* ---------- auditoría de elementos ---------- */
+      .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+      .filters button{font-family:"Space Mono",monospace;font-size:12.5px;font-weight:700;letter-spacing:.03em;min-height:40px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line-strong);background:var(--paper);color:var(--ink);cursor:pointer}
+      .filters button[aria-pressed="true"]{background:var(--ink);color:#fff}
+      .filters button:focus-visible{outline:3px solid var(--val);outline-offset:2px}
+      .audit-card{border:1.5px solid var(--line-strong);border-radius:var(--radius);margin-bottom:16px;overflow:hidden;background:var(--paper)}
+      .audit-card[hidden]{display:none}
+      .audit-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:16px 20px;border-bottom:1px solid var(--line);background:var(--paper-2)}
+      .audit-head h3{margin:0;font-size:20px;flex:1 1 220px}
+      .audit-head .a-num{font-family:"Space Mono",monospace;font-size:12px;color:var(--ink-3);font-weight:700}
+      .audit-body{padding:18px 20px}
+      .audit-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+      @media(max-width:820px){.audit-grid{grid-template-columns:1fr}}
+      .audit-grid h4{font-family:"Space Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.07em;margin:0 0 6px;color:var(--ink-3)}
+      .audit-grid p,.audit-grid li{font-size:14.5px}
+      .audit-grid ul{padding-left:18px;margin:0}
+      .audit-why{border-top:1px dashed var(--line);margin-top:16px;padding-top:12px;font-size:14.5px}
+      .audit-why b{font-family:"Space Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);display:block;margin-bottom:3px}
+      /* especímenes de la identidad actual */
+      .specimen{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 16px;background:var(--paper)}
+      .specimen .sp-label{font-family:"Space Mono",monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin-bottom:10px}
+      .swatches{display:flex;flex-wrap:wrap;gap:10px}
+      .sw{flex:1 1 120px;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+      .sw .chip{height:52px}
+      .sw .sw-meta{padding:7px 9px;font-size:12px;line-height:1.35}
+      .sw .sw-meta b{display:block;font-size:12.5px}
+      .sw .sw-meta span{font-family:"Space Mono",monospace;font-size:11px;color:var(--ink-2)}
+      .type-spec{background:#f3efe4;border:1px solid var(--line);border-radius:10px;padding:18px;overflow:hidden}
+      .type-spec .big-cond{font-family:"Anton",sans-serif;font-size:clamp(44px,9vw,84px);line-height:.95;color:#c9321f;text-transform:uppercase;letter-spacing:.01em}
+      .type-spec .hola{font-family:"Archivo",sans-serif;font-weight:600;font-size:15px;color:#111314;margin-top:8px}
+      .sticker-spec{display:flex;flex-wrap:wrap;gap:10px}
+      .sticker-demo{flex:1 1 200px;border-radius:10px;padding:16px;color:#fff;min-height:96px}
+      .sticker-demo .sd-t{font-weight:800;font-size:19px;line-height:1.15}
+      .sticker-demo .sd-s{font-size:12.5px;opacity:.92;font-family:"Space Mono",monospace;margin-top:5px}
+
+      /* ---------- cierre ---------- */
+      .decisions{list-style:none;padding:0;margin:0 0 14px}
+      .decisions li{display:flex;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;font-size:15px;background:var(--paper)}
+      .decisions li .box{flex:0 0 auto;width:20px;height:20px;border:2px solid var(--ink);border-radius:5px;margin-top:2px}
+      .decisions li b{display:block}
+      .decisions li span{color:var(--ink-2);font-size:14px}
+      .criteria{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:12px 0 18px}
+      .criteria div{border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:14px;font-weight:600;background:var(--paper-2)}
+      .criteria div span{display:block;font-family:"Space Mono",monospace;font-size:10.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em;font-weight:400}
+      footer{border-top:3px solid var(--line-strong);margin-top:48px;padding:26px 0 40px}
+      footer h3{margin-top:0}
+      footer li{font-size:13.5px;color:var(--ink-2)}
+      .end-mark{font-family:"Space Mono",monospace;font-size:12px;color:var(--ink-3);margin-top:22px}
+    </style>
+  </head>
+  <body>
+
+    <header class="doc-head">
+      <div class="wrap">
+        <div class="doc-meta">
+          <span><b>Fase 2</b> · Desarrollo integral de marca</span>
+          <span>Diagnóstico y auditoría</span>
+          <span>19 de diciembre de 2026</span>
+          <span>Base: informe de la Fase 1 (benchmarking)</span>
+        </div>
+        <h1>La Loca, auditada
+          <span class="thin">Qué tiene hoy la marca, qué le funciona, qué le falla y qué no existe todavía — antes de diseñar nada nuevo.</span>
+        </h1>
+        <p class="doc-lede">La Loca vende kits y personalización para eventos memorables — arranque en <strong>despedidas de soltera</strong> y <strong>cumpleaños de mascotas</strong> — por tienda en línea, Marketplace y WhatsApp, con entrega en menos de una semana y un presupuesto de arranque de <strong>$2,000 MXN revolventes</strong>. Esta fase <strong>no hereda la identidad actual: la audita</strong>. El fundador autorizó conservar, actualizar o eliminar cualquier elemento, y nada de lo que sigue propone identidad nueva: eso es la Fase 3.</p>
+        <div class="legend">
+          <b>Cómo leer este documento:</b>
+          <span><span class="tag hecho">Hecho</span> dato comprobado o declarado por el fundador</span>
+          <span><span class="tag hip">Hipótesis</span> inferencia razonable, sin comprobar</span>
+          <span><span class="tag jui">Juicio</span> valoración del equipo auditor</span>
+          <span><span class="tag pv">Por validar</span> falta el archivo, la medición o la decisión que lo confirme</span>
+        </div>
+        <div class="note">
+          <p><strong>Base y límites de la auditoría.</strong> No existe expediente de marca: no hay brand book, archivos maestros, reglas de uso, precios definidos ni sistema de medición. Por eso cada elemento se audita <strong>sobre la situación declarada por el fundador</strong> (personalidad, estilo, lema, póster v1 y diseño de stickers) y contra la evidencia de mercado de la Fase 1. Donde el archivo físico o digital no estuvo disponible para inspección directa, el punto se marca <span class="tag pv">Por validar</span> y se dice qué falta para validarlo.</p>
+        </div>
+      </div>
+    </header>
+
+    <nav class="doc-nav" aria-label="Índice del diagnóstico">
+      <div class="wrap">
+        <a href="#foda"><span class="n">01</span>FODA</a>
+        <a href="#posicionamiento"><span class="n">02</span>Posicionamiento</a>
+        <a href="#contradicciones"><span class="n">03</span>Contradicciones</a>
+        <a href="#auditoria"><span class="n">04</span>Auditoría por elemento</a>
+        <a href="#vacios"><span class="n">05</span>Vacíos</a>
+        <a href="#clasificacion"><span class="n">06</span>Clasificación</a>
+        <a href="#hermanas"><span class="n">07</span>Marcas hermanas</a>
+        <a href="#cierre"><span class="n">08</span>Cierre y Fase 3</a>
+      </div>
+    </nav>
+
+    <main class="wrap">
+
+      <!-- ================= RESUMEN DE VEREDICTOS ================= -->
+      <section id="resumen" style="padding-top:30px">
+        <div class="sec-head"><span class="sec-num">§</span><h2>El diagnóstico en una mirada</h2></div>
+        <p class="sec-sub">Siete elementos auditados, tres salidas posibles. El detalle y el porqué de cada veredicto están en la sección 04.</p>
+        <div class="verdict-strip">
+          <div class="verdict-cell k"><div class="big">2</div><div class="lbl">Conservar</div></div>
+          <div class="verdict-cell u"><div class="big">3</div><div class="lbl">Actualizar</div></div>
+          <div class="verdict-cell d"><div class="big">2</div><div class="lbl">Eliminar</div></div>
+        </div>
+        <p><strong>La lectura corta <span class="tag jui">Juicio</span>:</strong> lo más valioso de La Loca hoy no es su identidad aplicada — es su <strong>nombre</strong> y su <strong>instinto tipográfico</strong>, que la Fase 1 confirmó como territorio libre en ambos nichos. Lo más débil no es un elemento: es que <strong>la identidad no existe como sistema</strong>. Hay piezas sueltas (un póster, una planilla de stickers, un lema) que ni siquiera se obedecen entre sí, y faltan justo las piezas que venden: precios, sistema de kits, identidad verbal y reglas de uso. La marca promete en su lema menos de lo que su operación promete — y visualmente se parece más a su casa madre que a las referencias que el propio fundador eligió.</p>
+      </section>
+
+      <!-- ================= 01 FODA ================= -->
+      <section id="foda">
+        <div class="sec-head"><span class="sec-num">01</span><h2>FODA de la marca hoy</h2></div>
+        <p class="sec-sub">Construido con la evidencia de la Fase 1 y la situación actual declarada. Cada punto lleva su etiqueta: no todo lo que suena a fortaleza está comprobado.</p>
+        <div class="foda">
+          <div class="foda-cell">
+            <h3><span class="f-letter">F</span>Fortalezas</h3>
+            <div class="f-sub">Interno · lo que la marca ya tiene</div>
+            <ul>
+              <li><strong>Nombre propio, memorable y en español.</strong> «La Loca» es corto, pronunciable, con carácter y sin equivalente en los competidores observados, que operan con nombres descriptivos o en inglés. <span class="tag hecho">Hecho</span></li>
+              <li><strong>El instinto gráfico del fundador apunta a un territorio libre.</strong> Tipografía editorial gigante, bloques de color saturado y ancla rojo/naranja: ningún competidor de despedidas ni de mascotas observado en la Fase 1 usa ninguno de esos siete recursos. <span class="tag hecho">Hecho</span> <span class="small">(Fase 1, §D1b)</span></li>
+              <li><strong>La tipografía condensada gigante ya es un activo declarado</strong> y coincide con ese territorio libre: es el único elemento visual actual que el mercado no tiene ocupado. <span class="tag hecho">Hecho</span></li>
+              <li><strong>Arquitectura de oferta en tres modalidades</strong> (prearmado / semipersonalizable / desde cero): ningún competidor mexicano observado las ofrece juntas en un solo flujo de compra. <span class="tag hecho">Hecho</span> <span class="small">(Fase 1, matriz comparativa)</span></li>
+              <li><strong>El núcleo de producto es papelería</strong> (stickers, tarjetas, papel china, sobres, empaque): personalizable por impresión corta, sin inventario de prendas — compatible con $2,000 MXN revolventes. <span class="tag hip">Hipótesis</span> <span class="small">a costear en fases siguientes</span></li>
+              <li><strong>Canales definidos desde el arranque:</strong> tienda en línea propia, Facebook Marketplace y WhatsApp. <span class="tag hecho">Hecho</span> <span class="small">dato del fundador</span></li>
+            </ul>
+          </div>
+          <div class="foda-cell neg">
+            <h3><span class="f-letter">D</span>Debilidades</h3>
+            <div class="f-sub">Interno · lo que la marca no tiene o tiene roto</div>
+            <ul>
+              <li><strong>No existe expediente de marca.</strong> Sin brand book, archivos maestros ni reglas de uso, cada pieza nueva se improvisa y la identidad depende de la memoria del fundador. <span class="tag hecho">Hecho</span></li>
+              <li><strong>Sin precios definidos.</strong> La marca no puede vender todavía lo que promete: no hay precio cerrado de kit en ningún canal, justo el hueco que la Fase 1 detectó frente a la cotización opaca por WhatsApp de los talleres. <span class="tag hecho">Hecho</span></li>
+              <li><strong>Sin sistema de medición.</strong> No hay indicadores de canal, conversión ni recompra; no se puede saber qué funciona. <span class="tag hecho">Hecho</span></li>
+              <li><strong>El póster de look &amp; feel v1 es inoperable:</strong> pesado, complejo de trabajar y poco funcional, según el propio fundador. La pieza que debía ordenar el sistema no sirve para producir piezas. <span class="tag jui">Juicio</span> <span class="small">del fundador</span></li>
+              <li><strong>La única pieza aplicada por nicho (stickers de despedida) cae en el código saturado</strong> que la Fase 1 marcó como ocupado: rosa, script de ocasión y «Team Bride» en inglés. <span class="tag hecho">Hecho</span> <span class="small">(contraste Fase 1, §D1)</span></li>
+              <li><strong>La paleta actual se confunde con la de la casa madre</strong> (crema + rojo ladrillo + negro), contra la restricción de independencia total. Detalle en la sección 07. <span class="tag hecho">Hecho</span></li>
+              <li><strong>Operación de una sola persona</strong> que además opera otras unidades: cualquier sistema complejo de mantener nace condenado. <span class="tag hecho">Hecho</span> <span class="small">dato del fundador</span></li>
+            </ul>
+          </div>
+          <div class="foda-cell">
+            <h3><span class="f-letter">O</span>Oportunidades</h3>
+            <div class="f-sub">Externo · lo que el mercado deja abierto</div>
+            <ul>
+              <li><strong>Nadie vende en México el kit de fiesta no comestible para mascotas</strong> (decoración + papelería + personalización con nombre) como producto central: lo cubren importados genéricos de Amazon MX (kit gorro + pañuelo + banderines, $195.65, sin personalizar). <span class="tag hecho">Hecho</span> <span class="small">(Fase 1, §A5)</span></li>
+              <li><strong>Mercado de bodas grande y constante:</strong> 486,645 matrimonios en México en 2024 (INEGI, EMAT 2024). Cada boda es una despedida potencial — aunque el % que celebra despedida no está verificado. <span class="tag hecho">Hecho</span> / <span class="tag pv">Por validar</span> <span class="small">el % de despedidas</span></li>
+              <li><strong>Base enorme de mascotas:</strong> 77.3 millones en el país (ENBIARE 2025, INEGI) y gasto de fiesta por mascota entre $600 y $1,700 (CONDUSEF, oct-2024). <span class="tag hecho">Hecho</span></li>
+              <li><strong>Precio cerrado + entrega fechada contra la opacidad:</strong> los talleres personalizan pero cotizan por WhatsApp sin precio público y piden 10–30 días de anticipación (Amarelo: entrega 10–15 días; Even: 30 días de anticipación). La promesa de menos de una semana sí diferencia ahí. <span class="tag hecho">Hecho</span> <span class="small">(Fase 1, §A3)</span></li>
+              <li><strong>Español mexicano propio contra el inglés de catálogo:</strong> roles, frases y humor locales donde la categoría dice «Team Bride». <span class="tag hecho">Hecho</span> <span class="small">(Fase 1, §D1)</span></li>
+              <li><strong>El unboxing como firma barata:</strong> tarjeta con el nombre de la novia o la mascota y orden de apertura — aprendido de referentes internacionales de «caja» (BOXFOX, Chewy) y ejecutable con la papelería que La Loca ya contempla. <span class="tag jui">Juicio</span> <span class="small">transferencia de la Fase 1, §C</span></li>
+            </ul>
+          </div>
+          <div class="foda-cell neg">
+            <h3><span class="f-letter">A</span>Amenazas</h3>
+            <div class="f-sub">Externo · lo que puede cerrarle el paso</div>
+            <ul>
+              <li><strong>El piso de precio de los marketplaces es inalcanzable:</strong> kits genéricos importados de $165 a $399 MXN en Amazon MX con entrega en 1–2 días. Competir por precio o por velocidad contra Amazon es perder. <span class="tag hecho">Hecho</span> <span class="small">(Fase 1, §A1; precios de índice)</span></li>
+              <li><strong>La velocidad tampoco es ventaja absoluta:</strong> las pastelerías de mascotas entregan en 24 horas (Mister Lukas, verificado en vivo) y ENGAGED recoge en tienda en 24 horas. «Menos de una semana» solo gana contra talleres. <span class="tag hecho">Hecho</span></li>
+              <li><strong>Riesgo de no ser leída como marca de fiesta:</strong> el territorio editorial/saturado viene de otras categorías (telecom, editorial, velas). Si falta el ancla de ocasión — nombre de la novia o la mascota, fecha, frase del evento — la clienta puede no reconocer el producto. <span class="tag jui">Juicio</span> <span class="small">cautela de la Fase 1, §D1b</span></li>
+              <li><strong>El código rosa/script es lo que la clienta ya reconoce como «despedida»:</strong> salirse de él es la diferenciación, pero exige que el resto del sistema (foto, nombre del producto, canal) haga el trabajo de categoría. <span class="tag hip">Hipótesis</span></li>
+              <li><strong>Demanda no medida:</strong> no hay fuente verificable de qué % de bodas lleva despedida ni de qué % de dueños celebra el cumpleaños de su mascota. El tamaño real de ambos nichos es, hoy, una apuesta. <span class="tag pv">Por validar</span> <span class="small">sin fuente localizada en la Fase 1</span></li>
+              <li><strong>Confusión con marcas hermanas</strong> si la identidad sale al mercado con la paleta actual: el cliente podría leer La Loca como «otra puerta» de la casa, contra la independencia declarada. Detalle en la sección 07. <span class="tag jui">Juicio</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 02 POSICIONAMIENTO ================= -->
+      <section id="posicionamiento">
+        <div class="sec-head"><span class="sec-num">02</span><h2>Problemas de posicionamiento y diferenciación</h2></div>
+        <p class="sec-sub">La Loca no tiene hoy un enunciado de posicionamiento. Lo que tiene es una operación prometedora y una identidad que no la cuenta. Estos son los cuatro frentes del problema.</p>
+
+        <h3>Dónde se confunde con la categoría</h3>
+        <table class="tbl">
+          <thead><tr><th style="width:26%">Punto de confusión</th><th style="width:37%">Qué pasa hoy</th><th>Evidencia</th></tr></thead>
+          <tbody>
+            <tr>
+              <td data-th="Punto">Stickers de despedida = categoría genérica</td>
+              <td data-th="Qué pasa">La planilla Team Bride / The Bride, con copas, hibiscos y palma en fucsia y vino, podría ser de cualquier vendedor de Amazon MX o Etsy: usa los códigos que la Fase 1 marcó como saturados.</td>
+              <td data-th="Evidencia">Fase 1, §D1: «Team Bride» en inglés, rosa + script y motivos tropicales de catálogo son el código ocupado del nicho.</td>
+            </tr>
+            <tr>
+              <td data-th="Punto">El lema suena a taller de personalización</td>
+              <td data-th="Qué pasa">«Tu idea, bien loca» coloca a La Loca donde ya están FOS, Kong Merch y los talleres de Bodas.com.mx: «tú traes la idea, yo la imprimo». Ese es el posicionamiento más poblado y con menos margen.</td>
+              <td data-th="Evidencia">Fase 1, §A3: la personalización por encargo es el modelo dominante de los talleres.</td>
+            </tr>
+            <tr>
+              <td data-th="Punto">«Fresa sofisticada» = el código de la boutique nupcial</td>
+              <td data-th="Qué pasa">La mitad «sofisticada» de la personalidad empuja hacia el rosa pálido, la serif elegante y el inglés aspiracional — exactamente el mundo de ENGAGED, el referente directo más cercano.</td>
+              <td data-th="Evidencia">Fase 1, §A2: ENGAGED opera en rosa pálido + blanco + negro, serif + script, tono inglés aspiracional.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Dónde no dice nada</h3>
+        <ul>
+          <li><strong>Los dos nichos no se hablan.</strong> Existe una pieza para despedidas y ninguna pieza, código ni frase para cumpleaños de mascotas. La marca que debe funcionar en ambos hoy solo ha hablado en uno — y con voz prestada de la categoría. <span class="tag hecho">Hecho</span></li>
+          <li><strong>Las tres modalidades no aparecen en la identidad.</strong> La diferencia comercial más clara de La Loca (prearmado / semipersonalizable / desde cero en un solo flujo) no tiene nombre, jerarquía ni representación visual alguna. <span class="tag hecho">Hecho</span></li>
+          <li><strong>La entrega en menos de una semana no está dicha.</strong> Es la promesa operativa central y no aparece en el lema, ni en el póster, ni en ninguna pieza declarada. <span class="tag hecho">Hecho</span></li>
+          <li><strong>Quién compra y quién disfruta no están distinguidos.</strong> En despedidas compra la dama y disfruta la novia; en mascotas compra el humano y «disfruta» la mascota. La identidad actual habla a una sola persona genérica. <span class="tag jui">Juicio</span></li>
+          <li><strong>No hay voz.</strong> Fuera del lema no existe una sola frase, saludo, instrucción o respuesta tipo de la marca — y uno de sus canales (WhatsApp) es pura conversación, atendida por un asistente. <span class="tag hecho">Hecho</span></li>
+        </ul>
+
+        <h3>Qué promete y qué no puede prometer todavía</h3>
+        <table class="tbl">
+          <thead><tr><th style="width:30%">Promesa</th><th style="width:16%">Estado</th><th>Lectura de la auditoría</th></tr></thead>
+          <tbody>
+            <tr>
+              <td data-th="Promesa">«Resolvemos tu evento por ti» (promesa operativa del negocio)</td>
+              <td data-th="Estado"><span class="status par">Parcial</span></td>
+              <td data-th="Lectura">Es la promesa real del modelo — kits curados, personalización resuelta, entrega fechada — pero <strong>ninguna pieza de identidad la dice</strong>. El lema promete lo contrario (ver contradicción C5).</td>
+            </tr>
+            <tr>
+              <td data-th="Promesa">Entrega en menos de una semana</td>
+              <td data-th="Estado"><span class="status pva">Por validar</span></td>
+              <td data-th="Lectura">Declarada por el fundador. Para sostenerla se necesita stock base de producto ya hecho, porque los proveedores de personalización tardan; ese stock base <strong>no está definido ni costeado</strong>. Falta: lista de stock base, proveedores y tiempos reales cotizados.</td>
+            </tr>
+            <tr>
+              <td data-th="Promesa">Personalización con nombre, fecha y tema</td>
+              <td data-th="Estado"><span class="status par">Parcial</span></td>
+              <td data-th="Lectura">Viable en papelería por impresión corta <span class="tag hip">Hipótesis</span>; en prendas (totebags, playeras) depende de terceros con tiempos de 10–30 días según la Fase 1 — prometerla sin proveedor confirmado rompe la promesa de la semana.</td>
+            </tr>
+            <tr>
+              <td data-th="Promesa">Precio cerrado de kit</td>
+              <td data-th="Estado"><span class="status ine">Inexistente</span></td>
+              <td data-th="Lectura">No hay precios definidos. Es la diferenciación más alcanzable frente a la cotización opaca — y hoy no se puede publicar ni una sola cifra.</td>
+            </tr>
+            <tr>
+              <td data-th="Promesa">Una marca para todos tus eventos de vida</td>
+              <td data-th="Estado"><span class="status ine">Inexistente</span></td>
+              <td data-th="Lectura">La escalabilidad a bodas, baby showers y cumpleaños es intención declarada, pero no hay sistema (de nombres, colores por evento o arquitectura de kit) que la haga creíble todavía. No prometerla en público hasta que exista el sistema.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ================= 03 CONTRADICCIONES ================= -->
+      <section id="contradicciones">
+        <div class="sec-head"><span class="sec-num">03</span><h2>Contradicciones internas, una por una</h2></div>
+        <p class="sec-sub">Seis tensiones. Ninguna se resuelve en esta fase — resolverlas es el trabajo de los territorios de la Fase 3 — pero cada una queda formulada con su evidencia y su costo si se deja pasar.</p>
+
+        <article class="contra">
+          <div class="c-top"><span class="c-num">C1</span><h3>Fresa sofisticada vs. loca</h3><span class="risk alto">Riesgo alto</span></div>
+          <div class="vs">
+            <div class="side"><b>«Chica fresa sofisticada»</b>Orden, buen gusto, contención. En el mercado de despedidas, ese polo ya tiene dueño visual: rosa pálido, serif, script e inglés aspiracional (ENGAGED).</div>
+            <div class="vs-x">VS</div>
+            <div class="side"><b>«Pero loca»</b>Exceso, humor, color, fiesta. Es el polo que da nombre a la marca — y el que ninguna pieza actual expresa: el póster v1 resultó pesado, no loco; los stickers resultaron genéricos, no locos.</div>
+          </div>
+          <p><span class="c-label">El problema</span>La personalidad declarada contiene dos marcas distintas y ninguna pieza decide cuál manda. Cuando «sofisticada» gana, La Loca se parece a la categoría premium; cuando «loca» gana sin sistema, se vuelve ruido. La tensión no es mala en sí — es, potencialmente, la personalidad — pero hoy está <strong>sin resolver y sin jerarquía</strong>: no hay una sola línea que diga cómo se ve o se oye una «sofisticada loca».</p>
+          <p><span class="c-label">Costo de no resolverla</span>Cada pieza nueva negociará la tensión desde cero, con resultados opuestos entre sí. Es la contradicción madre: de ella salen C2 y C4.</p>
+        </article>
+
+        <article class="contra">
+          <div class="c-top"><span class="c-num">C2</span><h3>Variedad de color vs. pesadez visual</h3><span class="risk medio">Riesgo medio</span></div>
+          <div class="vs">
+            <div class="side"><b>Preferencia del fundador</b>«Variedad de color, pero sin pesadez visual»: muchos colores, sostenidos por retícula limpia y mucho aire (lectura de su tablero de Pinterest).</div>
+            <div class="vs-x">VS</div>
+            <div class="side"><b>La evidencia interna</b>El póster v1 — la primera vez que la identidad intentó usar sus recursos juntos — resultó «pesado, complejo de trabajar y poco funcional», en palabras del fundador.</div>
+          </div>
+          <p><span class="c-label">El problema</span>No es una contradicción de gusto, es de <strong>sistema</strong>: la variedad sin reglas (cuántos colores por pieza, cuál manda, cuánto aire) produce pesadez en cuanto se aplica. La identidad actual no tiene ni una regla de proporción, jerarquía cromática o aire mínimo. <span class="tag jui">Juicio</span></p>
+          <p><span class="c-label">Costo de no resolverla</span>Repetir el póster v1 en cada aplicación: piezas que el propio equipo no puede producir con $2,000 ni mantener con una sola persona operando.</p>
+        </article>
+
+        <article class="contra">
+          <div class="c-top"><span class="c-num">C3</span><h3>La identidad aplicada vs. las referencias del fundador</h3><span class="risk alto">Riesgo alto</span></div>
+          <div class="vs">
+            <div class="side"><b>Identidad actual</b>Crema + rojo + negro, condensada gigante, registro editorial contenido. Dos o tres colores, fondo claro cálido, composición sobria.</div>
+            <div class="vs-x">VS</div>
+            <div class="side"><b>Tablero del fundador</b>Bloques de color saturado (verde, amarillo, azul, negro, rojo), etiqueta como pieza de diseño, repetición tipográfica como patrón, ancla rojo/naranja. Cinco o más colores en sistema.</div>
+          </div>
+          <p><span class="c-label">El problema</span>La identidad que existe no es la identidad que el fundador eligió como referencia: comparten la tipografía condensada y el rojo, y difieren en todo lo demás (saturación, número de colores, rol de la etiqueta, patrón). Y es el tablero — no la identidad aplicada — el que la Fase 1 encontró <strong>libre en ambos nichos</strong>. Hay dos direcciones vivas dentro de la misma marca y ninguna está declarada ganadora.</p>
+          <p><span class="c-label">Costo de no resolverla</span>Seguir produciendo en la dirección contenida (que además se confunde con la casa, sección 07) mientras la dirección diferenciadora queda como «inspiración» sin ejecutar.</p>
+        </article>
+
+        <article class="contra">
+          <div class="c-top"><span class="c-num">C4</span><h3>Los stickers de despedida vs. los códigos libres</h3><span class="risk alto">Riesgo alto</span></div>
+          <div class="vs">
+            <div class="side"><b>El diseño existente</b>Team Bride / The Bride en inglés, copas con hibiscos y palma, «Última ola antes del sí», EST. 2026, en rosa fucsia y vino.</div>
+            <div class="vs-x">VS</div>
+            <div class="side"><b>Lo que la Fase 1 marcó</b>Códigos saturados del nicho: «Team Bride» en inglés, rosa como identidad total, motivos tropicales y script de catálogo. Espacio libre: español propio, bloques saturados, tipografía editorial.</div>
+          </div>
+          <p><span class="c-label">El problema</span>La única pieza de producto terminada de la marca ocupa, punto por punto, el territorio saturado: idioma (inglés), paleta (rosa/vino), motivo (tropical de catálogo) y formato de rol (Team Bride / The Bride). No es un problema de ejecución del dibujo: es que la pieza fue diseñada <strong>desde la categoría, no desde la marca</strong> — y la marca, en ese momento, no tenía sistema desde el cual diseñarla.</p>
+          <p><span class="c-label">Costo de no resolverla</span>El primer producto que la clienta toque enseñará que La Loca es «otra tienda de despedidas en rosa», y esa primera lectura es la que cuesta revertir.</p>
+        </article>
+
+        <article class="contra">
+          <div class="c-top"><span class="c-num">C5</span><h3>El lema vs. la promesa operativa</h3><span class="risk alto">Riesgo alto</span></div>
+          <div class="vs">
+            <div class="side"><b>«Tu idea, bien loca»</b>El cliente trae la idea; la marca la ejecuta con gracia. Es el lenguaje del taller de personalización por encargo.</div>
+            <div class="vs-x">VS</div>
+            <div class="side"><b>La promesa del negocio</b>«La gente no tiene tiempo de resolver su evento como quisiera: La Loca lo resuelve por ellos.» El cliente no trae la idea: trae la fecha y el motivo.</div>
+          </div>
+          <p><span class="c-label">El problema</span>Son dos negocios distintos. El lema habla a quien ya sabe qué quiere y busca quién se lo haga (mercado de talleres, cotización opaca, tiempos largos). La operación está pensada para quien no tiene tiempo ni idea y quiere el evento resuelto (kits curados, precio cerrado, menos de una semana). El lema <strong>sub-promete</strong>: esconde justo lo que diferencia a La Loca y la manda a competir donde es más débil.</p>
+          <p><span class="c-label">Costo de no resolverla</span>Atraer al cliente equivocado: el que llega con diseño propio y expectativa de taller, para una operación montada para vender kits resueltos.</p>
+        </article>
+
+        <article class="contra">
+          <div class="c-top"><span class="c-num">C6</span><h3>El rojo no tiene nombre ni tono fijos</h3><span class="risk medio">Riesgo medio</span></div>
+          <div class="vs">
+            <div class="side"><b>«Rojo ladrillo»</b>Así lo nombra el fundador al describir la identidad actual.</div>
+            <div class="vs-x">VS</div>
+            <div class="side"><b>«Rojo quemado»</b>Así quedó asentado en el registro previo de marca. Dos nombres, dos familias de tono distintas (ladrillo = terroso, anaranjado; quemado = oscuro, apagado).</div>
+          </div>
+          <p><span class="c-label">El problema</span>El color firma de la marca no tiene especificación cerrada: ni nombre único, ni hex asentado en un expediente, ni tintas para impresión. En el brief de trabajo de piezas impresas el tono aparece documentado como «rojo ladrillo-tomate» <span class="mono">#C9321F</span> — un tercer nombre. Sin especificación, cada proveedor imprime «su» rojo y la firma se diluye pieza a pieza. <span class="tag hecho">Hecho</span> <span class="small">(tres nombres en los registros; ningún expediente que los unifique)</span></p>
+          <p><span class="c-label">Qué falta para cerrarlo</span>Una sola decisión asentada por escrito: nombre único + hex + equivalencias CMYK/Pantone en el expediente. Es decisión de la Fase 3/5, pero la inconsistencia queda registrada aquí porque afecta cotizaciones desde ya.</p>
+        </article>
+      </section>
+
+      <!-- ================= 04 AUDITORÍA POR ELEMENTO ================= -->
+      <section id="auditoria">
+        <div class="sec-head"><span class="sec-num">04</span><h2>Auditoría elemento por elemento</h2></div>
+        <p class="sec-sub">Siete elementos: qué es, qué funciona, qué falla y el veredicto con su porqué. Filtra por veredicto para revisar solo lo que se conserva, se actualiza o se elimina.</p>
+        <div class="filters" role="group" aria-label="Filtrar elementos por veredicto">
+          <button type="button" data-filter="all" aria-pressed="true">Todos (7)</button>
+          <button type="button" data-filter="keep" aria-pressed="false">Conservar (2)</button>
+          <button type="button" data-filter="upd" aria-pressed="false">Actualizar (3)</button>
+          <button type="button" data-filter="del" aria-pressed="false">Eliminar (2)</button>
+        </div>
+
+        <article class="audit-card" data-verdict="upd">
+          <div class="audit-head"><span class="a-num">E1</span><h3>Personalidad — «chica fresa sofisticada pero loca»</h3><span class="verdict upd">Actualizar</span></div>
+          <div class="audit-body">
+            <div class="audit-grid">
+              <div><h4>Qué es</h4><p>Una frase de personaje declarada por el fundador: una mujer fresa, sofisticada, que se permite la locura de la fiesta. Es el único atributo de personalidad asentado; no hay atributos secundarios, límites ni ejemplos de comportamiento de marca.</p></div>
+              <div><h4>Qué funciona</h4><ul><li>Es memorable y humana: se puede imaginar a la persona.</li><li>Contiene una tensión con potencial real (ver C1): gusto + desinhibición es, en potencia, una personalidad propia.</li><li>Habla desde el mundo de la clienta de despedidas, no desde el proveedor.</li></ul></div>
+              <div><h4>Qué falla</h4><ul><li>Sin jerarquía: no dice qué polo manda (C1).</li><li>Es una personalidad para <em>un</em> nicho: no describe cómo se comporta la marca frente a un dueño de mascota.</li><li>«Fresa» es un código social mexicano potente pero excluyente: <span class="tag pv">Por validar</span> si la clienta de mascotas y la de eventos futuros se reconocen en él.</li><li>No está traducida a tono de voz: nadie puede escribir «como La Loca» con solo esta frase.</li></ul></div>
+            </div>
+            <div class="audit-why"><b>Porqué del veredicto</b>La materia prima es buena y propia; lo que falta es convertir la frase en sistema: jerarquía entre polos, atributos operativos y traducción a voz. Se actualiza, no se elimina — pero tampoco se conserva tal cual, porque tal cual no se puede aplicar.</div>
+          </div>
+        </article>
+
+        <article class="audit-card" data-verdict="upd">
+          <div class="audit-head"><span class="a-num">E2</span><h3>Paleta — crema, rojo, negro</h3><span class="verdict upd">Actualizar</span></div>
+          <div class="audit-body">
+            <div class="specimen">
+              <div class="sp-label">Espécimen — paleta actual según el brief de trabajo de piezas impresas</div>
+              <div class="swatches">
+                <div class="sw"><div class="chip" style="background:#f3efe4"></div><div class="sw-meta"><b>Crema cálido</b><span>#F3EFE4</span></div></div>
+                <div class="sw"><div class="chip" style="background:#c9321f"></div><div class="sw-meta"><b>Rojo «ladrillo-tomate»</b><span>#C9321F</span></div></div>
+                <div class="sw"><div class="chip" style="background:#111314"></div><div class="sw-meta"><b>Casi negro</b><span>#111314</span></div></div>
+                <div class="sw"><div class="chip" style="background:#c8c4b8"></div><div class="sw-meta"><b>Greige / taupe de fondo</b><span>#C8C4B8</span></div></div>
+                <div class="sw"><div class="chip" style="background:#fbfaf7;border-bottom:1px dashed var(--line)"></div><div class="sw-meta"><b>Rojo «quemado»</b><span>sin hex asentado</span></div></div>
+              </div>
+            </div>
+            <div class="audit-grid">
+              <div><h4>Qué es</h4><p>Un trío editorial: fondo crema cálido, rojo como tinta protagonista y negro como segunda tinta. En papelería impresa funciona a una o dos tintas, lo cual es barato de producir.</p></div>
+              <div><h4>Qué funciona</h4><ul><li>El rojo como bloque/tinta es compatible con el territorio libre de la Fase 1 (ancla rojo/naranja).</li><li>Pocas tintas = impresión económica, alineada con los $2,000 revolventes.</li><li>Contraste alto y lectura a distancia.</li></ul></div>
+              <div><h4>Qué falla</h4><ul><li><strong>Se confunde con la casa madre</strong> (sección 07): crema + ladrillo + tinta es la familia cromática de Customer House.</li><li>El rojo no tiene nombre ni especificación únicos (C6).</li><li>No admite la variedad de color que el fundador pide: es una paleta cerrada de 3, sin regla de extensión por evento o nicho.</li><li>El crema como fondo dominante acerca la marca al mundo «pastel/crema» de las pastelerías de mascotas (Mister Lukas: crema/café/verde).</li></ul></div>
+            </div>
+            <div class="audit-why"><b>Porqué del veredicto</b>El rojo merece sobrevivir como ancla — es lo único de la paleta que el mercado no ocupa — pero el sistema crema+rojo+negro, tal como está, viola la restricción de independencia y no soporta variedad. Actualizar significa redefinir el sistema cromático completo en la Fase 3, no «ajustar el tono».</div>
+          </div>
+        </article>
+
+        <article class="audit-card" data-verdict="keep">
+          <div class="audit-head"><span class="a-num">E3</span><h3>Tipografía — condensada gigante editorial</h3><span class="verdict keep">Conservar</span></div>
+          <div class="audit-body">
+            <div class="type-spec">
+              <div class="sp-label" style="font-family:'Space Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#74746c;margin-bottom:8px">Espécimen del recurso actual — referencia de trabajo: ultracondensada tipo Anton/Bebas, mayúsculas, justificada a la izquierda</div>
+              <div class="big-cond">La Loca</div>
+              <div class="hola">hola, soy — sans geométrica en minúsculas como contrapunto</div>
+            </div>
+            <div class="audit-grid" style="margin-top:16px">
+              <div><h4>Qué es</h4><p>Tipografía ultracondensada pesada en mayúsculas gigantes como protagonista del sistema, con una sans geométrica pequeña en minúsculas para texto humano («hola, soy»). Todo justificado a la izquierda, con mucho aire.</p></div>
+              <div><h4>Qué funciona</h4><ul><li><strong>Es el recurso con más evidencia a favor:</strong> la Fase 1 confirmó que ningún competidor de ninguno de los dos nichos usa tipografía condensada gigante como protagonista.</li><li>Es el punto donde la identidad actual y el tablero del fundador coinciden.</li><li>Funciona igual en pantalla y en papel barato: no depende de foto ni de ilustración.</li><li>La repetición tipográfica se traduce directo a papel china y stickers sin inventario nuevo (Fase 1, §D1b).</li></ul></div>
+              <div><h4>Qué falla</h4><ul><li>La fuente exacta no está asentada en expediente: «tipo Anton/Bebas» es una referencia, no una especificación con licencia verificada para uso comercial. <span class="tag pv">Por validar</span></li><li>No hay escala tipográfica definida (tamaños, pesos, cuándo entra la segunda fuente).</li><li>Sola, sin ancla de ocasión, puede leerse como marca de otra categoría (cautela de la Fase 1).</li></ul></div>
+            </div>
+            <div class="audit-why"><b>Porqué del veredicto</b>Es el activo visual más sólido de la marca y el único validado por el mercado como espacio libre. Se conserva el <em>recurso</em> (condensada gigante editorial, izquierda, con aire); la especificación de fuente, escala y licencia se cierra en la Fase 3/5.</div>
+          </div>
+        </article>
+
+        <article class="audit-card" data-verdict="upd">
+          <div class="audit-head"><span class="a-num">E4</span><h3>Lema — «Tu idea, bien loca.»</h3><span class="verdict upd">Actualizar</span></div>
+          <div class="audit-body">
+            <div class="audit-grid">
+              <div><h4>Qué es</h4><p>El lema actual y la frase más aplicada de la marca: existe como sticker y franja de cierre («BIEN LOCA») en las piezas impresas del sistema actual.</p></div>
+              <div><h4>Qué funciona</h4><ul><li>Es corto, mexicano y con ritmo; «bien loca» es una muletilla con personalidad.</li><li>Ya tiene aplicaciones físicas producidas: hay un mínimo de reconocimiento interno del sistema.</li><li>El cierre «BIEN LOCA» como franja/etiqueta funciona como grito de marca independiente del lema completo.</li></ul></div>
+              <div><h4>Qué falla</h4><ul><li>Promete el negocio equivocado (C5): ejecución de la idea del cliente, no resolución del evento.</li><li>Habla de personalización por encargo — el territorio de los talleres con cotización opaca y tiempos largos.</li><li>No menciona ni sugiere kits, eventos, tiempo ahorrado ni celebración: sin contexto, no se sabe qué vende La Loca.</li></ul></div>
+            </div>
+            <div class="audit-why"><b>Porqué del veredicto</b>No se elimina porque «bien loca» tiene valor como frase de marca y aplicaciones vivas; no se conserva como lema principal porque contradice la promesa operativa. La actualización — nuevo lema alineado a «resolvemos tu evento» y reubicación de «bien loca» como frase secundaria — se decide en la Fase 3 con los territorios, no aquí.</div>
+          </div>
+        </article>
+
+        <article class="audit-card" data-verdict="del">
+          <div class="audit-head"><span class="a-num">E5</span><h3>Póster de look &amp; feel v1</h3><span class="verdict del">Eliminar</span></div>
+          <div class="audit-body">
+            <div class="audit-grid">
+              <div><h4>Qué es</h4><p>La primera pieza-sistema de la marca: un póster que debía fijar el look &amp; feel completo (paleta, tipografía, composición) para derivar todas las aplicaciones.</p></div>
+              <div><h4>Qué funciona</h4><ul><li>Cumplió una función: probó que la identidad, aplicada junta, se volvía pesada — es la evidencia interna detrás de la contradicción C2.</li><li>Fijó por escrito la preferencia del fundador: variedad de color sin pesadez.</li></ul></div>
+              <div><h4>Qué falla</h4><ul><li>El juicio del fundador es directo: <strong>pesada, compleja de trabajar y poco funcional</strong>.</li><li>Una pieza de sistema que no sirve para producir piezas no es un sistema: es un póster.</li><li>No estuvo disponible como archivo maestro auditable en un expediente (no existe expediente): su contenido se conoce por la descripción y el juicio del fundador. <span class="tag pv">Por validar</span> <span class="small">falta el archivo fuente para una auditoría visual fina</span></li></ul></div>
+            </div>
+            <div class="audit-why"><b>Porqué del veredicto</b>Se elimina <em>la pieza</em>, no el aprendizaje: el póster v1 queda como antecedente documentado y la lámina base se reconstruye en la Fase 5, sobre el territorio que apruebe el fundador. Conservarla «como referencia» solo perpetuaría la dirección contenida de la contradicción C3.</div>
+          </div>
+        </article>
+
+        <article class="audit-card" data-verdict="del">
+          <div class="audit-head"><span class="a-num">E6</span><h3>Stickers de despedida — Team Bride / The Bride</h3><span class="verdict del">Eliminar</span></div>
+          <div class="audit-body">
+            <div class="specimen">
+              <div class="sp-label">Espécimen — registro del diseño auditado (descripción del fundador)</div>
+              <div class="sticker-spec">
+                <div class="sticker-demo" style="background:#e8206a"><div class="sd-t">Team Bride / The Bride</div><div class="sd-s">Rosa fucsia #E8206A · copas con hibiscos · palma</div></div>
+                <div class="sticker-demo" style="background:#5e1220"><div class="sd-t">«Última ola antes del sí» · EST. 2026</div><div class="sd-s">Borgoña vino #5E1220 · grabado vintage a una tinta</div></div>
+              </div>
+            </div>
+            <div class="audit-grid">
+              <div><h4>Qué es</h4><p>Un diseño de planilla de stickers para despedida de soltera en registro tropical: roles en inglés (Team Bride / The Bride), copas con hibiscos, palma, la frase «Última ola antes del sí» y EST. 2026, en rosa fucsia y vino, con grabado vintage a una tinta.</p></div>
+              <div><h4>Qué funciona</h4><ul><li>La frase «Última ola antes del sí» es propia, en español y con tema (ola/playa): es lo único de la planilla que no podría firmar otro vendedor.</li><li>El concepto EST. + año crea pieza de recuerdo fechada, coleccionable por evento.</li><li>Producción a una tinta: barata y compatible con el presupuesto.</li></ul></div>
+              <div><h4>Qué falla</h4><ul><li>Ocupa el código saturado completo (C4): inglés de catálogo, rosa como identidad, tropical genérico.</li><li>No comparte <em>ningún</em> recurso con la identidad de marca (ni la condensada, ni el rojo, ni el crema): es una marca paralela dentro del producto.</li><li>El vino #5E1220 se acerca al borgoña de labial de La Trastienda (sección 07).</li><li>Como línea visual no escala al nicho de mascotas ni a otros eventos: habría que reinventar el registro en cada ocasión.</li></ul></div>
+            </div>
+            <div class="audit-why"><b>Porqué del veredicto</b>Se elimina <em>como línea visual</em>: la planilla no puede ser la cara del nicho de despedidas. El producto «kit de stickers por evento» se conserva — es núcleo del negocio — y se rediseña desde el territorio aprobado en la Fase 3. La frase «Última ola antes del sí» y el recurso EST. se rescatan como contenido, no como diseño.</div>
+          </div>
+        </article>
+
+        <article class="audit-card" data-verdict="keep">
+          <div class="audit-head"><span class="a-num">E7</span><h3>Nombre — «La Loca»</h3><span class="verdict keep">Conservar</span></div>
+          <div class="audit-body">
+            <div class="audit-grid">
+              <div><h4>Qué es</h4><p>El nombre de la tienda. En la casa, La Loca es «El Ático»: el cuarto donde se guardan las celebraciones. El nombre viene de «la loca de la casa», la frase con la que Santa Teresa llamaba a la imaginación.</p></div>
+              <div><h4>Qué funciona</h4><ul><li>Memorable, corto, en español y con historia propia contable — ningún competidor observado tiene un nombre con ese carácter.</li><li>No está atado a un nicho: sirve para despedidas, mascotas y cualquier evento futuro sin cambiar de nombre.</li><li>Promete tono antes de ver una sola pieza: fiesta, desinhibición, humor.</li></ul></div>
+              <div><h4>Qué falla</h4><ul><li>«Loca» tiene una lectura peyorativa posible (salud mental / insulto de género) que la marca debe gobernar con tono, no ignorar. <span class="tag jui">Juicio</span></li><li>No describe el producto: sin el sistema alrededor, no se sabe si vende fiestas, ropa o contenido.</li><li>Su disponibilidad registral no está verificada en esta auditoría. <span class="tag pv">Por validar</span> <span class="small">falta búsqueda fonética ante el IMPI y decisión de registro/clases</span></li></ul></div>
+            </div>
+            <div class="audit-why"><b>Porqué del veredicto</b>Es el activo más difícil de replicar y el más barato de mantener: ya existe, ya tiene historia y no cuesta un peso sostenerlo. Los riesgos son de gobierno (tono y registro), no de nombre. Se conserva y se protege: la búsqueda ante el IMPI entra a las decisiones pendientes del cierre.</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================= 05 VACÍOS ================= -->
+      <section id="vacios">
+        <div class="sec-head"><span class="sec-num">05</span><h2>Vacíos de identidad: lo que no existe</h2></div>
+        <p class="sec-sub">La auditoría de lo que hay ocupa siete elementos; la de lo que falta ocupa esta tabla. Cada vacío dice por qué importa y en qué fase se construye — ninguno se improvisa en esta fase.</p>
+        <table class="tbl">
+          <thead><tr><th style="width:24%">Vacío</th><th style="width:38%">Por qué la marca lo necesita</th><th>Qué pasa si sigue faltando · Fase que lo resuelve</th></tr></thead>
+          <tbody>
+            <tr>
+              <td data-th="Vacío">Sistema para dos nichos y eventos futuros</td>
+              <td data-th="Por qué">Despedidas y mascotas no comparten código visual hoy, y la marca promete extenderse a bodas, baby showers y cumpleaños. Sin un sistema común con variables por evento (color, frase, motivo), cada nicho nuevo será una marca nueva.</td>
+              <td data-th="Riesgo · Fase">Fragmentación desde el segundo nicho. · <strong>Fase 3</strong> (territorios) y <strong>Fase 5</strong> (lámina base).</td>
+            </tr>
+            <tr>
+              <td data-th="Vacío">Identidad verbal</td>
+              <td data-th="Por qué">WhatsApp es un canal de venta conversacional atendido por un asistente (Muse): sin tono, vocabulario, frases y límites escritos, cada respuesta improvisará la marca. Tampoco hay mensajes para Marketplace, empaque ni tarjetas.</td>
+              <td data-th="Riesgo · Fase">Marca muda o incoherente justo en el canal de cierre. · <strong>Fase 3–4</strong> (territorio y recomendación) y expediente.</td>
+            </tr>
+            <tr>
+              <td data-th="Vacío">Reglas de uso y expediente</td>
+              <td data-th="Por qué">Sin documento maestro, ningún colaborador, proveedor o IA puede aplicar la identidad sin explicaciones informales. Esta misma auditoría tuvo que trabajar sobre descripciones porque no hay archivos asentados.</td>
+              <td data-th="Riesgo · Fase">La identidad se degrada pieza a pieza (caso C6: tres nombres para un rojo). · <strong>Fase 7</strong> (expediente maestro).</td>
+            </tr>
+            <tr>
+              <td data-th="Vacío">Sistema de kit y modalidades con nombre</td>
+              <td data-th="Por qué">Prearmado / semipersonalizable / desde cero es la diferenciación comercial central y no tiene nomenclatura, jerarquía, contenido tipo ni lógica de precio por nivel. La clienta no puede elegir lo que no puede comparar.</td>
+              <td data-th="Riesgo · Fase">La ventaja existe en operación y no en la tienda. · <strong>Fases 4 y 6</strong> (sistema comercial y aplicaciones).</td>
+            </tr>
+            <tr>
+              <td data-th="Vacío">Precios definidos</td>
+              <td data-th="Por qué">El precio cerrado es la respuesta directa a la cotización opaca de los talleres. La Fase 1 da referencias reales para construirlo: kit de emergencia de ENGAGED en $400 y su Starter Pack en $2,619 (despedidas); paquetes de fiesta de mascotas de $350–$550 en Mister Lukas y gasto de fiesta de $600–$1,700 según CONDUSEF.</td>
+              <td data-th="Riesgo · Fase">Sin precio no hay tienda: solo hay conversación. · <strong>Fase 6</strong> (sistema comercial), con costos validados.</td>
+            </tr>
+            <tr>
+              <td data-th="Vacío">Sistema de medición</td>
+              <td data-th="Por qué">Tres canales, dos nichos y $2,000 revolventes exigen saber qué se vende, dónde y a quién, para reponer el lote correcto. Hoy no hay ni un indicador definido.</td>
+              <td data-th="Riesgo · Fase">La reinversión revolvente se decide a ciegas. · <strong>Fase 6–7</strong> (indicadores simples en el expediente).</td>
+            </tr>
+            <tr>
+              <td data-th="Vacío">Dirección de fotografía y presentación</td>
+              <td data-th="Por qué">Marketplace y la tienda venden por foto. No hay criterio de fondo, luz, composición ni de cómo se presenta un kit abierto/cerrado — y el unboxing es parte de la promesa.</td>
+              <td data-th="Riesgo · Fase">Cada publicación se verá de un proveedor distinto. · <strong>Fase 5–6</strong>.</td>
+            </tr>
+            <tr>
+              <td data-th="Vacío">Captura de datos para recompra</td>
+              <td data-th="Por qué">Los eventos se repiten (cumpleaños de la mascota cada año; la misma dama organiza la siguiente despedida). Sin registro de fecha, tipo de evento y festejada/mascota, no hay recompra ni referidos posibles.</td>
+              <td data-th="Riesgo · Fase">Cada venta empieza de cero. · <strong>Fase 6</strong> (experiencia y sistema comercial).</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ================= 06 CLASIFICACIÓN ================= -->
+      <section id="clasificacion">
+        <div class="sec-head"><span class="sec-num">06</span><h2>Clasificación de cada dimensión de marca</h2></div>
+        <p class="sec-sub">Las doce dimensiones del brief, clasificadas con el mismo criterio: <strong>definida</strong> = asentada y aplicable hoy · <strong>parcial</strong> = existe a medias · <strong>inexistente</strong> = no hay nada · <strong>contradictoria</strong> = lo que hay se contradice · <strong>por validar</strong> = declarado pero sin comprobar.</p>
+        <div class="classbar" aria-hidden="true">
+          <div class="b-def" style="flex:1">1</div>
+          <div class="b-par" style="flex:5">5</div>
+          <div class="b-ine" style="flex:4">4</div>
+          <div class="b-con" style="flex:2">2</div>
+        </div>
+        <div class="classbar-legend"><span>■ Definida: 1</span><span>■ Parcial: 5</span><span>■ Inexistente: 4</span><span>■ Contradictoria: 2</span><span>+ «Por validar» atraviesa 5 dimensiones</span></div>
+        <table class="tbl">
+          <thead><tr><th style="width:22%">Dimensión</th><th style="width:16%">Estado</th><th>Lectura</th></tr></thead>
+          <tbody>
+            <tr><td data-th="Dimensión">Propósito</td><td data-th="Estado"><span class="status par">Parcial</span></td><td data-th="Lectura">Existe en el brief del fundador — resolver eventos memorables para quien no tiene tiempo — pero no está formalizado como propósito de marca ni aparece en ninguna pieza.</td></tr>
+            <tr><td data-th="Dimensión">Posicionamiento</td><td data-th="Estado"><span class="status ine">Inexistente</span></td><td data-th="Lectura">No hay enunciado ni territorio declarado. La identidad actual posiciona por accidente: taller de personalización (lema) y boutique rosa (stickers).</td></tr>
+            <tr><td data-th="Dimensión">Propuesta de valor</td><td data-th="Estado"><span class="status par">Parcial</span></td><td data-th="Lectura">Los ingredientes están declarados en operación (3 modalidades + entrega &lt;1 semana), pero no están formulados como propuesta ni traducidos a beneficios por nicho.</td></tr>
+            <tr><td data-th="Dimensión">Promesa</td><td data-th="Estado"><span class="status con">Contradictoria</span></td><td data-th="Lectura">La promesa operativa («lo resolvemos por ti») y la promesa comunicada («tu idea, bien loca») dicen negocios opuestos (C5). Además, la entrega &lt;1 semana está <span class="tag pv">Por validar</span> hasta definir stock base y proveedores.</td></tr>
+            <tr><td data-th="Dimensión">Públicos</td><td data-th="Estado"><span class="status par">Parcial</span></td><td data-th="Lectura">Los dos nichos están nombrados (novia y damas; dueños de mascotas), sin personas construidas, sin barreras ni motivaciones documentadas, y sin distinguir comprador de quien disfruta.</td></tr>
+            <tr><td data-th="Dimensión">Personalidad</td><td data-th="Estado"><span class="status con">Contradictoria</span></td><td data-th="Lectura">«Fresa sofisticada pero loca» contiene dos polos sin jerarquía ni traducción operativa (C1, E1).</td></tr>
+            <tr><td data-th="Dimensión">Identidad verbal</td><td data-th="Estado"><span class="status ine">Inexistente</span></td><td data-th="Lectura">Más allá del lema, no hay tono, vocabulario, mensajes, llamados a la acción ni guía para el asistente que atiende WhatsApp.</td></tr>
+            <tr><td data-th="Dimensión">Identidad visual</td><td data-th="Estado"><span class="status par">Parcial</span></td><td data-th="Lectura">Hay paleta y recurso tipográfico, pero la paleta se confunde con la casa (sección 07), el rojo no tiene especificación única (C6) y la única lámina de sistema fue declarada inoperable (E5). La fuente exacta está <span class="tag pv">Por validar</span>.</td></tr>
+            <tr><td data-th="Dimensión">Sistema de oferta y precios</td><td data-th="Estado"><span class="status par">Parcial</span></td><td data-th="Lectura">Oferta: las tres modalidades están definidas como concepto. Precios: <strong>inexistentes</strong>. La dimensión queda parcial solo por su mitad de oferta.</td></tr>
+            <tr><td data-th="Dimensión">Experiencia</td><td data-th="Estado"><span class="status ine">Inexistente</span></td><td data-th="Lectura">No hay recorrido definido (descubrimiento → compra → personalización → entrega → evento → recompra) ni momentos de marca diseñados; el unboxing es hoy una intención, no un diseño.</td></tr>
+            <tr><td data-th="Dimensión">Canales</td><td data-th="Estado"><span class="status def">Definida</span></td><td data-th="Lectura">Tienda en línea propia, Facebook Marketplace y WhatsApp, declarados por el fundador. Es la única dimensión cerrada — a nivel de declaración: el rol y la conversión de cada canal quedan <span class="tag pv">Por validar</span> en operación.</td></tr>
+            <tr><td data-th="Dimensión">Medición</td><td data-th="Estado"><span class="status ine">Inexistente</span></td><td data-th="Lectura">Sin indicadores, sin registro de eventos ni de clientes, sin forma de decidir la reinversión revolvente con datos.</td></tr>
+          </tbody>
+        </table>
+        <div class="note"><p><strong>Lectura del tablero <span class="tag jui">Juicio</span>:</strong> de doce dimensiones, una está definida (y es la que menos depende de la identidad: los canales). El patrón es claro: <strong>La Loca tiene negocio pensado e identidad improvisada</strong>. Por eso la Fase 3 no parte de cero — parte de una operación con ventajas reales (modalidades, velocidad, papelería) que la identidad todavía no sabe contar.</p></div>
+      </section>
+
+      <!-- ================= 07 MARCAS HERMANAS ================= -->
+      <section id="hermanas">
+        <div class="sec-head"><span class="sec-num">07</span><h2>Riesgos de confusión con marcas hermanas</h2></div>
+        <p class="sec-sub">La restricción del fundador es <strong>independencia total</strong> de Customer House, Customer House Store y Saó: solo se comparte infraestructura invisible (plataformas, logística). Esta sección <strong>solo reporta solapes detectados</strong> en la identidad actual; la solución se trabaja en los territorios de la Fase 3 y no se propone aquí.</p>
+        <table class="tbl">
+          <thead><tr><th style="width:18%">Marca</th><th style="width:30%">Sus códigos asentados</th><th style="width:34%">Solape con La Loca actual</th><th>Nivel</th></tr></thead>
+          <tbody>
+            <tr>
+              <td data-th="Marca">Customer House</td>
+              <td data-th="Sus códigos">Crema <span class="mono">#F5EFDF</span> como fondo dominante (~70%), tinta <span class="mono">#15171A</span>, ladrillo <span class="mono">#B64A2B</span> como único acento cálido por pieza; Schibsted Grotesk + IBM Plex Mono; esquinas rectas, reglas de 1 px, sin sombras.</td>
+              <td data-th="Solape">La Loca usa <strong>la misma fórmula</strong>: fondo crema cálido <span class="mono">#F3EFE4</span> (prácticamente el mismo valor), rojo ladrillo como acento protagonista y casi negro <span class="mono">#111314</span> como tinta. Dos marcas con crema + ladrillo + tinta, en el mismo ecosistema y dominios vecinos, se leen como una sola familia visual.</td>
+              <td data-th="Nivel"><span class="risk alto">Alto</span></td>
+            </tr>
+            <tr>
+              <td data-th="Marca">Customer House Store</td>
+              <td data-th="Sus códigos">La puerta retail de la casa; su distintivo cromático propio es el amarillo <span class="mono">#E5AA2D</span>, reservado solo a la Store dentro del sistema de la casa.</td>
+              <td data-th="Solape">Hoy, ninguno aplicado. El riesgo es <strong>hacia adelante</strong>: las referencias del fundador para La Loca usan bloques amarillos saturados. Si el amarillo entra a La Loca sin regla, chocará con el único color que la casa reserva a su Store.</td>
+              <td data-th="Nivel"><span class="risk medio">Medio</span></td>
+            </tr>
+            <tr>
+              <td data-th="Marca">Saó</td>
+              <td data-th="Sus códigos">Verde profundo <span class="mono">#39402C</span> como principal, hueso <span class="mono">#F1F0EC</span>, Instrument Sans fina, fondos mayormente blancos, mucho aire, firma independiente nunca endosada por la Store.</td>
+              <td data-th="Solape">Bajo en color (verde contra rojo no se confunden) y en tipografía (sans fina contra condensada pesada). El solape es de <strong>registro</strong>: ambas viven sobre fondo claro cálido con mucho aire y contención editorial — el riesgo no es que se confundan pieza a pieza, sino que La Loca «contenida» se lea como la hermana fiestera de Saó en vez de una marca ajena a la casa.</td>
+              <td data-th="Nivel"><span class="risk bajo">Bajo</span></td>
+            </tr>
+            <tr>
+              <td data-th="Marca">La Trastienda <span class="small">(observación adicional)</span></td>
+              <td data-th="Sus códigos">La puerta dibujada en labial, una sola tinta; su versión original es rojo sobre negro; borgoña sobre crudo es su versión elegante.</td>
+              <td data-th="Solape">Fuera de las tres marcas de la restricción, pero el solape existe: La Loca combina rojo + negro como tintas principales, y su sticker de despedida usa borgoña vino <span class="mono">#5E1220</span> — el mismo vecindario cromático que el labial de La Trastienda. Se reporta para que los territorios lo tengan en el mapa.</td>
+              <td data-th="Nivel"><span class="risk medio">Medio</span></td>
+            </tr>
+            <tr>
+              <td data-th="Marca">Infraestructura visible</td>
+              <td data-th="Sus códigos">La restricción permite compartir solo infraestructura <em>invisible</em>.</td>
+              <td data-th="Solape">La tienda de La Loca vive hoy bajo el dominio <span class="mono">loca.customerhouse.mx</span>: el nombre de la casa aparece en cada liga que la clienta comparte. Un subdominio no es infraestructura invisible — es endoso visible. <span class="tag pv">Por validar</span> <span class="small">si el fundador lo considera parte de la independencia a resolver</span></td>
+              <td data-th="Nivel"><span class="risk medio">Medio</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note"><p><strong>Conclusión de la sección <span class="tag jui">Juicio</span>:</strong> el riesgo mayor no es teórico: la paleta actual de La Loca <em>ya</em> es, en valores y en fórmula, la paleta de Customer House con otro nombre de rojo. Cualquier territorio de la Fase 3 que conserve crema + ladrillo + tinta como sistema deberá justificar cómo no hereda el código de la casa — o quedar descartado por la restricción.</p></div>
+      </section>
+
+      <!-- ================= 08 CIERRE ================= -->
+      <section id="cierre">
+        <div class="sec-head"><span class="sec-num">08</span><h2>Cierre: lo que se lleva la Fase 3 y lo que decide el fundador</h2></div>
+
+        <h3>Insumos que entran a la Fase 3 (tres territorios creativos)</h3>
+        <ul>
+          <li><strong>Activos validados:</strong> el nombre «La Loca» (E7) y el recurso tipográfico condensado gigante editorial (E3), con el rojo como ancla candidata — no como sistema cerrado.</li>
+          <li><strong>La promesa que los territorios deben poder decir:</strong> «resolvemos tu evento por ti» — kit curado, personalización resuelta, precio cerrado, menos de una semana. Ningún territorio que solo pueda prometer «hacemos tu idea» pasa el filtro de C5.</li>
+          <li><strong>Las seis contradicciones (C1–C6)</strong> como lista de verificación: cada territorio debe declarar cómo resuelve fresa/loca, color/pesadez, y cómo evita el código saturado de despedidas.</li>
+          <li><strong>El mapa de códigos de la Fase 1:</strong> saturados (rosa + dorado + script, Team Bride, huellita + pastel, «perrijo») contra libres (editorial gigante, bloques saturados, etiqueta como diseño, repetición tipográfica, español propio).</li>
+          <li><strong>La restricción de independencia con su evidencia:</strong> crema + ladrillo + tinta queda marcado como territorio de la casa (sección 07); el amarillo exige regla frente a la Store.</li>
+          <li><strong>La cautela de categoría:</strong> todo territorio debe incluir su ancla de ocasión (nombre de la novia o la mascota, fecha, frase del evento) para no leerse como marca de otra categoría.</li>
+          <li><strong>La restricción de producción:</strong> el sistema debe imprimirse en papelería a pocas tintas, mantenerse por una sola persona y caber en $2,000 MXN revolventes.</li>
+        </ul>
+
+        <h3>Criterios con los que se compararán los territorios</h3>
+        <p class="small">Los tres territorios deben ser <strong>distintos en estrategia</strong> — promesa, rol de la marca y relación con la clienta — no solo en color. Cada uno se calificará de 1 a 5 en los diez criterios del brief maestro; el que no cumpla, se replantea.</p>
+        <div class="criteria">
+          <div><span>Criterio 01</span>Coherencia estratégica</div>
+          <div><span>Criterio 02</span>Diferenciación</div>
+          <div><span>Criterio 03</span>Relevancia para el público</div>
+          <div><span>Criterio 04</span>Reconocimiento</div>
+          <div><span>Criterio 05</span>Consistencia</div>
+          <div><span>Criterio 06</span>Capacidad comercial</div>
+          <div><span>Criterio 07</span>Viabilidad operativa</div>
+          <div><span>Criterio 08</span>Escalabilidad</div>
+          <div><span>Criterio 09</span>Facilidad de implementación</div>
+          <div><span>Criterio 10</span>Costo-beneficio</div>
+        </div>
+
+        <h3>Decisiones pendientes del fundador</h3>
+        <ul class="decisions">
+          <li><span class="box" aria-hidden="true"></span><div><b>Nombre definitivo.</b><span>La auditoría recomienda conservar «La Loca» (E7); la decisión formal y la búsqueda fonética ante el IMPI — con clases y costo — quedan del fundador.</span></div></li>
+          <li><span class="box" aria-hidden="true"></span><div><b>El rojo: un nombre, un tono.</b><span>Cerrar la inconsistencia C6 (ladrillo / quemado / ladrillo-tomate) con especificación única en el expediente, ligada al territorio aprobado.</span></div></li>
+          <li><span class="box" aria-hidden="true"></span><div><b>Destino del lema.</b><span>«Tu idea, bien loca» se actualiza (E4): aprobar si «bien loca» se queda como frase secundaria y el lema principal se construye en la Fase 3.</span></div></li>
+          <li><span class="box" aria-hidden="true"></span><div><b>Precios objetivo por modalidad.</b><span>Sin ellos no hay sistema comercial (Fase 6). Referencias reales de la Fase 1: $400–$2,619 en despedidas (ENGAGED) y $350–$550 en fiesta de mascotas (Mister Lukas).</span></div></li>
+          <li><span class="box" aria-hidden="true"></span><div><b>Proveedores y stock base real.</b><span>Qué se tiene ya hecho en casa, qué se manda a hacer y con qué tiempos cotizados — es lo que convierte «menos de una semana» de declaración en promesa sostenible.</span></div></li>
+          <li><span class="box" aria-hidden="true"></span><div><b>Dominio e independencia visible.</b><span>Decidir si La Loca sigue bajo customerhouse.mx o migra a dominio propio, a la luz del riesgo reportado en la sección 07.</span></div></li>
+          <li><span class="box" aria-hidden="true"></span><div><b>Archivos fuente del póster v1 y la planilla de stickers.</b><span>Entregarlos para cerrar los puntos marcados «por validar» (E5, E6) y archivarlos como antecedente en el expediente.</span></div></li>
+        </ul>
+        <div class="note"><p><strong>Siguiente paso.</strong> Con la aprobación de este diagnóstico se abre la <strong>Fase 3: tres territorios creativos realmente distintos en estrategia</strong>, construidos sobre los insumos de esta sección. Nada de la identidad nueva se diseña antes de esa aprobación.</p></div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <h3>Fuentes de la Fase 1 usadas en este diagnóstico</h3>
+        <ul>
+          <li>ENGAGED (Monterrey) — Kit Bride Must Have, $400 MXN; verificado en vivo el 19-dic-2026: <a href="https://engaged.mx/products/kit-bride-must-have-21813" target="_blank" rel="noopener">engaged.mx</a></li>
+          <li>Mister Lukas (CDMX) — paquetes de fiesta para mascotas $350–$550 MXN, entrega en 24 h; verificado en vivo el 19-dic-2026: <a href="https://www.pastelesparaperros.com/" target="_blank" rel="noopener">pastelesparaperros.com</a></li>
+          <li>INEGI, EMAT 2024 — 486,645 matrimonios en México en 2024: <a href="https://inegi.org.mx/contenidos/saladeprensa/boletines/2025/emat/emat2024_CP.pdf" target="_blank" rel="noopener">comunicado 131/25 (PDF)</a></li>
+          <li>CONDUSEF (oct-2024) — gasto en fiestas para mascotas de $600 a $1,700 MXN: <a href="https://revista.condusef.gob.mx/presupuesto/2024/10/cuanto-cuesta-consentir-mascota/" target="_blank" rel="noopener">revista.condusef.gob.mx</a></li>
+          <li>Amazon MX — kits genéricos de despedida de $165 a $399 MXN (precios de índice, no re-verificados en vivo): <a href="https://www.amazon.com.mx/despedida-de-soltera-kit/s?k=despedida+de+soltera+kit" target="_blank" rel="noopener">búsqueda «despedida de soltera kit»</a></li>
+          <li>Datos declarados por el fundador (situación actual de la identidad, tablero de Pinterest, presupuesto de $2,000 MXN revolventes): recibidos el 19-dic-2026; no son fuentes web. Lo no verificado quedó marcado como tal en el cuerpo del documento: % de bodas con despedida, % de dueños que celebran cumpleaños de mascota y gasto en personalización en México.</li>
+        </ul>
+        <p class="end-mark">Fase 2 · Diagnóstico y auditoría — La Loca · 19 de diciembre de 2026 · La Fase 3 requiere aprobación del fundador.</p>
+      </div>
+    </footer>
+
+    <script>
+      (function(){
+        // Filtro de veredictos en la auditoría por elemento
+        var buttons = document.querySelectorAll('.filters button');
+        var cards = document.querySelectorAll('.audit-card');
+        buttons.forEach(function(btn){
+          btn.addEventListener('click', function(){
+            buttons.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+            btn.setAttribute('aria-pressed','true');
+            var f = btn.getAttribute('data-filter');
+            cards.forEach(function(card){
+              card.hidden = !(f === 'all' || card.getAttribute('data-verdict') === f);
+            });
+          });
+        });
+
+        // Navegación activa según la sección visible
+        var links = document.querySelectorAll('.doc-nav a');
+        var map = {};
+        links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+        if('IntersectionObserver' in window){
+          var obs = new IntersectionObserver(function(entries){
+            entries.forEach(function(e){
+              if(e.isIntersecting){
+                links.forEach(function(a){ a.classList.remove('active'); });
+                var link = map[e.target.id];
+                if(link){ link.classList.add('active'); }
+              }
+            });
+          }, { rootMargin: '-30% 0px -60% 0px' });
+          document.querySelectorAll('main section[id]').forEach(function(s){ obs.observe(s); });
+        }
+      })();
+    </script>
+  </body>
+</html>

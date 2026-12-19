@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Territorios creativos — La Loca (Fase 3)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --ink:#141412; --ink2:#4c4c47; --muted:#74746c; --line:#141412; --line-soft:#d9d9d2;
+  --soft:#f3f3ef; --card:#ffffff;
+  --anchor:#e8420c; --anchor-ink:#fff;
+  --yellow:#ffc800; --green:#0e7a3e; --blue:#2438d6; --pink:#ff8fb1; --lime:#cde000; --magenta:#e5007d;
+  --t1:#e8420c; --t2:#111111; --t3:#5b50a6;
+  --radius:16px; --bottom-padding:0px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#101010; --ink:#f4f4ee; --ink2:#c6c6bc; --muted:#a3a39a; --line:#f4f4ee; --line-soft:#33332f; --soft:#1a1a18; --card:#161615; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:16px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased}
+::selection{background:var(--anchor);color:#fff}
+a{color:inherit;text-decoration-color:var(--anchor);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+.mono{font-family:"IBM Plex Mono",monospace}
+.display{font-family:"Anton",sans-serif;text-transform:uppercase;line-height:.94;letter-spacing:.01em;font-weight:400}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+@media(min-width:760px){.wrap{padding:0 32px}}
+button,[role="button"],summary{min-height:2.25rem}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-color-scheme: dark){ :focus-visible{outline-color:#9db0ff} }
+
+/* ---------- cabecera ---------- */
+.topbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:16px 0 12px;border-bottom:2px solid var(--line);font-family:"IBM Plex Mono",monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+.topbar strong{background:var(--ink);color:var(--bg);padding:3px 8px}
+.hero{padding:30px 0 6px}
+.kicker{display:inline-block;background:var(--anchor);color:#fff;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:12px;padding:7px 11px}
+.hero h1{font-size:clamp(46px,10vw,104px);margin:12px 0 0}
+.hero h1 .r{color:var(--anchor)}
+.hero h1 .outline{-webkit-text-stroke:2px var(--ink);color:transparent}
+.sub{font-size:clamp(17px,2.3vw,22px);font-weight:600;max-width:54em;margin:16px 0 0;line-height:1.4;color:var(--ink2)}
+.sub strong{color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{border:1.5px solid var(--line);padding:8px 11px;font-size:13px;font-weight:600;background:var(--card)}
+.meta span b{background:var(--yellow);color:#111;padding:1px 5px}
+
+/* tres territorios en la portada */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+@media(max-width:820px){.trio{grid-template-columns:1fr}}
+.trio a{text-decoration:none;border:2px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:8px;background:var(--card);min-height:44px}
+.trio a:hover{transform:translate(-2px,-2px)}
+.trio .tn{font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.trio .tt{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(26px,3.4vw,34px);line-height:1}
+.trio .tc{font-size:14.5px;color:var(--ink2);margin:0}
+.trio .go{margin-top:auto;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.trio a.a1{box-shadow:7px 7px 0 var(--t1)} .trio a.a2{box-shadow:7px 7px 0 var(--yellow)} .trio a.a3{box-shadow:7px 7px 0 var(--t3)}
+.trio a.a2 .tt span{color:var(--anchor)}
+.no-rec{margin-top:20px;border:2px dashed var(--anchor);padding:14px 16px;font-size:14.5px;background:var(--card)}
+.no-rec b{color:var(--anchor)}
+
+/* ---------- nav ---------- */
+.doc-nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 94%, transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-soft);margin-top:26px}
+.doc-nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+.doc-nav .wrap::-webkit-scrollbar{display:none}
+.doc-nav a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:38px;padding:6px 12px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink2);text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.doc-nav a .n{font-family:"IBM Plex Mono",monospace;font-size:11px;margin-right:6px;color:var(--muted)}
+.doc-nav a:hover{color:var(--ink);border-color:var(--line-soft)}
+.doc-nav a.active{background:var(--ink);color:var(--bg)}
+.doc-nav a.active .n{color:var(--muted)}
+
+/* ---------- secciones ---------- */
+section{padding:46px 0 6px;scroll-margin-top:72px}
+.sec-head{display:flex;gap:14px;align-items:flex-start;border-top:3px solid var(--line);padding-top:16px;margin-bottom:18px}
+.sec-num{font-family:"Anton",sans-serif;font-size:30px;background:var(--ink);color:var(--bg);width:50px;height:50px;flex:none;display:grid;place-items:center}
+.sec-head h2{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(27px,4.4vw,42px);line-height:.98;margin:2px 0 6px}
+.sec-head p{margin:0;color:var(--ink2);max-width:56em;font-size:15.5px}
+h3{font-size:19px;font-weight:800;margin:26px 0 10px;line-height:1.25}
+h3:first-child{margin-top:0}
+h4{font-family:"IBM Plex Mono",monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;margin:0 0 7px;color:var(--muted)}
+p{margin:0 0 12px}
+ul{margin:0 0 12px;padding-left:20px} li{margin-bottom:6px} li::marker{color:var(--muted)}
+.small{font-size:13.5px;color:var(--ink2)}
+.note{background:var(--soft);border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
+.note p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:5px;vertical-align:2px;white-space:nowrap;border:1px solid var(--line-soft);background:var(--soft);color:var(--ink2)}
+.tag.src{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag.warn{background:#fdf0d3;color:#8a5a00;border-color:#e3c878}
+@media (prefers-color-scheme: dark){ .tag.warn{background:#3a2d08;color:#f2cf7a;border-color:#6b5510} }
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.box{border:1.5px solid var(--line);border-radius:var(--radius);padding:18px 20px;background:var(--card)}
+.box h3{margin-top:0}
+
+/* tablas que se apilan en móvil */
+.tbl{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:14.5px}
+.tbl caption{text-align:left;font-family:"IBM Plex Mono",monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-bottom:8px}
+.tbl th{text-align:left;font-size:11.5px;font-family:"IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);border-bottom:2px solid var(--line);padding:8px 10px 8px 0;vertical-align:top}
+.tbl td{border-bottom:1px solid var(--line-soft);padding:10px 10px 10px 0;vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+@media(max-width:720px){
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tr{border:1px solid var(--line-soft);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--card)}
+  .tbl td{border-bottom:none;padding:3px 0}
+  .tbl td::before{content:attr(data-th);display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:2px}
+  .tbl td:first-child{font-size:15.5px;font-weight:700}
+  .tbl td:first-child::before{display:none}
+}
+
+/* ---------- banner de territorio ---------- */
+.tbanner{border:3px solid var(--line);margin-top:8px;overflow:hidden;background:var(--card)}
+.tbanner .tb-top{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:2px solid var(--line);font-family:"IBM Plex Mono",monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+.tbanner .tb-main{padding:22px 18px 20px}
+.tbanner .tb-name{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(40px,8vw,76px);line-height:.95;margin:0}
+.tbanner .tb-concept{font-size:clamp(17px,2.4vw,22px);font-weight:700;line-height:1.35;margin:12px 0 0;max-width:44em}
+.tbanner .tb-lema{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.tbanner .tb-lema .lema{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(18px,2.6vw,26px);padding:9px 14px;line-height:1.1}
+.tbanner .tb-lema .lema-lbl{font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.t1 .tb-main{background:linear-gradient(to bottom, var(--card) 0 100%)}
+.t1 .lema{background:var(--t1);color:#fff}
+.t2 .tb-main{background:#111;color:#f4f4ee}
+.t2 .tb-name .hl{color:var(--yellow)}
+.t2 .lema{background:var(--yellow);color:#111}
+.t2 .tb-concept{color:#e8e8e0}
+.t3 .tb-name{color:var(--t3)}
+@media (prefers-color-scheme: dark){ .t3 .tb-name{color:#b3aaf5} }
+.t3 .lema{background:var(--t3);color:#fff}
+
+/* bloques de color de cada territorio */
+.blocks{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--line)}
+@media(max-width:640px){.blocks{grid-template-columns:1fr 1fr}}
+.blocks div{padding:12px;font-family:"Anton",sans-serif;text-transform:uppercase;font-size:15px;line-height:1.1;min-height:74px;display:flex;align-items:flex-end}
+
+/* kits en CSS */
+.kits{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 6px}
+@media(max-width:760px){.kits{grid-template-columns:1fr}}
+.kit{border:2px solid var(--line);background:var(--card);overflow:hidden}
+.kit .k-tag{font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:9px 14px;border-bottom:1.5px solid var(--line);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.kit .k-label{padding:20px 16px 16px}
+.kit .k-big{font-family:"Anton",sans-serif;text-transform:uppercase;line-height:.95}
+.kit .k-list{padding:0 16px 16px;font-size:14px;color:var(--ink2)}
+.kit .k-list b{color:var(--ink)}
+.kit-t1 .k-big{font-size:clamp(30px,5vw,44px)} .kit-t1 .k-big span{color:var(--t1)}
+.kit-t1 .k-strip{height:12px;background:repeating-linear-gradient(90deg,var(--t1) 0 46px,var(--yellow) 46px 92px,var(--blue) 92px 138px,var(--green) 138px 184px)}
+.kit-t2{background:#111;color:#f4f4ee;border-color:#111}
+.kit-t2 .k-tag{border-color:#333;color:#c9c9c0}
+.kit-t2 .k-big{font-size:clamp(30px,5vw,44px);color:#fff} .kit-t2 .k-big span{color:var(--yellow)}
+.kit-t2 .k-list{color:#d8d8cf}.kit-t2 .k-list b{color:#fff}
+.kit-t2 .k-strip{height:12px;background:repeating-linear-gradient(90deg,var(--yellow) 0 60px,#111 60px 72px)}
+.kit-t3 .k-big{font-size:clamp(26px,4.4vw,38px)}
+.kit-t3 .k-ficha{font-family:"IBM Plex Mono",monospace;font-size:12.5px;border:1.5px dashed var(--muted);margin:0 16px 14px;padding:10px 12px;color:var(--ink2)}
+.kit-t3 .k-strip{height:12px;background:var(--t3)}
+
+/* frases de ejemplo */
+.say{border:1.5px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:12px 0 18px}
+.say .row{display:grid;grid-template-columns:130px 1fr;border-bottom:1px solid var(--line-soft)}
+.say .row:last-child{border-bottom:none}
+.say .ch{font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:13px 14px;background:var(--soft);color:var(--ink2);display:flex;align-items:flex-start}
+.say .tx{padding:12px 16px;font-size:15px;font-weight:600}
+@media(max-width:560px){.say .row{grid-template-columns:1fr}.say .ch{padding:8px 14px 0;background:none}.say .tx{padding-top:4px}}
+
+/* paleta */
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px}
+.sw{flex:1 1 128px;border:1px solid var(--line-soft);border-radius:10px;overflow:hidden;background:var(--card)}
+.sw .chip{height:50px;border-bottom:1px solid var(--line-soft)}
+.sw .m{padding:7px 9px;font-size:12px;line-height:1.35}
+.sw .m b{display:block;font-size:12.5px}
+.sw .m span{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink2)}
+
+/* modalidades */
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 6px}
+@media(max-width:820px){.mods{grid-template-columns:1fr}}
+.mod{border:2px solid var(--line);padding:16px 18px;background:var(--card)}
+.mod .mn{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.mod h4{font-family:"Anton",sans-serif;font-size:21px;text-transform:uppercase;letter-spacing:.01em;color:var(--ink);margin:6px 0 8px;line-height:1.05}
+.mod p{font-size:14.5px;color:var(--ink2);margin:0}
+.mod p b{color:var(--ink)}
+
+/* sí / no viabilidad */
+.yesno{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+@media(max-width:720px){.yesno{grid-template-columns:1fr}}
+.yesno .col{border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.yesno .col.no{border-color:var(--anchor)}
+.yesno h4{color:var(--ink)}
+.yesno ul{margin-bottom:0;font-size:14.5px}
+
+/* pros / contras / riesgos */
+.pcr{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+@media(max-width:900px){.pcr{grid-template-columns:1fr}}
+.pcr .col{border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px 18px;background:var(--card)}
+.pcr ul{margin-bottom:0;font-size:14.5px}
+
+/* puntuación */
+.score-tbl td .bar{display:flex;align-items:center;gap:10px;min-width:150px}
+.score-tbl .track{flex:1;height:12px;background:var(--soft);border:1px solid var(--line-soft);position:relative}
+.score-tbl .fill{height:100%;background:var(--anchor)}
+.score-tbl .num{font-family:"Anton",sans-serif;font-size:19px;min-width:20px;text-align:right}
+.score-total{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border:2px solid var(--line);padding:13px 16px;margin:4px 0 10px;background:var(--card)}
+.score-total .tot{font-family:"Anton",sans-serif;font-size:32px;line-height:1}
+.score-total p{margin:0;font-size:14px;color:var(--ink2)}
+
+/* matriz comparativa */
+.matrix-wrap{overflow:visible}
+.matrix{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0 18px}
+.matrix th,.matrix td{border:1.5px solid var(--line);padding:10px 12px;vertical-align:top;text-align:left}
+.matrix thead th{background:var(--ink);color:var(--bg);font-family:"Anton",sans-serif;text-transform:uppercase;font-size:16px;letter-spacing:.02em;font-weight:400}
+.matrix thead th small{display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;opacity:.75;margin-top:3px}
+.matrix td.crit{font-weight:700;width:22%}
+.matrix td .sc{font-family:"Anton",sans-serif;font-size:20px;display:inline-block;margin-right:8px}
+.matrix td.hl1{background:color-mix(in srgb, var(--t1) 10%, var(--card))}
+.matrix tr.tot td{background:var(--soft);font-weight:700}
+.matrix tr.tot .sc{font-size:24px}
+@media(max-width:720px){
+  .matrix thead{display:none}
+  .matrix,.matrix tbody,.matrix tr,.matrix td{display:block;width:100%}
+  .matrix tr{border:2px solid var(--line);margin-bottom:12px;background:var(--card)}
+  .matrix td{border:none;border-top:1px solid var(--line-soft);padding:9px 12px}
+  .matrix td:first-child{border-top:none;background:var(--soft)}
+  .matrix td::before{content:attr(data-th);display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:2px}
+  .matrix td:first-child::before{display:none}
+}
+.colpick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.colpick button{min-height:40px;padding:8px 15px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:13.5px;cursor:pointer;border-radius:999px}
+.colpick button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+/* decisiones */
+.decisions{list-style:none;padding:0;margin:14px 0}
+.decisions li{display:flex;gap:14px;padding:15px 16px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:9px;background:var(--card)}
+.decisions .dn{font-family:"Anton",sans-serif;font-size:22px;flex:0 0 auto;width:34px;height:34px;display:grid;place-items:center;background:var(--ink);color:var(--bg)}
+.decisions b{display:block;font-size:15.5px}
+.decisions span{color:var(--ink2);font-size:14px}
+footer{border-top:3px solid var(--line);margin-top:52px;padding:24px 0 44px}
+footer li{font-size:13.5px;color:var(--ink2);margin-bottom:7px;word-break:break-word}
+.end-mark{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);margin-top:20px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .trio a:hover{transform:none} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar"><span><strong>La Loca</strong> &nbsp;Desarrollo integral de marca</span><span>Fase 3 de 7 · Para decisión del fundador</span></div>
+    <span class="kicker" style="margin-top:22px">Territorios creativos</span>
+    <h1>Tres formas<br>de ser <span class="r">La Loca</span><br><span class="outline">y solo una</span> será la marca</h1>
+    <p class="sub">Tres territorios <strong>distintos en estrategia</strong> — no tres paletas del mismo concepto. Uno vende <strong>resolver</strong>, otro vende <strong>decir</strong> y otro vende <strong>recordar</strong>. Cada uno resuelve a su manera la personalidad, la paleta y el lema que la Fase 2 mandó actualizar, y cada uno se puede operar con <strong>$2,000 MXN revolventes</strong> por una sola persona con apoyo de IA.</p>
+    <div class="meta">
+      <span>Fecha: <b>19 de diciembre de 2026</b></span>
+      <span>Bases: <b>Fase 1 · Benchmarking</b> + <b>Fase 2 · Diagnóstico</b></span>
+      <span>Arranque: <b>Despedidas + Cumpleaños de mascotas</b></span>
+      <span>Entrega: <b>Menos de 1 semana</b></span>
+    </div>
+
+    <div class="trio">
+      <a class="a1" href="#t1"><span class="tn">Territorio 01 · Estrategia operativa</span><span class="tt">La Productora</span><p class="tc">Tú dame la fecha y el motivo. La fiesta llega lista, con nombre, fecha y orden de uso.</p><span class="go">Ver territorio →</span></a>
+      <a class="a2" href="#t2"><span class="tn">Territorio 02 · Estrategia expresiva</span><span class="tt">La que lo <span>grita</span> bonito</span><p class="tc">Frases mexicanas gigantes que el grupo quiere decir, fotografiar y repetir. La fiesta que se lee de lejos.</p><span class="go">Ver territorio →</span></a>
+      <a class="a3" href="#t3"><span class="tn">Territorio 03 · Estrategia relacional</span><span class="tt">El Archivo que Festeja</span><p class="tc">Cada evento abre una ficha con nombre y fecha. La próxima fiesta ya tiene historia — y ya tiene kit.</p><span class="go">Ver territorio →</span></a>
+    </div>
+
+    <div class="no-rec"><b>Sin recomendación en esta fase, a propósito.</b> La instrucción del fundador es explícita: la Fase 3 presenta y evalúa; la comparación con recomendación es la <strong>Fase 4</strong>, con su aprobación. Al cierre de este documento está la matriz comparativa completa y las decisiones que hay que tomar para llegar a esa recomendación.</div>
+  </div>
+</header>
+
+<nav class="doc-nav" aria-label="Índice de la Fase 3">
+  <div class="wrap">
+    <a href="#bases"><span class="n">00</span>Bases que no se reabren</a>
+    <a href="#t1"><span class="n">01</span>La Productora</a>
+    <a href="#t2"><span class="n">02</span>La que lo grita bonito</a>
+    <a href="#t3"><span class="n">03</span>El Archivo que Festeja</a>
+    <a href="#matriz"><span class="n">04</span>Matriz comparativa</a>
+    <a href="#decisiones"><span class="n">05</span>Decisiones para la Fase 4</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ================= BASES ================= -->
+<section id="bases">
+  <div class="sec-head"><div class="sec-num">00</div><div><h2>Las bases: lo que la Fase 2 ya decidió</h2><p>Ningún territorio reabre estas decisiones. Si un territorio las necesitara distintas, estaría mal planteado — y se dice en su propia evaluación.</p></div></div>
+
+  <div class="grid2">
+    <div class="box">
+      <h3>Se conserva, se actualiza, se elimina</h3>
+      <ul>
+        <li><strong>Se conserva:</strong> el nombre «La Loca» y la tipografía condensada gigante. Los tres territorios la usan — cada uno con un trabajo distinto (producir, gritar, archivar).</li>
+        <li><strong>Se actualiza:</strong> la personalidad (la contradicción fresa vs. loca se resuelve, no se hereda), la paleta (fuera el sistema crema + ladrillo + tinta, por inconsistencia del rojo y por solape alto con Customer House) y el lema («Tu idea, bien loca» promete solo ejecución; la promesa real es resolver el evento completo).</li>
+        <li><strong>Se elimina:</strong> el póster v1 y los stickers Team Bride como línea visual — caen en los códigos saturados que la Fase 1 marcó como ocupados.</li>
+        <li><strong>Independencia absoluta:</strong> ningún territorio hereda códigos, paletas ni tono de Customer House, Customer House Store o Saó. Solo se comparte infraestructura invisible.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Los huecos de mercado que todo territorio debe atacar</h3>
+      <ul>
+        <li><strong>Nadie une despedida + mascota</strong> con las 3 modalidades de kit (prearmado, semipersonalizable, desde cero) en un solo flujo de compra. <span class="tag src">Fase 1</span></li>
+        <li><strong>Nadie vende el kit de fiesta no comestible personalizado para mascotas</strong> (decoración + papelería + nombre) como producto central en México; lo cubre un importado genérico. <span class="tag src">Fase 1</span></li>
+        <li><strong>Nadie ofrece el flujo completo en un solo lugar:</strong> precio cerrado, personalización y entrega fechada. Los talleres personalizan pero cotizan opaco por WhatsApp y piden 10–30 días; las pastelerías entregan en 24 h pero venden comida, no la fiesta. <span class="tag src">Fase 1</span></li>
+      </ul>
+      <p class="small" style="margin-bottom:0">Y el gusto declarado del fundador — tipografía editorial gigante, bloques de color saturado, ancla rojo/naranja, etiqueta como diseño, repetición tipográfica — fue encontrado <strong>libre en ambos nichos</strong> por la Fase 1. Cada territorio declara abajo su relación con ese gusto: partir de él, transformarlo o domarlo.</p>
+    </div>
+  </div>
+
+  <h3>Precios y datos de referencia (Fase 1, con fuente — ningún territorio inventa cifras)</h3>
+  <table class="tbl">
+    <caption>Referencias de mercado usadas en esta fase · Consulta: diciembre de 2026</caption>
+    <thead><tr><th style="width:30%">Referencia</th><th style="width:22%">Cifra</th><th>Fuente y cautela</th></tr></thead>
+    <tbody>
+      <tr><td data-th="Referencia">ENGAGED (Monterrey) — Kit Bride Must Have / Bridal Starter Pack</td><td data-th="Cifra">$400 / $2,619 MXN</td><td data-th="Fuente">Verificado en vivo el 19-dic-2026 en engaged.mx. Hay mercado pagando en ambos extremos del rango.</td></tr>
+      <tr><td data-th="Referencia">Mister Lukas (CDMX) — paquetes de fiesta para mascotas</td><td data-th="Cifra">$350–$550 MXN · listo en 24 h</td><td data-th="Fuente">Verificado en vivo el 19-dic-2026 en pastelesparaperros.com. Es comida (pastel), no kit no comestible.</td></tr>
+      <tr><td data-th="Referencia">Amazon MX — kits genéricos de despedida / kit mascota Elvess</td><td data-th="Cifra">$165–$399 / $195.65 MXN</td><td data-th="Fuente">Índice de buscador (crawls de hasta 362 días), no re-verificado en vivo. Es el piso de precio: sin marca ni personalización.</td></tr>
+      <tr><td data-th="Referencia">Fiesta de mascota — gasto de referencia</td><td data-th="Cifra">$600–$1,700 MXN</td><td data-th="Fuente">CONDUSEF, oct-2024 (precios levantados ago-2024: piso histórico, no precio vigente).</td></tr>
+      <tr><td data-th="Referencia">Matrimonios en México 2024 / Mascotas en el país</td><td data-th="Cifra">486,645 / 77.3 millones</td><td data-th="Fuente">INEGI, EMAT 2024 / ENBIARE 2025. <span class="tag warn">No verificado</span> qué % de bodas lleva despedida ni qué % de dueños celebra el cumpleaños de su mascota: ningún territorio usa esos porcentajes.</td></tr>
+      <tr><td data-th="Referencia">Talleres de personalización (Amarelo, Even)</td><td data-th="Cifra">Entrega 10–15 días / 30 días de anticipación</td><td data-th="Fuente">Índice, fichas de Bodas.com.mx actualizadas dic-2026. Contra ellos, «menos de una semana» sí diferencia; contra Amazon (1–2 días) y pastelerías (24 h), no.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><p><strong>Cómo se evalúa.</strong> Al final de cada territorio va su calificación de 1 a 5 en los 10 criterios del fundador, con una línea de justificación por criterio. La matriz del cierre junta las tres calificaciones criterio por criterio. Los totales se muestran como suma simple de referencia — <strong>no son la recomendación</strong>: la Fase 4 ponderará qué criterios pesan más para el fundador.</p></div>
+</section>
+
+<!-- ================= TERRITORIO 1 ================= -->
+<section id="t1">
+  <div class="sec-head"><div class="sec-num">01</div><div><h2>Territorio 01 — La Productora</h2><p>La estrategia operativa: La Loca como la productora que entrega el evento resuelto. Es el territorio que parte más directo del gusto visual del fundador.</p></div></div>
+
+  <div class="tbanner t1">
+    <div class="tb-top"><span>Nombre interno · <b>La Productora</b></span><span>Eje · Resolver</span><span>Público primero · La que organiza</span></div>
+    <div class="tb-main">
+      <p class="tb-name">La<br>Productora</p>
+      <p class="tb-concept">Concepto en una frase: La Loca produce tu fiesta como se produce una revista — con ficha, tiempos y orden de salida — y te la entrega lista para usar.</p>
+      <div class="tb-lema"><span class="lema">Tú pon la fecha. Yo pongo la fiesta.</span><span class="lema-lbl">← Lema propuesto del territorio</span></div>
+    </div>
+    <div class="blocks" aria-hidden="true"><div style="background:#e8420c;color:#fff">Listo</div><div style="background:#ffc800;color:#111">En 5 días</div><div style="background:#2438d6;color:#fff">Con nombre</div><div style="background:#111;color:#fff">Sin estrés</div></div>
+  </div>
+
+  <h3>2 · Estrategia</h3>
+  <div class="grid2">
+    <div class="box"><h4>Posicionamiento y promesa</h4><p><strong>Posicionamiento:</strong> el kit de fiesta con precio cerrado, personalización real y fecha de entrega — frente a la cotización opaca de los talleres (10–30 días, Fase 1) y frente al kit genérico sin nombre de Amazon ($165–$399, sin personalizar).</p><p style="margin-bottom:0"><strong>Promesa:</strong> «Dame fecha, motivo y nombres. En menos de una semana tienes el evento resuelto.» La propuesta de valor no es la pieza: es <strong>quitarle el trabajo a la clienta</strong>. Cada kit llega numerado por momento de uso — previa, fiesta, día después — para que nadie tenga que pensar ni el orden.</p></div>
+    <div class="box"><h4>A quién le habla primero</h4><p><strong>Primero, a la que organiza:</strong> la dama que carga la despedida y la dueña que quiere festejar a su mascota sin volverse productora. En despedidas, quien compra (la dama) y quien disfruta (la novia) son personas distintas: este territorio le habla a la compradora con lenguaje de encargo resuelto, y a la novia dentro del kit, con su nombre en grande.</p><p style="margin-bottom:0"><strong>Los dos nichos entran parejos</strong> porque el sistema es el mismo: una ficha de producción por evento. La mascota no es «la línea rara»: es otro encargo con su festejado, su fecha y sus invitados.</p></div>
+  </div>
+
+  <h3>3 · Cómo resuelve la personalidad</h3>
+  <p>«La Loca» aquí es <strong>la productora obsesiva</strong>: la que se sabe los nombres, trae la lista, llega antes y ya resolvió lo que a todos se les olvidó. Lo sofisticado y lo loco dejan de contradecirse porque son dos momentos del mismo oficio: <strong>la locura está en el color, la frase y la fiesta; la sofisticación está en el sistema</strong> — ficha, numeración, tiempos, orden. Nadie diría que una buena productora es «o profesional o divertida»: es divertida <em>porque</em> todo está resuelto. El polo «fresa» desaparece como código social y se sustituye por oficio: buen gusto demostrado en que nada falla.</p>
+
+  <h3>4 · Identidad verbal</h3>
+  <p><strong>Tono:</strong> directo, seguro y con humor seco de backstage. Frases cortas, en mayúsculas cuando son consigna, sin diminutivos y sin inglés de catálogo. <strong>Límites:</strong> nunca promete un plazo que la producción no tenga confirmado; nunca habla de precio con rodeos (el precio cerrado ES el tono); nunca infantiliza a la mascota ni a su dueña. <strong>Vocabulario propio:</strong> <em>ficha, producir, listo, en orden, momento 1/2/3, festejada/o, encargo</em>. Prohibidos: «Team Bride», «perrijo» y cualquier frase que un taller pudiera firmar.</p>
+  <div class="say">
+    <div class="row"><div class="ch">Sitio</div><div class="tx">«Cuéntanos fecha y motivo. En menos de una semana tienes tu kit listo, con nombre y todo — sin cotizar por mensajes durante días.»</div></div>
+    <div class="row"><div class="ch">WhatsApp</div><div class="tx">«Perfecto, lo produzco así: kit para Valeria, 8 invitadas, listo el jueves. ¿Lo cerramos?»</div></div>
+    <div class="row"><div class="ch">Empaque</div><div class="tx">«LISTO PARA FESTEJAR. Todo viene numerado: abre en orden y no pienses en nada más.»</div></div>
+  </div>
+
+  <h3>5 · Identidad visual</h3>
+  <p><strong>Relación con el gusto del fundador: adopción directa.</strong> Este es el territorio que toma el tablero tal cual fue encontrado libre — tipografía editorial gigante, bloques saturados, ancla rojo/naranja, etiqueta como diseño, repetición tipográfica — y lo convierte en lenguaje de producción: la etiqueta gigante de la caja <em>es</em> la ficha del encargo, con nombre, fecha y contenido impresos en la misma tipo condensada.</p>
+  <p><strong>La regla que evita la pesadez:</strong> por pieza mandan solo tres cosas — blanco como aire, tinta negra y <strong>dos colores</strong>: el ancla rojo/naranja permanente + <strong>un solo color rotativo por evento</strong>. La variedad de color existe en el sistema completo (cada evento tiene su color), nunca apelotonada en una sola pieza. Es la respuesta literal a la contradicción C2 de la Fase 2.</p>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#ffffff"></div><div class="m"><b>Blanco papel</b><span>Base · el aire</span></div></div>
+    <div class="sw"><div class="chip" style="background:#141412"></div><div class="m"><b>Tinta</b><span>#141412 · texto y orden</span></div></div>
+    <div class="sw"><div class="chip" style="background:#e8420c"></div><div class="m"><b>Rojo-naranja ancla</b><span>#E8420C · firma, siempre</span></div></div>
+    <div class="sw"><div class="chip" style="background:#ffc800"></div><div class="m"><b>Rotativo — Amarillo</b><span>#FFC800 · un evento</span></div></div>
+    <div class="sw"><div class="chip" style="background:#2438d6"></div><div class="m"><b>Rotativo — Azul</b><span>#2438D6 · otro evento</span></div></div>
+    <div class="sw"><div class="chip" style="background:#0e7a3e"></div><div class="m"><b>Rotativo — Verde</b><span>#0E7A3E · otro evento</span></div></div>
+    <div class="sw"><div class="chip" style="background:#ff8fb1"></div><div class="m"><b>Rotativo — Rosa bloque</b><span>#FF8FB1 · un color más, nunca la identidad total</span></div></div>
+  </div>
+  <p><strong>Tipografía:</strong> la condensada gigante trabaja como titular de producción — «LISTO», «FALTAN 3 DÍAS», el nombre de la festejada a todo el ancho de la etiqueta. El texto corrido va en una sans limpia y la ficha (datos, fechas, cantidades) en monoespaciada, como orden de trabajo. <strong>Sistema gráfico:</strong> etiqueta-ficha protagonista, numeración de momentos (01 · 02 · 03), repetición tipográfica en el papel china («FIESTA · FIESTA · FIESTA») y bloques de color planos, sin ilustración decorativa: el dato es el diseño.</p>
+  <div class="kits">
+    <div class="kit kit-t1"><div class="k-tag"><span>Kit de despedida · así se ve</span><span>Ficha Nº 001</span></div><div class="k-strip"></div><div class="k-label"><div class="k-big">Valeria<br><span>se casa</span></div></div><div class="k-list"><b>Momento 01 · La previa:</b> tarjetas y stickers con nombre y rol en español. <b>02 · La fiesta:</b> cotillón y papel coordinado en su color de evento. <b>03 · El día después:</b> tarjeta y sobre de cierre. Todo numerado, en su caja con la ficha-etiqueta por fuera.</div></div>
+    <div class="kit kit-t1"><div class="k-tag"><span>Kit de mascota · así se ve</span><span>Ficha Nº 002</span></div><div class="k-strip"></div><div class="k-label"><div class="k-big">Rocky<br><span>cumple 4</span></div></div><div class="k-list"><b>El kit no comestible que nadie vende en México:</b> banderín con nombre y edad, gorro, stickers del festejado, tarjetas para invitados humanos y papel china con su nombre repetido. La ficha trae su fecha — y queda registrada para el próximo año.</div></div>
+  </div>
+
+  <h3>6 · Sistema de oferta</h3>
+  <div class="mods">
+    <div class="mod"><div class="mn">Modalidad 1 · Prearmado</div><h4>Listo</h4><p>Kits cerrados por motivo, en stock, con precio publicado. <b>Se compra y sale.</b> Es la respuesta al importado genérico: mismo impulso, pero con diseño propio y en español.</p></div>
+    <div class="mod"><div class="mn">Modalidad 2 · Semipersonalizable</div><h4>A tu medida</h4><p>Eliges tema y color de evento; La Loca pone <b>nombre, fecha y roles</b> sobre la base ya producida. Es el corazón del territorio: personalización real sin tiempos de taller.</p></div>
+    <div class="mod"><div class="mn">Modalidad 3 · Desde cero</div><h4>Producido desde cero</h4><p>La clienta arma contenido y cantidades pieza por pieza sobre el catálogo base. La Loca lo produce como <b>un solo encargo</b>, con ficha y fecha — no como cotización abierta.</p></div>
+  </div>
+  <p><strong>Arquitectura para crecer:</strong> cada evento de vida nuevo (boda, baby shower, cumpleaños, graduación, «gotcha day» de adopción) entra como <strong>una ficha nueva con su color rotativo</strong>, sobre el mismo sistema de momentos. La coherencia no depende del motivo: depende de la ficha. Crecer es agregar colores y fichas, no reinventar la marca.</p>
+
+  <h3>7 · Experiencia y canales</h3>
+  <div class="grid2">
+    <div class="box"><h4>Cómo convierte en cada canal</h4><ul style="margin-bottom:0"><li><strong>Tienda en línea:</strong> el producto se lee como encargo con fecha: eliges modalidad, llenas la ficha (fecha, motivo, nombres) y ves precio cerrado y día de entrega antes de pagar. Nada de «cotiza por mensaje».</li><li><strong>Marketplace:</strong> la foto principal es la etiqueta-ficha gigante con un nombre real de ejemplo: se entiende en miniatura qué es, para quién y en cuánto tiempo está.</li><li><strong>WhatsApp (Muse):</strong> no cotiza: <strong>confirma producción</strong>. Recibe la ficha ya llenada desde la tienda o la llena en 4 preguntas — fecha, motivo, nombre de la festejada o festejado, número de invitados.</li></ul></div>
+    <div class="box"><h4>Datos que captura (para recompra y referidos)</h4><ul style="margin-bottom:0"><li>Fecha del evento y tipo de evento — la base del recordatorio del próximo año.</li><li>Nombre de la festejada o festejado y de quien organiza (compradora ≠ festejada: las dos quedan registradas).</li><li>Número de invitados y color/tema elegido — para ofrecer el kit espejo del siguiente evento del mismo grupo.</li><li>En mascotas: especie, nombre y fecha de cumpleaños o adopción — el dato que ninguna pastelería está sistematizando en kit.</li></ul></div>
+  </div>
+
+  <h3>8 · Viabilidad con $2,000 MXN revolventes</h3>
+  <div class="yesno">
+    <div class="col"><h4>✓ Qué se produce primero</h4><ul><li>Base de papelería en blanco: cajas/sobres, papel china, tarjetas y sobres sin imprimir — el stock que sostiene la promesa de la semana.</li><li>Etiquetas-ficha y stickers por impresión corta, por evento confirmado: la personalización se imprime, no se almacena.</li><li>Papel china con repetición tipográfica en el ancla (una sola tinta, tirajes cortos).</li><li>Dos kits LISTO de muestra por nicho para foto de tienda y Marketplace.</li></ul></div>
+    <div class="col no"><h4>✕ Qué NO se puede hacer aquí</h4><ul><li>Inventario de totebags, playeras o termos en stock: la tote entra solo como add-on bajo pedido (referencia Fase 1: tote personalizada $190–$400 en el mercado), nunca como stock inicial.</li><li>Cajas rígidas o empaque troquelado a medida: la ventana troquelada del tablero queda para cuando el volumen la pague.</li><li>Prometer entrega nacional en menos de una semana sin validar paquetería: la promesa nace local/metropolitana y se amplía con datos reales.</li></ul></div>
+  </div>
+
+  <h3>9 · Ventajas, desventajas y riesgos honestos</h3>
+  <div class="pcr">
+    <div class="col"><h4>Ventajas</h4><ul><li>Ataca de frente el hueco más comprobado: precio cerrado + fecha contra la opacidad de los talleres.</li><li>Es el territorio más fiel al gusto del fundador: no hay que «venderle» su propia marca.</li><li>El sistema de ficha hace que despedida y mascota se vean de la misma marca sin forzarse.</li><li>Operable por una persona: producir contra ficha es un proceso, no una inspiración diaria.</li></ul></div>
+    <div class="col"><h4>Desventajas</h4><ul><li>Es el territorio menos «instagrameable» por sí solo: vende orden y alivio, no una frase que se comparta sola.</li><li>Su diferenciación es en parte operativa: si la entrega falla, la marca se queda sin discurso.</li><li>La ficha exige disciplina de datos desde el día uno; sin ella, la recompra no ocurre.</li></ul></div>
+    <div class="col"><h4>Riesgos</h4><ul><li><strong>Categoría:</strong> sin el nombre de la festejada en grande, el editorial saturado puede leerse como marca de otra categoría (cautela de la Fase 1). La ficha debe llevar siempre el ancla de ocasión.</li><li><strong>Copia:</strong> el sistema es imitable por un taller organizado; la defensa es la velocidad de aprendizaje y la base de fechas capturada.</li><li><strong>Promesa:</strong> «menos de una semana» depende de proveedores de impresión corta aún por cotizar — pendiente real, no retórico.</li></ul></div>
+  </div>
+
+  <h3>10 · Evaluación del territorio — criterios del fundador</h3>
+  <div class="score-total"><span class="tot">44 / 50</span><p>Suma simple de referencia. Fuerte donde el negocio se gana o se pierde al arrancar: coherencia, capacidad comercial y viabilidad. Su punto más bajo es también su advertencia: depende de cumplir la operación.</p></div>
+  <table class="tbl score-tbl">
+    <thead><tr><th style="width:24%">Criterio</th><th style="width:20%">Calificación</th><th>Justificación en una línea</th></tr></thead>
+    <tbody>
+      <tr><td data-th="Criterio">Coherencia estratégica</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:100%"></span></span><span class="num">5</span></span></td><td data-th="Justificación">Promesa, operación, identidad y canales dicen lo mismo: resolver con sistema.</td></tr>
+      <tr><td data-th="Criterio">Diferenciación</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:80%"></span></span><span class="num">4</span></span></td><td data-th="Justificación">El territorio visual está libre (Fase 1), pero la idea «te lo resuelvo» la puede reclamar cualquiera; la defiende la ejecución.</td></tr>
+      <tr><td data-th="Criterio">Relevancia para el público</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:100%"></span></span><span class="num">5</span></span></td><td data-th="Justificación">Le habla al dolor comprobado de quien organiza sin tiempo, en los dos nichos por igual.</td></tr>
+      <tr><td data-th="Criterio">Reconocimiento</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:80%"></span></span><span class="num">4</span></span></td><td data-th="Justificación">Etiqueta gigante + ancla fija se reconocen a distancia; el color rotativo puede diluir si no se respeta la regla de dos colores.</td></tr>
+      <tr><td data-th="Criterio">Consistencia</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:100%"></span></span><span class="num">5</span></span></td><td data-th="Justificación">La ficha es una plantilla: cualquier pieza nueva nace consistente, la haga quien la haga.</td></tr>
+      <tr><td data-th="Criterio">Capacidad comercial</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:100%"></span></span><span class="num">5</span></span></td><td data-th="Justificación">Precio cerrado y fecha de entrega son exactamente lo que le falta al mercado observado para cerrar la venta.</td></tr>
+      <tr><td data-th="Criterio">Viabilidad operativa</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:80%"></span></span><span class="num">4</span></span></td><td data-th="Justificación">Papelería e impresión corta lo sostienen; depende de cotizar y amarrar proveedores antes de prometer plazos.</td></tr>
+      <tr><td data-th="Criterio">Escalabilidad</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:80%"></span></span><span class="num">4</span></span></td><td data-th="Justificación">Cada evento nuevo es una ficha y un color más; el límite es operativo (volumen de producción), no de marca.</td></tr>
+      <tr><td data-th="Criterio">Facilidad de implementación</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:80%"></span></span><span class="num">4</span></span></td><td data-th="Justificación">Plantillas claras desde el inicio; el costo es montar la ficha y el flujo de tienda la primera vez.</td></tr>
+      <tr><td data-th="Criterio">Costo-beneficio</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:80%"></span></span><span class="num">4</span></span></td><td data-th="Justificación">Casi todo el gasto es papelería revolvente; se pierde un punto por las muestras y la base en blanco que hay que adelantar.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= TERRITORIO 2 ================= -->
+<section id="t2">
+  <div class="sec-head"><div class="sec-num">02</div><div><h2>Territorio 02 — La que lo grita bonito</h2><p>La estrategia expresiva: La Loca como la voz de la fiesta. Lo que se vende no es solo el kit — es la frase que el grupo entero quiere decir.</p></div></div>
+
+  <div class="tbanner t2">
+    <div class="tb-top"><span>Nombre interno · <b>La que lo grita bonito</b></span><span>Eje · Decir</span><span>Público primero · Novia y damas (mascota entra por la frase)</span></div>
+    <div class="tb-main">
+      <p class="tb-name">La que lo<br><span class="hl">grita</span> bonito</p>
+      <p class="tb-concept">Concepto en una frase: cada kit trae la frase mexicana, gigante y bien escrita, que convierte al grupo — o a la mascota — en el letrero de su propia fiesta.</p>
+      <div class="tb-lema"><span class="lema">Que se lea de lejos: hoy se festeja.</span><span class="lema-lbl" style="color:#a9a9a0">← Lema propuesto del territorio</span></div>
+    </div>
+    <div class="blocks" aria-hidden="true"><div style="background:#ffc800;color:#111">¡Hoy se festeja!</div><div style="background:#111;color:#fff">La novia</div><div style="background:#e5007d;color:#fff">Las damas</div><div style="background:#cde000;color:#111">El festejado</div></div>
+  </div>
+
+  <h3>2 · Estrategia</h3>
+  <div class="grid2">
+    <div class="box"><h4>Posicionamiento y promesa</h4><p><strong>Posicionamiento:</strong> la marca de las frases de fiesta en español mexicano — contra el «Team Bride / Bride Squad» en inglés que satura la categoría (Fase 1) y contra el tono único «perrijo / consentido» en mascotas. Donde la competencia pone una etiqueta, La Loca pone <strong>algo que decir</strong>.</p><p style="margin-bottom:0"><strong>Promesa:</strong> «Tu fiesta se va a leer, se va a fotografiar y se va a recordar por lo que dijo.» La propuesta de valor es expresiva y social: identidad de grupo para las damas, protagonismo con voz para la novia y para la mascota — que en este territorio «habla» en primera persona.</p></div>
+    <div class="box"><h4>A quién le habla primero</h4><p><strong>Primero, a novia y damas como grupo</strong> — la compra es colectiva: cada invitada lleva su frase-rol y la foto del grupo es el anuncio. Es el territorio donde la despedida manda el arranque.</p><p style="margin-bottom:0"><strong>La mascota entra por el mismo mecanismo, no como traducción:</strong> el festejado también tiene su frase («Hoy cumplo 4 y mando yo»), escrita para que la dueña la comparta. El riesgo de secuencia es real y se declara: si la frase de mascotas no pega con la misma fuerza, este territorio arranca como marca de despedidas con una extensión — no como marca de dos nichos parejos.</p></div>
+  </div>
+
+  <h3>3 · Cómo resuelve la personalidad</h3>
+  <p>«La Loca» aquí es <strong>la de la frase exacta</strong>: la que dice en voz alta, en el momento justo, lo que todas estaban pensando. La contradicción fresa/loca se resuelve como <strong>ingenio con clase</strong>: loca es el volumen — se grita, en tipo gigante — y sofisticada es la escritura — ninguna frase es vulgar, obvia ni copiada del catálogo en inglés; cada una está escrita como un buen titular. Lo que separa a este territorio del ruido no es bajar el volumen: es que <strong>alguien con muy buen gusto escribió el grito</strong>. Ese alguien es la marca.</p>
+
+  <h3>4 · Identidad verbal</h3>
+  <p><strong>Tono:</strong> de consigna y de brindis — frases cortas, ritmo, humor mexicano sin albures forzados ni grosería (el límite es claro: <strong>se puede leer en voz alta frente a la abuela y frente a la jefa</strong>). <strong>Vocabulario propio:</strong> roles en español inventados por evento (la novia, la que organiza, la que llora, la que paga, el festejado, la humana del festejado), frases de momento y cierres de fiesta. Prohibidos: frases en inglés de catálogo, refranes genéricos de taza y cualquier chiste que dependa de burlarse de alguien del grupo.</p>
+  <div class="say">
+    <div class="row"><div class="ch">Sitio</div><div class="tx">«No es Team Bride. Es tu gente, con su frase. Elige el tema, pon los nombres y cada quien lleva la suya.»</div></div>
+    <div class="row"><div class="ch">WhatsApp</div><div class="tx">«Te propongo estas tres frases para el grupo de Valeria — ¿cuál suena más a ustedes?»</div></div>
+    <div class="row"><div class="ch">Empaque</div><div class="tx">«LÉELO EN VOZ ALTA. Si no se escucha hasta la otra mesa, no era la frase.»</div></div>
+  </div>
+
+  <h3>5 · Identidad visual</h3>
+  <p><strong>Relación con el gusto del fundador: transformación.</strong> Toma dos recursos del tablero — la tipografía condensada gigante y la repetición — y les cambia el trabajo: la tipo ya no es titular editorial, es <strong>pancarta</strong>; la repetición ya no es patrón, es <strong>coro</strong> (la misma frase repetida como cuando un grupo la corea). Los bloques saturados se quedan, pero con la regla más estricta de los tres territorios: <strong>duotono por pieza</strong> — fondo pleno de un solo color + una sola tinta. La variedad aparece entre colecciones y entre roles, nunca dentro de la misma pieza. Así se sostiene «variedad sin pesadez» con la disciplina opuesta a la de La Productora: ahí el sistema mezcla con regla; aquí, cada pieza se niega a mezclar.</p>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#111111"></div><div class="m"><b>Negro pancarta</b><span>Fondo o tinta · el volumen</span></div></div>
+    <div class="sw"><div class="chip" style="background:#ffffff"></div><div class="m"><b>Blanco</b><span>La otra tinta · contraste total</span></div></div>
+    <div class="sw"><div class="chip" style="background:#ffc800"></div><div class="m"><b>Colección — Amarillo</b><span>#FFC800 · un drop</span></div></div>
+    <div class="sw"><div class="chip" style="background:#e5007d"></div><div class="m"><b>Colección — Magenta bloque</b><span>#E5007D · otro drop</span></div></div>
+    <div class="sw"><div class="chip" style="background:#cde000"></div><div class="m"><b>Colección — Lima</b><span>#CDE000 · otro drop</span></div></div>
+    <div class="sw"><div class="chip" style="background:#2438d6"></div><div class="m"><b>Colección — Azul cobalto</b><span>#2438D6 · otro drop</span></div></div>
+  </div>
+  <p><strong>Tipografía:</strong> la condensada gigante a todo el ancho, en una o dos líneas, pensada para leerse en la miniatura de Marketplace y en la foto del grupo a tres metros. Nada compite con la frase: sin ilustración protagonista, sin adornos — a lo sumo, la frase repetida en coro al fondo, en la misma tinta a menor fuerza. <strong>Sistema gráfico:</strong> sticker-frase como pieza central (el sticker ES el producto), banderín-frase, tarjeta-frase y papel china de coro tipográfico.</p>
+  <div class="kits">
+    <div class="kit kit-t2"><div class="k-tag"><span>Kit de despedida · así se ve</span><span>Colección Amarillo</span></div><div class="k-strip"></div><div class="k-label"><div class="k-big">Valeria<br><span>se nos casa</span></div></div><div class="k-list"><b>Cada invitada, su frase-rol en español:</b> «La que organiza», «La que llora», «La que paga la cuenta» — stickers, tarjetas y banderines en duotono amarillo/negro. La novia lleva la frase mayor. <b>Cero inglés de catálogo.</b></div></div>
+    <div class="kit kit-t2"><div class="k-tag"><span>Kit de mascota · así se ve</span><span>Colección Lima</span></div><div class="k-strip"></div><div class="k-label"><div class="k-big">Cumplo 4<br><span>y mando yo</span></div></div><div class="k-list"><b>La mascota habla en primera persona:</b> banderín y gorro con su frase, stickers «Vine por el pastel» para los humanos invitados y tarjeta con su nombre. El kit no comestible se vende por lo que dice, no por el pastel que no trae.</div></div>
+  </div>
+
+  <h3>6 · Sistema de oferta</h3>
+  <div class="mods">
+    <div class="mod"><div class="mn">Modalidad 1 · Prearmado</div><h4>La frase que ya funciona</h4><p>Colecciones cerradas de frases probadas por tema, listas para comprar. <b>El catálogo de frases es el catálogo de producto.</b></p></div>
+    <div class="mod"><div class="mn">Modalidad 2 · Semipersonalizable</div><h4>Con tu frase</h4><p>Eliges la colección y la estructura; pones <b>nombres, apodos del grupo y la frase de la festejada</b> sobre las plantillas del drop vigente.</p></div>
+    <div class="mod"><div class="mn">Modalidad 3 · Desde cero</div><h4>Tu manifiesto completo</h4><p>El grupo arma su set frase por frase — una por persona — y La Loca lo escribe bonito: <b>redacción incluida</b>, no solo impresión. Es la modalidad de mayor margen y mayor trabajo por pedido.</p></div>
+  </div>
+  <p><strong>Arquitectura para crecer:</strong> cada evento de vida nuevo entra como <strong>una colección de frases nueva</strong> (baby shower, cumpleaños, graduación), con su color de drop. La coherencia la sostiene el formato — duotono + tipo gigante + frase escrita por la casa — aunque el tema cambie por completo. El activo que crece no es el inventario: es el <strong>repertorio de frases</strong>.</p>
+
+  <h3>7 · Experiencia y canales</h3>
+  <div class="grid2">
+    <div class="box"><h4>Cómo convierte en cada canal</h4><ul style="margin-bottom:0"><li><strong>Marketplace (su canal fuerte):</strong> la frase gigante se lee en la miniatura sin abrir el anuncio. Ningún competidor observado gana ese primer vistazo: rosa y script no se leen a ese tamaño.</li><li><strong>Tienda en línea:</strong> se compra por colección y por rol — «arma el set de tu grupo» — con vista previa de cada frase con el nombre puesto.</li><li><strong>WhatsApp (Muse):</strong> conversa como redactora: propone 3 frases por encargo y la clienta elige. Es el único territorio donde el asistente no solo confirma: <strong>co-escribe</strong>.</li></ul></div>
+    <div class="box"><h4>Datos que captura (para recompra y referidos)</h4><ul style="margin-bottom:0"><li>Los <strong>apodos y roles reales del grupo</strong> — el dato más compartible: cada invitada que recibe su frase conoce la marca.</li><li>Fecha y tipo de evento, nombre de la festejada o festejado (y su frase elegida).</li><li>Qué frases se eligieron y cuáles se descartaron — el repertorio se afina con datos, no con ocurrencias.</li><li>Referido natural: la foto del grupo con las frases es contenido que la clienta sube sola; el kit trae la firma de la marca dentro de la foto, no en una tarjeta aparte.</li></ul></div>
+  </div>
+
+  <h3>8 · Viabilidad con $2,000 MXN revolventes</h3>
+  <div class="yesno">
+    <div class="col"><h4>✓ Qué se produce primero</h4><ul><li>Una sola colección de arranque por nicho (un duotono, un set de frases): stickers-frase, banderines y tarjetas en papel — el inventario más barato de los tres territorios.</li><li>Papel china de coro tipográfico en una tinta.</li><li>El repertorio: escribir y probar 15–20 frases por nicho antes de imprimir nada más. El activo principal cuesta tiempo, no dinero.</li></ul></div>
+    <div class="col no"><h4>✕ Qué NO se puede hacer aquí</h4><ul><li>Lanzar con muchos colores a la vez: el duotono por colección obliga a elegir <strong>un</strong> color de arranque por nicho; la variedad llega drop a drop, con ventas.</li><li>Personalización con foto o ilustración a la medida por pedido: rompería el duotono, el costo y el plazo.</li><li>Frases con referencias de moda pasajera que caduquen en semanas: con $2,000 revolventes no hay margen para inventario muerto por un trend.</li></ul></div>
+  </div>
+
+  <h3>9 · Ventajas, desventajas y riesgos honestos</h3>
+  <div class="pcr">
+    <div class="col"><h4>Ventajas</h4><ul><li>La diferenciación más visible de los tres: se entiende en una foto, sin explicación.</li><li>Ocupa el hueco verbal completo: español mexicano propio donde la categoría habla inglés de catálogo.</li><li>El producto se anuncia solo: cada kit en uso es una foto de grupo con la marca en grande.</li><li>El costo de arranque más bajo: papel, stickers y repertorio.</li></ul></div>
+    <div class="col"><h4>Desventajas</h4><ul><li>Despedida y mascota no entran parejas: la mascota depende de que su «voz» funcione tan bien como la del grupo de damas.</li><li>El sistema vive de escribir bien, siempre: es el territorio que más exige del fundador (y de Muse) en cada colección nueva.</li><li>La modalidad desde cero incluye redacción: es servicio disfrazado de producto si no se acota.</li></ul></div>
+    <div class="col"><h4>Riesgos</h4><ul><li><strong>Tono:</strong> una sola frase fuera de límite (vulgar, cruel, copiada) daña más aquí que en cualquier otro territorio, porque la frase ES la marca.</li><li><strong>Copia inmediata:</strong> una frase que pega se copia en días en Marketplace; la defensa es repertorio y velocidad de drops, no la frase suelta.</li><li><strong>Fatiga:</strong> el formato pancarta puede cansar si cada evento suena al mismo grito; exige evolución de repertorio constante.</li></ul></div>
+  </div>
+
+  <h3>10 · Evaluación del territorio — criterios del fundador</h3>
+  <div class="score-total"><span class="tot">42 / 50</span><p>Suma simple de referencia. El territorio más diferenciado y reconocible — y el más expuesto: su consistencia y su escalabilidad dependen de sostener la calidad de escritura en el tiempo.</p></div>
+  <table class="tbl score-tbl">
+    <thead><tr><th style="width:24%">Criterio</th><th style="width:20%">Calificación</th><th>Justificación en una línea</th></tr></thead>
+    <tbody>
+      <tr><td data-th="Criterio">Coherencia estratégica</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:80%"></span></span><span class="num">4</span></span></td><td data-th="Justificación">Frase, producto y foto dicen lo mismo; la promesa de «resolver el evento» queda en segundo plano frente a «decirlo».</td></tr>
+      <tr><td data-th="Criterio">Diferenciación</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:100%"></span></span><span class="num">5</span></span></td><td data-th="Justificación">Nadie en la evidencia de la Fase 1 vende frases mexicanas gigantes en duotono; el contraste con rosa/script es total.</td></tr>
+      <tr><td data-th="Criterio">Relevancia para el público</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:80%"></span></span><span class="num">4</span></span></td><td data-th="Justificación">Altísima en despedidas (identidad de grupo); en mascotas es una apuesta de tono aún sin comprobar.</td></tr>
+      <tr><td data-th="Criterio">Reconocimiento</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:100%"></span></span><span class="num">5</span></span></td><td data-th="Justificación">Es el único territorio legible en miniatura de Marketplace y en foto a tres metros: reconocimiento inmediato.</td></tr>
+      <tr><td data-th="Criterio">Consistencia</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:60%"></span></span><span class="num">3</span></span></td><td data-th="Justificación">El formato es fijo, pero cada colección nueva reabre la pregunta de tono; sin guía de escritura, deriva rápido.</td></tr>
+      <tr><td data-th="Criterio">Capacidad comercial</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:80%"></span></span><span class="num">4</span></span></td><td data-th="Justificación">Compra por impulso y por grupo (varias piezas por evento); el ticket por pedido es menor que en un kit «resuelto» completo.</td></tr>
+      <tr><td data-th="Criterio">Viabilidad operativa</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:100%"></span></span><span class="num">5</span></span></td><td data-th="Justificación">Papel y stickers en duotono: lo más simple de producir, reponer y personalizar con nombres.</td></tr>
+      <tr><td data-th="Criterio">Escalabilidad</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:60%"></span></span><span class="num">3</span></span></td><td data-th="Justificación">Cada evento nuevo exige un repertorio nuevo que pegue; escalar es escalar escritura, no solo producción.</td></tr>
+      <tr><td data-th="Criterio">Facilidad de implementación</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:80%"></span></span><span class="num">4</span></span></td><td data-th="Justificación">Arranque técnico trivial; la parte difícil — el primer repertorio que sí funcione — es trabajo creativo, no de sistema.</td></tr>
+      <tr><td data-th="Criterio">Costo-beneficio</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:100%"></span></span><span class="num">5</span></span></td><td data-th="Justificación">El menor desembolso de los tres y el activo (repertorio) no se gasta: se reutiliza en cada drop.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= TERRITORIO 3 ================= -->
+<section id="t3">
+  <div class="sec-head"><div class="sec-num">03</div><div><h2>Territorio 03 — El Archivo que Festeja</h2><p>La estrategia relacional: La Loca como el archivo vivo de las celebraciones de una persona y su mascota. No vende una fiesta — abre una historia que vuelve.</p></div></div>
+
+  <div class="tbanner t3">
+    <div class="tb-top"><span>Nombre interno · <b>El Archivo que Festeja</b></span><span>Eje · Recordar</span><span>Público primero · Ambos, por ficha (ciclo de vida)</span></div>
+    <div class="tb-main">
+      <p class="tb-name">El Archivo<br>que Festeja</p>
+      <p class="tb-concept">Concepto en una frase: cada evento de la vida abre una ficha con nombre y fecha en el archivo de La Loca — y la próxima celebración ya nace con historia, datos y kit.</p>
+      <div class="tb-lema"><span class="lema">Festeja hoy. Lo guardamos para la próxima.</span><span class="lema-lbl">← Lema propuesto del territorio</span></div>
+    </div>
+    <div class="blocks" aria-hidden="true"><div style="background:#5b50a6;color:#fff">Ficha 001 · Se casa</div><div style="background:#0e7a3e;color:#fff">Ficha 002 · Cumple 4</div><div style="background:#e8420c;color:#fff">Ficha 003 · Llegó a casa</div><div style="background:#141412;color:#fff">La próxima →</div></div>
+  </div>
+
+  <h3>2 · Estrategia</h3>
+  <div class="grid2">
+    <div class="box"><h4>Posicionamiento y promesa</h4><p><strong>Posicionamiento:</strong> la única marca que trata tus eventos de vida como <strong>una sola historia</strong>: la despedida de hoy es la ficha que mañana recuerda la boda, el baby shower y el cumpleaños de la mascota que ya vive en esa casa. Ningún competidor de la Fase 1 — ni boutique, ni taller, ni pastelería — está construido para volver: todos venden una transacción suelta.</p><p style="margin-bottom:0"><strong>Promesa:</strong> «Festeja sin empezar de cero, nunca más.» La propuesta de valor es memoria con servicio: La Loca ya sabe el nombre, la fecha, los apodos del grupo y qué se hizo la vez pasada. Es el territorio del perfil del fundador — growth y lealtad — convertido en marca: el activo no es el kit, es <strong>la ficha que se llena</strong>.</p></div>
+    <div class="box"><h4>A quién le habla primero</h4><p><strong>A ambos nichos a la vez, y esa es su tesis:</strong> no hay «público primero» por nicho, hay una primera ficha por persona. La misma clienta que abre ficha con la despedida de su amiga abre la de su perro el mes siguiente; el sistema las trata como lo que son — eventos de la misma vida.</p><p style="margin-bottom:0">El costo de esa tesis también se declara: el beneficio se entiende <strong>con el tiempo</strong>, no en el primer anuncio. La primera compra se gana con el kit; la marca se gana en la segunda fecha. Es el territorio de arranque más lento y de recompra más fuerte.</p></div>
+  </div>
+
+  <h3>3 · Cómo resuelve la personalidad</h3>
+  <p>«La Loca» aquí es <strong>la que festeja todo</strong>: la que encuentra pretexto en cada fecha — el cumpleaños, el aniversario de adopción, el primer año, «porque sí» — y lo toma en serio. Lo sofisticado y lo loco se reparten en el tiempo: <strong>loca es la frecuencia</strong> (ningún motivo es demasiado chico para su kit) y <strong>sofisticada es la memoria</strong> (todo queda fichado, fechado y bien guardado, como un archivo cuidado). La fresa desaparece por completo: aquí no hay código social, hay una cronista de la alegría ajena. Es la resolución más alejada de la frase original — y la que más limpia deja la marca para crecer a cualquier evento.</p>
+
+  <h3>4 · Identidad verbal</h3>
+  <p><strong>Tono:</strong> cálido y preciso, de quien lleva la cuenta de las fechas importantes: nombra, fecha y recuerda en voz alta («el año pasado fueron 6 invitadas; este año…»). <strong>Límites:</strong> la memoria nunca se usa como presión («te estamos vigilando» queda prohibido); el recordatorio siempre llega como regalo — aviso con tiempo y kit ya propuesto — nunca como reclamo. <strong>Vocabulario propio:</strong> <em>ficha, abrir ficha, queda guardado, la próxima, hace un año, primera vez / otra vez</em>. Prohibidos: el lenguaje de CRM («usuario», «campaña», «reactivación») en cualquier pieza que la clienta vea.</p>
+  <div class="say">
+    <div class="row"><div class="ch">Sitio</div><div class="tx">«Abre la ficha de tu evento: nombre, fecha y motivo. La próxima vez, La Loca ya se acuerda de todo.»</div></div>
+    <div class="row"><div class="ch">WhatsApp</div><div class="tx">«Rocky cumple 4 el 12 de marzo — quedó en su ficha. ¿Le armamos su kit como el del año pasado, o este año va distinto?»</div></div>
+    <div class="row"><div class="ch">Empaque</div><div class="tx">«FICHA Nº 014 · Este festejo queda guardado. Nos vemos en el próximo.»</div></div>
+  </div>
+
+  <h3>5 · Identidad visual</h3>
+  <p><strong>Relación con el gusto del fundador: doma deliberada.</strong> Este territorio conserva la tipografía condensada gigante y la etiqueta como diseño, pero cambia su materia: la etiqueta gigante es una <strong>ficha de archivo</strong> — número, nombre, fecha y sello — y el color saturado deja de vivir dentro de cada pieza para vivir <strong>entre piezas</strong>: cada tipo de evento tiene su color-sello, y la variedad completa solo aparece cuando se ve la colección de fichas juntas (en la tienda, en el archivo, en la repetición de papel). Es la tercera respuesta a la contradicción C2: variedad sin pesadez a nivel de <em>sistema</em>, con piezas individuales casi austeras.</p>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#f7f7f5"></div><div class="m"><b>Blanco frío de archivo</b><span>Base · no es el crema de la identidad anterior</span></div></div>
+    <div class="sw"><div class="chip" style="background:#22221f"></div><div class="m"><b>Gris tinta</b><span>#22221F · datos y texto</span></div></div>
+    <div class="sw"><div class="chip" style="background:#5b50a6"></div><div class="m"><b>Violeta archivo</b><span>#5B50A6 · la marca que ficha</span></div></div>
+    <div class="sw"><div class="chip" style="background:#e8420c"></div><div class="m"><b>Sello — Despedida</b><span>#E8420C · un tipo de evento</span></div></div>
+    <div class="sw"><div class="chip" style="background:#0e7a3e"></div><div class="m"><b>Sello — Mascota</b><span>#0E7A3E · un tipo de evento</span></div></div>
+    <div class="sw"><div class="chip" style="background:#2438d6"></div><div class="m"><b>Sello — Boda y siguientes</b><span>#2438D6 · eventos futuros</span></div></div>
+  </div>
+  <p><strong>Tipografía:</strong> la condensada gigante carga el dato — el <strong>nombre y la fecha a todo lo ancho</strong> — no una consigna. Una ficha que dice «ROCKY · 12 MAR · CUMPLE 4» en tipo gigante es, a la vez, el diseño y la información. <strong>Sistema gráfico:</strong> numeración de ficha correlativa (real, no decorativa), sello de color por tipo de evento, sobre-archivo como empaque base y papel china con el índice de fichas repetido. Nada de huellitas ni motivos: el archivo no ilustra, registra.</p>
+  <div class="kits">
+    <div class="kit kit-t3"><div class="k-tag"><span>Kit de despedida · así se ve</span><span style="color:#e8420c;font-weight:700">● Sello Despedida</span></div><div class="k-strip" style="background:#e8420c"></div><div class="k-label"><div class="k-big">Valeria · Se casa</div></div><div class="k-ficha">FICHA Nº 014 — Organiza: Mariana · 8 invitadas · Fecha del evento en archivo · Próxima fecha probable: la boda.</div><div class="k-list">Sobre-archivo con stickers y tarjetas por invitada, papel con el índice impreso y la tarjeta «queda guardado» que abre la relación: <b>la despedida es la primera ficha de una serie que sigue en la boda.</b></div></div>
+    <div class="kit kit-t3"><div class="k-tag"><span>Kit de mascota · así se ve</span><span style="color:#0e7a3e;font-weight:700">● Sello Mascota</span></div><div class="k-strip" style="background:#0e7a3e"></div><div class="k-label"><div class="k-big">Rocky · Cumple 4</div></div><div class="k-ficha">FICHA Nº 015 — Perro · Cumpleaños: 12 de marzo · Año pasado: kit verde, 5 invitados humanos · Este año: cumple 4.</div><div class="k-list">El kit no comestible con <b>memoria</b>: banderín con nombre y edad, stickers, tarjetas y el dato que lo cambia todo — el próximo cumpleaños ya tiene fecha en el archivo, y el recordatorio llega solo.</div></div>
+  </div>
+
+  <h3>6 · Sistema de oferta</h3>
+  <div class="mods">
+    <div class="mod"><div class="mn">Modalidad 1 · Prearmado</div><h4>Ficha lista</h4><p>Kits cerrados por tipo de evento que <strong>abren la ficha</strong> al comprarse: la clienta solo agrega nombre y fecha. La entrada más simple a la relación.</p></div>
+    <div class="mod"><div class="mn">Modalidad 2 · Semipersonalizable</div><h4>Ficha a completar</h4><p>La base del evento + los datos que la vuelven suya: nombres, invitados, historia breve («se conocen desde…»). <b>Completar la ficha ES personalizar.</b></p></div>
+    <div class="mod"><div class="mn">Modalidad 3 · Desde cero</div><h4>Ficha nueva desde cero</h4><p>Un evento que el archivo aún no tiene — un motivo inventado por la clienta — se abre como ficha nueva con su propio registro. Desde cero significa, aquí, <strong>empezar una historia</strong>, no solo armar un paquete.</p></div>
+  </div>
+  <p><strong>Arquitectura para crecer:</strong> es la más limpia de los tres territorios. Cada evento de vida nuevo es <strong>un color-sello y un tipo de ficha más</strong> en el mismo archivo — boda, baby shower, cumpleaños infantil o adulto, graduación, aniversario de adopción. La marca no se extiende: <strong>el archivo crece</strong>, y cada ficha nueva vale más porque convive con las anteriores.</p>
+
+  <h3>7 · Experiencia y canales</h3>
+  <div class="grid2">
+    <div class="box"><h4>Cómo convierte en cada canal</h4><ul style="margin-bottom:0"><li><strong>Tienda en línea:</strong> comprar es abrir o continuar una ficha; la clienta ve su historial de eventos («tus fichas») y la próxima fecha sugerida. La tienda es el archivo, no solo el carrito.</li><li><strong>Marketplace (su canal más débil, se declara):</strong> la ficha es sobria en miniatura; convierte por claridad de datos (nombre + fecha + precio) más que por impacto. Exige foto de kit abierto muy bien producida.</li><li><strong>WhatsApp (Muse):</strong> es el canal donde este territorio gana: el asistente <strong>recuerda</strong> — saluda con la fecha que viene, propone el kit del aniversario y atiende referidos del mismo grupo ya fichado.</li></ul></div>
+    <div class="box"><h4>Datos que captura (para recompra y referidos)</h4><ul style="margin-bottom:0"><li><strong>El sistema de datos más completo de los tres:</strong> calendario de vida por clienta — fecha de boda tras la despedida, cumpleaños anual de la mascota, «gotcha day», cumpleaños de la propia clienta.</li><li>Red del evento: quién organizó, quién festejó, quiénes invitaron — cada ficha nueva puede nacer de una anterior (la dama de hoy organiza su propia despedida mañana).</li><li>Qué kit se usó y qué sobró/faltó: la siguiente propuesta nace corregida.</li><li>Todo capturado en el flujo de compra, no en formularios aparte: la ficha ES el formulario.</li></ul></div>
+  </div>
+
+  <h3>8 · Viabilidad con $2,000 MXN revolventes</h3>
+  <div class="yesno">
+    <div class="col"><h4>✓ Qué se produce primero</h4><ul><li>Sobres-archivo y fichas impresas en blanco frío (una tinta + sello de color): el empaque-sistema más barato de los tres territorios.</li><li>Stickers-sello por tipo de evento y papel china con índice tipográfico.</li><li>La base de fichas: una hoja de cálculo ordenada vale como «sistema» al arrancar — no se compra software.</li></ul></div>
+    <div class="col no"><h4>✕ Qué NO se puede hacer aquí</h4><ul><li>Impacto visual de arranque en frío: sin foto de producto muy cuidada, la sobriedad del archivo se lee como «poco» frente al rosa de la categoría. La primera inversión creativa es fotográfica, no de inventario.</li><li>Prometer el recordatorio automático perfecto desde el día uno: al inicio los recordatorios salen de la revisión manual de fichas del fundador con apoyo de Muse.</li><li>Dos lanzamientos grandes a la vez: este territorio crece ficha a ficha; forzar catálogo amplio rompe su lógica y el presupuesto.</li></ul></div>
+  </div>
+
+  <h3>9 · Ventajas, desventajas y riesgos honestos</h3>
+  <div class="pcr">
+    <div class="col"><h4>Ventajas</h4><ul><li>La única estrategia con defensa acumulativa: cada venta deja datos que la competencia no tiene y que valen más con el tiempo.</li><li>Escalabilidad estructural: cualquier evento de vida cabe sin tocar la marca.</li><li>Convierte la fortaleza real del fundador (lealtad y ciclo de vida) en la idea central de la marca.</li><li>El sistema físico más barato y ordenado de operar.</li></ul></div>
+    <div class="col"><h4>Desventajas</h4><ul><li>Arranque frío: el primer anuncio vende un kit, no una filosofía — el territorio necesita que la clienta vuelva para demostrar su valor.</li><li>Reconocimiento inicial bajo: es el territorio más sobrio en un anaquel digital que grita.</li><li>Exige constancia de registro impecable: una ficha mal capturada es una recompra perdida, y no se nota hasta un año después.</li></ul></div>
+    <div class="col"><h4>Riesgos</h4><ul><li><strong>Privacidad percibida:</strong> recordar de más, o mal, convierte el encanto en inquietud. El límite de tono debe cumplirse sin excepción.</li><li><strong>Paciencia del negocio:</strong> con caja revolvente de $2,000, un territorio que madura en el segundo ciclo puede quedarse sin aire si el primer ciclo no vende por sí solo.</li><li><strong>Frialdad:</strong> si la ejecución pierde el humor, el archivo se vuelve burocracia con sellos — lo contrario de llamarse La Loca.</li></ul></div>
+  </div>
+
+  <h3>10 · Evaluación del territorio — criterios del fundador</h3>
+  <div class="score-total"><span class="tot">41 / 50</span><p>Suma simple de referencia. El territorio más coherente y escalable — y el que más tarda en pagar: reconocimiento y primera venta son sus puntos bajos declarados.</p></div>
+  <table class="tbl score-tbl">
+    <thead><tr><th style="width:24%">Criterio</th><th style="width:20%">Calificación</th><th>Justificación en una línea</th></tr></thead>
+    <tbody>
+      <tr><td data-th="Criterio">Coherencia estratégica</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:100%"></span></span><span class="num">5</span></span></td><td data-th="Justificación">Idea, sistema de oferta, datos y crecimiento son una sola pieza: la ficha.</td></tr>
+      <tr><td data-th="Criterio">Diferenciación</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:80%"></span></span><span class="num">4</span></span></td><td data-th="Justificación">Nadie compite por memoria de eventos; la diferencia es profunda pero menos visible que una frase o una etiqueta en el primer contacto.</td></tr>
+      <tr><td data-th="Criterio">Relevancia para el público</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:60%"></span></span><span class="num">3</span></span></td><td data-th="Justificación">El alivio de «ya no empiezas de cero» se valora en la segunda compra; en la primera, la clienta solo quiere su fiesta de esta semana.</td></tr>
+      <tr><td data-th="Criterio">Reconocimiento</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:60%"></span></span><span class="num">3</span></span></td><td data-th="Justificación">La ficha y el sello se reconocen con el tiempo y en conjunto; pieza a pieza, es el sistema más discreto de los tres.</td></tr>
+      <tr><td data-th="Criterio">Consistencia</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:100%"></span></span><span class="num">5</span></span></td><td data-th="Justificación">Un archivo no admite excepciones: formato, número y sello hacen imposible que una pieza se salga del sistema.</td></tr>
+      <tr><td data-th="Criterio">Capacidad comercial</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:60%"></span></span><span class="num">3</span></span></td><td data-th="Justificación">Vende recompra y referido mejor que nadie, pero convierte menos en frío que un precio-con-fecha o una frase que se lee sola.</td></tr>
+      <tr><td data-th="Criterio">Viabilidad operativa</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:100%"></span></span><span class="num">5</span></span></td><td data-th="Justificación">Sobres, fichas y sellos: producción mínima; la operación pesada es registrar bien, y eso lo sostiene el flujo con Muse.</td></tr>
+      <tr><td data-th="Criterio">Escalabilidad</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:100%"></span></span><span class="num">5</span></span></td><td data-th="Justificación">Cada evento nuevo suma un sello y fortalece las fichas viejas: es el único territorio que vale más mientras más eventos cubre.</td></tr>
+      <tr><td data-th="Criterio">Facilidad de implementación</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:60%"></span></span><span class="num">3</span></span></td><td data-th="Justificación">Las piezas son fáciles; el sistema de fichas y recordatorios exige diseño de flujo y disciplina desde antes de la primera venta.</td></tr>
+      <tr><td data-th="Criterio">Costo-beneficio</td><td data-th="Calificación"><span class="bar"><span class="track"><span class="fill" style="display:block;width:80%"></span></span><span class="num">4</span></span></td><td data-th="Justificación">Gasto físico mínimo; el costo real es tiempo de registro y la espera al segundo ciclo para ver el retorno completo.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= MATRIZ ================= -->
+<section id="matriz">
+  <div class="sec-head"><div class="sec-num">04</div><div><h2>Matriz comparativa — criterio por criterio</h2><p>Las tres evaluaciones, juntas. Toca un territorio para resaltarlo. Recuerda: la suma orienta, no decide — la ponderación es trabajo de la Fase 4.</p></div></div>
+
+  <div class="colpick" role="group" aria-label="Resaltar un territorio en la matriz">
+    <button type="button" data-col="all" aria-pressed="true">Los tres</button>
+    <button type="button" data-col="c1" aria-pressed="false">01 · La Productora</button>
+    <button type="button" data-col="c2" aria-pressed="false">02 · La que lo grita bonito</button>
+    <button type="button" data-col="c3" aria-pressed="false">03 · El Archivo que Festeja</button>
+  </div>
+
+  <table class="matrix" id="matrixTable">
+    <thead><tr><th>Criterio</th><th>01 · La Productora<small>Eje: Resolver</small></th><th>02 · La que lo grita bonito<small>Eje: Decir</small></th><th>03 · El Archivo que Festeja<small>Eje: Recordar</small></th></tr></thead>
+    <tbody>
+      <tr><td data-th="Criterio">Coherencia estratégica</td><td data-th="01 · La Productora" data-c="c1"><span class="sc">5</span>Promesa = operación = identidad.</td><td data-th="02 · La que lo grita bonito" data-c="c2"><span class="sc">4</span>«Resolver» pasa a segundo plano.</td><td data-th="03 · El Archivo que Festeja" data-c="c3"><span class="sc">5</span>Todo es la ficha.</td></tr>
+      <tr><td data-th="Criterio">Diferenciación</td><td data-th="01 · La Productora" data-c="c1"><span class="sc">4</span>Territorio libre; idea reclamable, la defiende la ejecución.</td><td data-th="02 · La que lo grita bonito" data-c="c2"><span class="sc">5</span>Contraste total con la categoría.</td><td data-th="03 · El Archivo que Festeja" data-c="c3"><span class="sc">4</span>Profunda, pero poco visible al inicio.</td></tr>
+      <tr><td data-th="Criterio">Relevancia para el público</td><td data-th="01 · La Productora" data-c="c1"><span class="sc">5</span>Ataca el dolor de organizar sin tiempo.</td><td data-th="02 · La que lo grita bonito" data-c="c2"><span class="sc">4</span>Máxima en despedidas; apuesta en mascotas.</td><td data-th="03 · El Archivo que Festeja" data-c="c3"><span class="sc">3</span>Se valora en la segunda compra.</td></tr>
+      <tr><td data-th="Criterio">Reconocimiento</td><td data-th="01 · La Productora" data-c="c1"><span class="sc">4</span>Etiqueta + ancla fija a distancia.</td><td data-th="02 · La que lo grita bonito" data-c="c2"><span class="sc">5</span>Legible en miniatura y en foto.</td><td data-th="03 · El Archivo que Festeja" data-c="c3"><span class="sc">3</span>Se construye con el tiempo y en conjunto.</td></tr>
+      <tr><td data-th="Criterio">Consistencia</td><td data-th="01 · La Productora" data-c="c1"><span class="sc">5</span>La ficha-plantilla lo garantiza.</td><td data-th="02 · La que lo grita bonito" data-c="c2"><span class="sc">3</span>Depende de escribir bien siempre.</td><td data-th="03 · El Archivo que Festeja" data-c="c3"><span class="sc">5</span>El archivo no admite excepciones.</td></tr>
+      <tr><td data-th="Criterio">Capacidad comercial</td><td data-th="01 · La Productora" data-c="c1"><span class="sc">5</span>Precio cerrado + fecha = cierre.</td><td data-th="02 · La que lo grita bonito" data-c="c2"><span class="sc">4</span>Impulso y compra por grupo; ticket menor.</td><td data-th="03 · El Archivo que Festeja" data-c="c3"><span class="sc">3</span>Fuerte en recompra, débil en frío.</td></tr>
+      <tr><td data-th="Criterio">Viabilidad operativa</td><td data-th="01 · La Productora" data-c="c1"><span class="sc">4</span>Depende de amarrar impresión corta.</td><td data-th="02 · La que lo grita bonito" data-c="c2"><span class="sc">5</span>Papel y stickers en duotono.</td><td data-th="03 · El Archivo que Festeja" data-c="c3"><span class="sc">5</span>Producción mínima; manda el registro.</td></tr>
+      <tr><td data-th="Criterio">Escalabilidad</td><td data-th="01 · La Productora" data-c="c1"><span class="sc">4</span>Un color y una ficha por evento nuevo.</td><td data-th="02 · La que lo grita bonito" data-c="c2"><span class="sc">3</span>Escalar es escalar escritura.</td><td data-th="03 · El Archivo que Festeja" data-c="c3"><span class="sc">5</span>Vale más con cada evento que cubre.</td></tr>
+      <tr><td data-th="Criterio">Facilidad de implementación</td><td data-th="01 · La Productora" data-c="c1"><span class="sc">4</span>Plantillas claras; montar el flujo cuesta una vez.</td><td data-th="02 · La que lo grita bonito" data-c="c2"><span class="sc">4</span>Técnica fácil; repertorio difícil.</td><td data-th="03 · El Archivo que Festeja" data-c="c3"><span class="sc">3</span>El sistema de fichas se diseña antes de vender.</td></tr>
+      <tr><td data-th="Criterio">Costo-beneficio</td><td data-th="01 · La Productora" data-c="c1"><span class="sc">4</span>Papelería revolvente; adelanta base y muestras.</td><td data-th="02 · La que lo grita bonito" data-c="c2"><span class="sc">5</span>Menor gasto; el activo no se gasta.</td><td data-th="03 · El Archivo que Festeja" data-c="c3"><span class="sc">4</span>Gasto mínimo; retorno en el segundo ciclo.</td></tr>
+      <tr class="tot"><td data-th="Criterio">Total (suma simple, /50)</td><td data-th="01 · La Productora" data-c="c1"><span class="sc">44</span></td><td data-th="02 · La que lo grita bonito" data-c="c2"><span class="sc">42</span></td><td data-th="03 · El Archivo que Festeja" data-c="c3"><span class="sc">41</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>La diferencia estratégica, en una tabla</h3>
+  <table class="tbl">
+    <thead><tr><th style="width:22%">Pregunta</th><th style="width:26%">01 · La Productora</th><th style="width:26%">02 · La que lo grita bonito</th><th>03 · El Archivo que Festeja</th></tr></thead>
+    <tbody>
+      <tr><td data-th="Pregunta">¿Qué compra realmente la clienta?</td><td data-th="La Productora">Tiempo y alivio: el evento resuelto.</td><td data-th="La que lo grita bonito">Identidad y foto: lo que su fiesta dice.</td><td data-th="El Archivo que Festeja">Memoria y continuidad: no volver a empezar.</td></tr>
+      <tr><td data-th="Pregunta">¿Dónde vive «La Loca»?</td><td data-th="La Productora">En la productora obsesiva que ya resolvió todo.</td><td data-th="La que lo grita bonito">En la frase exacta, gritada con clase.</td><td data-th="El Archivo que Festeja">En la que festeja todo y se acuerda de todo.</td></tr>
+      <tr><td data-th="Pregunta">¿Cómo se gana la primera venta?</td><td data-th="La Productora">Precio cerrado + fecha de entrega.</td><td data-th="La que lo grita bonito">La frase que se lee en la miniatura.</td><td data-th="El Archivo que Festeja">El kit en sí; la marca se gana después.</td></tr>
+      <tr><td data-th="Pregunta">¿Cómo se gana la segunda?</td><td data-th="La Productora">Con la ficha y la fecha ya capturadas.</td><td data-th="La que lo grita bonito">Con la siguiente colección de frases.</td><td data-th="El Archivo que Festeja">Sola: el archivo la trae de vuelta.</td></tr>
+      <tr><td data-th="Pregunta">¿Cuál es el activo que se acumula?</td><td data-th="La Productora">El proceso de producción y la base de fechas.</td><td data-th="La que lo grita bonito">El repertorio de frases.</td><td data-th="El Archivo que Festeja">Las fichas: el calendario de vida de cada clienta.</td></tr>
+      <tr><td data-th="Pregunta">¿Qué mata a este territorio si sale mal?</td><td data-th="La Productora">Una entrega que falle: sin operación no hay discurso.</td><td data-th="La que lo grita bonito">Una frase fuera de tono o copiada: la frase es la marca.</td><td data-th="El Archivo que Festeja">Un registro descuidado o un recordatorio invasivo.</td></tr>
+      <tr><td data-th="Pregunta">Relación con el gusto visual del fundador</td><td data-th="La Productora"><strong>Adopción directa</strong> del territorio libre de la Fase 1.</td><td data-th="La que lo grita bonito"><strong>Transformación:</strong> la tipo se vuelve pancarta y coro.</td><td data-th="El Archivo que Festeja"><strong>Doma deliberada:</strong> el color vive entre fichas, no dentro de cada pieza.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><p><strong>Lectura honesta de la matriz.</strong> Los totales están cerca (44 · 42 · 41) porque los tres territorios son viables con $2,000 y comparten las bases — lo que los separa no es la suma, es <strong>en qué momento paga cada uno</strong>: La Productora paga en la primera venta, La que lo grita bonito paga en la foto que se comparte, El Archivo que Festeja paga en la segunda fecha. Elegir territorio es, en el fondo, elegir <strong>cuándo</strong> necesita La Loca que la marca le devuelva el dinero y la energía. Esa es la conversación de la Fase 4.</p></div>
+</section>
+
+<!-- ================= DECISIONES ================= -->
+<section id="decisiones">
+  <div class="sec-head"><div class="sec-num">05</div><div><h2>Cierre — decisiones para la Fase 4</h2><p>La Fase 4 comparará y recomendará <strong>un</strong> territorio, con aprobación del fundador. Para hacerlo bien, estas decisiones son suyas — no del equipo de marca — y conviene traerlas pensadas.</p></div></div>
+
+  <ol class="decisions">
+    <li><span class="dn">1</span><div><b>¿Qué debe vender La Loca primero: alivio, foto o memoria?</b><span>Resolver (01), decir (02) o recordar (03) es la decisión madre: de ella salen promesa, tono, sistema visual y en qué se gasta primero el presupuesto.</span></div></li>
+    <li><span class="dn">2</span><div><b>¿Qué nicho abre la puerta — o entran parejos?</b><span>Los territorios 01 y 03 sostienen los dos nichos desde el día uno; el 02 arranca fuerte en despedidas y apuesta en mascotas. Hay que decidir si esa apuesta es aceptable.</span></div></li>
+    <li><span class="dn">3</span><div><b>¿Cuánta paciencia tiene la caja?</b><span>Con $2,000 revolventes: ¿la marca tiene que devolver en el primer ciclo (favorece 01 y 02) o puede madurar al segundo ciclo de fechas (condición del 03)?</span></div></li>
+    <li><span class="dn">4</span><div><b>¿Qué riesgo de tono aceptas firmar?</b><span>El territorio 02 vive al borde — con clase, pero al borde. Si la respuesta es «ninguno», queda descartado por decisión, no por puntaje.</span></div></li>
+    <li><span class="dn">5</span><div><b>¿Qué tan literal quieres tu propio gusto visual?</b><span>Adopción directa (01), transformación a pancarta (02) o doma a archivo (03). El tablero es tuyo: la Fase 4 necesita saber si es punto de partida, materia prima o límite.</span></div></li>
+    <li><span class="dn">6</span><div><b>¿El sistema de datos nace el día uno o llega después?</b><span>Capturar fecha, nombres y red del evento desde la primera venta es barato al inicio y carísimo de reconstruir después. Los tres territorios lo hacen, pero con profundidades distintas — hay que fijar el mínimo no negociable.</span></div></li>
+    <li><span class="dn">7</span><div><b>¿Se permite un híbrido — o territorio puro?</b><span>Si la Fase 4 recomienda tomar el sistema de un territorio con un recurso de otro (por ejemplo, la ficha del 01 con la captura de datos del 03), debe quedar asentado qué se toma, qué se descarta y por qué — nunca una mezcla por indecisión.</span></div></li>
+    <li><span class="dn">8</span><div><b>Pendientes operativos que ningún territorio puede decidir por ti</b><span>Proveedores de impresión corta y sus tiempos reales, stock base inicial exacto y alcance geográfico inicial de la promesa «menos de una semana». Sin esas tres cotizaciones, la Fase 4 recomienda el concepto — y la Fase 5 (lámina base) no debería prometer plazos en público.</span></div></li>
+  </ol>
+
+  <div class="note"><p><strong>Siguiente paso.</strong> Con estas respuestas, la <strong>Fase 4 — Comparar y recomendar</strong> ponderará los 10 criterios según lo que pese más para el fundador, recomendará un territorio (o un híbrido justificado, si la decisión 7 lo permite) y dejará asentadas las decisiones de nombre de modalidades, lema definitivo y sistema cromático del territorio elegido, antes de pasar a la lámina base de la Fase 5.</p></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <h3 style="margin-top:0">Fuentes y bases de esta fase</h3>
+    <ul>
+      <li>Fase 1 — Benchmarking de La Loca (consulta 19-dic-2026): ENGAGED, kit $400 y Starter Pack $2,619 MXN, verificado en vivo en engaged.mx; Mister Lukas, paquetes $350–$550 MXN y entrega en 24 h, verificado en vivo en pastelesparaperros.com; Amazon MX, kits genéricos $165–$399 y kit Elvess $195.65 (índice de buscador, no re-verificado en vivo); CONDUSEF oct-2024, fiesta de mascota $600–$1,700 (piso histórico); INEGI EMAT 2024, 486,645 matrimonios; INEGI ENBIARE 2025, 77.3 millones de mascotas; talleres Amarelo y Even en Bodas.com.mx (índice, dic-2026).</li>
+      <li>Fase 2 — Diagnóstico y auditoría de La Loca: veredictos por elemento (conservar nombre y tipografía condensada gigante; actualizar personalidad, paleta y lema; eliminar póster v1 y stickers Team Bride), contradicciones C1–C6 y riesgo de solape con marcas hermanas.</li>
+      <li>Referencias visuales del fundador (tablero Pinterest «La Loca», recibidas el 19-dic-2026): tipografía editorial gigante, bloques de color saturado, ancla rojo/naranja, etiqueta como diseño y repetición tipográfica — territorio encontrado libre en ambos nichos por la Fase 1 (§D1b).</li>
+      <li>Lo no verificado se mantuvo fuera: ningún territorio usa porcentajes de bodas con despedida ni de dueños que celebran cumpleaños de mascota, porque no existe fuente verificable localizada. Los precios de La Loca no se fijan en esta fase: se costean tras elegir territorio.</li>
+    </ul>
+    <p class="end-mark">La Loca · Fase 3 de 7 — Territorios creativos · 19 de diciembre de 2026 · Sin recomendación: la recomendación es la Fase 4, con aprobación del fundador.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Navegación activa según la sección visible
+  var links = Array.prototype.slice.call(document.querySelectorAll('.doc-nav a'));
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){ a.classList.remove('active'); });
+          var a = map[e.target.id];
+          if(a) a.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    ['bases','t1','t2','t3','matriz','decisiones'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) obs.observe(el);
+    });
+  }
+  // Resaltar una columna de la matriz
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.colpick button'));
+  var cells = Array.prototype.slice.call(document.querySelectorAll('#matrixTable td[data-c]'));
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      var col = b.getAttribute('data-col');
+      cells.forEach(function(td){
+        td.classList.toggle('hl1', col !== 'all' && td.getAttribute('data-c') === col);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
