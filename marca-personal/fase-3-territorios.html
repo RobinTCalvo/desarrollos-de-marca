@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Territorios creativos — Marca personal Robin Calvo · Fase 3</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root{
+        --paper:#FBFBF9;
+        --paper-2:#F3F2EE;
+        --ink:#191D1C;
+        --ink-2:#454B48;
+        --grey:#6E7471;
+        --line:#DEDBD2;
+        --line-strong:#C9C5B9;
+        --teal:#0C3B3C;
+        --teal-soft:#E3ECEB;
+        --amber:#B97F16;
+        --amber-bg:#F7EFDA;
+        --ok:#2E6B45;
+        --ok-bg:#E7F0E9;
+        --sans:"Archivo",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+        --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+        --serif:"Newsreader",Georgia,"Times New Roman",serif;
+      }
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0; background:var(--paper); color:var(--ink);
+        font-family:var(--sans); font-size:16.5px; line-height:1.62;
+        -webkit-font-smoothing:antialiased;
+      }
+      .wrap{ max-width:1060px; margin:0 auto; padding:0 22px; }
+
+      /* ---------- header ---------- */
+      .doc-head{ border-bottom:2px solid var(--ink); padding:34px 0 26px; }
+      .doc-meta{
+        display:flex; flex-wrap:wrap; gap:8px 22px; align-items:baseline;
+        font-family:var(--mono); font-size:12.5px; letter-spacing:.04em;
+        color:var(--ink-2); text-transform:uppercase;
+      }
+      .doc-meta b{ color:var(--teal); font-weight:600; }
+      h1{
+        font-size:clamp(30px,5.4vw,50px); line-height:1.06; font-weight:800;
+        letter-spacing:-.015em; margin:16px 0 10px; max-width:20ch;
+      }
+      .lede{ font-family:var(--serif); font-size:clamp(18px,2.4vw,21.5px); line-height:1.5; color:var(--ink-2); max-width:62ch; margin:0; }
+      .lede b{ color:var(--ink); font-weight:500; }
+      .head-note{
+        margin-top:20px; border:1px solid var(--line-strong); background:var(--paper-2);
+        padding:14px 18px; font-size:14.5px; line-height:1.55; color:var(--ink-2); max-width:78ch;
+      }
+      .head-note b{ color:var(--ink); }
+
+      /* ---------- nav ---------- */
+      .doc-nav{
+        position:sticky; top:0; z-index:20; background:var(--paper);
+        border-bottom:1px solid var(--line);
+        display:flex; gap:4px; flex-wrap:wrap; padding:8px 0;
+      }
+      .doc-nav a{
+        font-family:var(--mono); font-size:12.5px; letter-spacing:.03em;
+        color:var(--ink-2); text-decoration:none; padding:9px 12px; min-height:36px;
+        display:inline-flex; align-items:center; border:1px solid transparent;
+      }
+      .doc-nav a:hover{ color:var(--teal); border-color:var(--line-strong); }
+
+      /* ---------- sections ---------- */
+      section{ padding:44px 0 8px; }
+      .sec-head{ display:flex; align-items:baseline; gap:16px; border-bottom:1px solid var(--ink); padding-bottom:10px; margin-bottom:22px; }
+      .sec-num{ font-family:var(--mono); font-size:13px; color:var(--teal); font-weight:600; }
+      h2{ font-size:clamp(22px,3.4vw,29px); font-weight:700; letter-spacing:-.01em; margin:0; line-height:1.15; }
+      .sec-sub{ color:var(--ink-2); font-size:15px; margin:10px 0 0; max-width:70ch; }
+      h3{
+        font-family:var(--mono); font-size:12.5px; font-weight:600; letter-spacing:.09em;
+        text-transform:uppercase; color:var(--teal); margin:0 0 8px;
+      }
+      p{ margin:0 0 12px; }
+      p:last-child{ margin-bottom:0; }
+      ul{ margin:0 0 12px; padding-left:20px; }
+      li{ margin-bottom:6px; }
+      li:last-child{ margin-bottom:0; }
+      small{ font-size:13px; color:var(--grey); }
+
+      /* ---------- etiquetas de veracidad ---------- */
+      .tag{
+        display:inline-block; font-family:var(--mono); font-size:11px; font-weight:600;
+        letter-spacing:.05em; text-transform:uppercase; padding:2.5px 8px;
+        border:1px solid; vertical-align:2px; white-space:nowrap;
+      }
+      .tag-oficial{ color:var(--ok); border-color:var(--ok); background:var(--ok-bg); }
+      .tag-ejemplo{ color:var(--amber); border-color:var(--amber); background:var(--amber-bg); }
+      .tag-hecho{ color:var(--teal); border-color:var(--teal); background:var(--teal-soft); }
+      .tag-limite{ color:#8A3B2E; border-color:#8A3B2E; background:#F6E9E5; }
+
+      /* ---------- decisiones ---------- */
+      .dec-grid{ display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--line-strong); }
+      .dec{ padding:18px 20px; border-bottom:1px solid var(--line); }
+      .dec:nth-child(odd){ border-right:1px solid var(--line); }
+      .dec:nth-last-child(-n+2){ border-bottom:none; }
+      .dec h3{ margin-bottom:6px; }
+      .dec p{ font-size:15px; color:var(--ink-2); }
+      .dec p b{ color:var(--ink); font-weight:600; }
+      .cifras{ grid-column:1 / -1; border-right:none !important; border-top:1px solid var(--line); }
+      .cifras-list{ display:grid; grid-template-columns:1fr 1fr; gap:4px 28px; margin:6px 0 0; padding:0; list-style:none; }
+      .cifras-list li{ font-size:14.5px; color:var(--ink-2); display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 14px; border-bottom:1px dotted var(--line); padding:5px 0; min-width:0; }
+      .cifras-list li span{ min-width:0; overflow-wrap:break-word; }
+      .cifras-list li b{ font-family:var(--mono); font-size:13.5px; color:var(--ink); font-weight:600; }
+      .dec{ min-width:0; overflow-wrap:break-word; }
+
+      /* ---------- territorio ---------- */
+      .terr{ border-top:3px solid var(--ink); margin-top:56px; padding-top:0; }
+      .terr-head{ padding:30px 0 6px; }
+      .terr-kicker{ display:flex; flex-wrap:wrap; gap:8px 18px; align-items:baseline; font-family:var(--mono); font-size:12.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-2); }
+      .terr-kicker .n{ font-size:15px; font-weight:600; color:var(--paper); background:var(--ink); padding:3px 10px; }
+      .terr h2{ font-size:clamp(27px,4.6vw,40px); font-weight:800; letter-spacing:-.015em; margin:12px 0 8px; line-height:1.08; }
+      .concept{ font-family:var(--serif); font-style:italic; font-size:clamp(18px,2.6vw,22px); color:var(--ink-2); max-width:56ch; margin:0; }
+      .posicion{
+        margin:22px 0 6px; border-left:3px solid var(--teal); background:var(--teal-soft);
+        padding:16px 20px;
+      }
+      .posicion h3{ margin-bottom:5px; }
+      .posicion p{ font-size:16.5px; }
+      .blocks{ display:grid; grid-template-columns:1fr 1fr; gap:26px 34px; margin-top:26px; }
+      .block{ border-top:1px solid var(--line-strong); padding-top:14px; font-size:15.5px; color:var(--ink-2); }
+      .block p, .block li{ color:var(--ink-2); }
+      .block b, .block strong{ color:var(--ink); font-weight:600; }
+      .block.wide{ grid-column:1 / -1; }
+
+      /* titulares de ejemplo */
+      .titular{
+        background:#fff; border:1px solid var(--line-strong); padding:14px 16px; margin-bottom:12px;
+      }
+      .titular .lang{ font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.08em; color:var(--grey); text-transform:uppercase; display:block; margin-bottom:5px; }
+      .titular p{ font-family:var(--serif); font-size:17.5px; line-height:1.42; color:var(--ink); margin:0; }
+
+      /* dirección visual */
+      .swatches{ display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 14px; }
+      .sw{ width:86px; }
+      .sw .chip{ height:40px; border:1px solid rgba(0,0,0,.14); }
+      .sw span{ display:block; font-family:var(--mono); font-size:10.5px; color:var(--ink-2); margin-top:4px; line-height:1.35; }
+      .spec{ font-family:var(--mono); font-size:12.5px; background:var(--paper-2); border:1px solid var(--line); padding:10px 12px; line-height:1.7; color:var(--ink-2); margin-bottom:12px; }
+      .spec b{ color:var(--ink); }
+
+      /* mini-mock de tratamiento de foto */
+      .fotomock{ display:flex; gap:14px; align-items:stretch; margin-bottom:12px; }
+      .fotomock .frame{ flex:0 0 118px; height:118px; border:1px solid var(--line-strong); position:relative; overflow:hidden; background:#E9E7E1; }
+      .fotomock .frame .sil{ position:absolute; left:50%; bottom:0; transform:translateX(-50%); width:64px; height:88px; background:#B9B6AE; border-radius:34px 34px 0 0; }
+      .fotomock .frame .shirt{ position:absolute; left:50%; bottom:0; transform:translateX(-50%); width:64px; height:46px; background:var(--teal); border-radius:6px 6px 0 0; }
+      .fotomock .frame.bw .sil{ background:#8E8B83; }
+      .fotomock .frame.duo .sil{ background:#4A4F4D; }
+      .fotomock .frame.duo .shirt{ background:#123B3C; }
+      .fotomock figcaption{ font-size:13.5px; color:var(--ink-2); align-self:center; }
+
+      /* lectura 15 segundos */
+      .lectura{
+        border:1px solid var(--ink); padding:16px 20px; background:#fff;
+      }
+      .lectura .reloj{ font-family:var(--mono); font-size:11.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--grey); display:block; margin-bottom:6px; }
+      .lectura p{ font-family:var(--serif); font-size:18.5px; line-height:1.45; color:var(--ink); }
+
+      /* loop SVG */
+      .loopbox{ border:1px solid var(--line-strong); background:#fff; padding:14px 16px 8px; margin-bottom:12px; }
+      .loopbox svg{ width:100%; height:auto; display:block; }
+      .loopbox figcaption{ font-size:13px; color:var(--grey); padding:6px 0 8px; }
+
+      /* ---------- tabla comparativa ---------- */
+      .tabla-wrap{ border:1px solid var(--line-strong); background:#fff; }
+      table{ border-collapse:collapse; width:100%; }
+      th, td{ padding:11px 12px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line); }
+      thead th{ font-size:14px; font-weight:700; border-bottom:2px solid var(--ink); background:var(--paper-2); }
+      thead th .tn{ display:block; font-family:var(--mono); font-size:11px; font-weight:600; color:var(--teal); letter-spacing:.06em; }
+      tbody th{ font-weight:600; font-size:14.5px; color:var(--ink); width:34%; }
+      tbody td{ width:22%; }
+      .score{ font-family:var(--mono); font-weight:600; font-size:16px; color:var(--ink); }
+      .bar{ height:4px; background:var(--paper-2); margin-top:5px; }
+      .bar i{ display:block; height:100%; background:var(--teal); }
+      tfoot td, tfoot th{ border-bottom:none; border-top:2px solid var(--ink); background:var(--paper-2); }
+      tfoot .score{ font-size:19px; }
+      .tabla-nota{ font-size:14px; color:var(--ink-2); margin-top:14px; max-width:72ch; }
+
+      /* ---------- cierre ---------- */
+      .cierre{
+        margin:52px 0 20px; border:2px solid var(--ink); padding:26px 28px; background:#fff;
+      }
+      .cierre .frase{ font-family:var(--serif); font-size:clamp(20px,3vw,25px); line-height:1.4; margin:0 0 10px; }
+      .cierre p{ color:var(--ink-2); font-size:15px; }
+      footer{ border-top:1px solid var(--line); padding:20px 0 34px; font-family:var(--mono); font-size:12px; color:var(--grey); line-height:1.7; }
+
+      @media (max-width:720px){
+        body{ font-size:16px; }
+        .dec-grid, .blocks, .cifras-list{ grid-template-columns:1fr; }
+        .dec:nth-child(odd){ border-right:none; }
+        .dec{ border-bottom:1px solid var(--line) !important; }
+        .dec:last-child{ border-bottom:none !important; }
+        .fotomock{ flex-direction:column; }
+        .fotomock .frame{ flex-basis:118px; width:118px; }
+        th, td{ padding:9px 8px; }
+        thead th{ font-size:12.5px; }
+        tbody th{ font-size:13px; width:40%; }
+        tbody td{ width:20%; }
+        .score{ font-size:14px; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="doc-head">
+        <div class="doc-meta">
+          <span><b>Fase 3</b> · Desarrollo de marca personal</span>
+          <span>Robin Calvo</span>
+          <span>Documento de trabajo</span>
+          <span>Punto de validación 2</span>
+        </div>
+        <h1>Territorios creativos</h1>
+        <p class="lede">Tres rutas estratégicas <b>realmente diferentes</b> para la marca personal de Robin Calvo — no tres colores de la misma idea. Cada territorio cambia el posicionamiento, la voz, la dirección visual y el tipo de vacante al que apunta. Esta fase <b>no recomienda</b>: compara y deja la decisión en el punto de validación 2.</p>
+        <div class="head-note">
+          <b>Cómo leer este documento.</b> Los tres territorios se evalúan con la misma estructura y los mismos diez criterios al cierre. Los titulares marcados <span class="tag tag-ejemplo">Ejemplo</span> son textos de muestra para LinkedIn y portafolio, no piezas publicadas. Las cifras llevan la etiqueta <span class="tag tag-oficial">Cifra oficial</span> cuando provienen de la Hoja maestra de trayectoria aprobada en el punto de validación 1; ninguna cifra fuera de esa lista aparece en este documento.
+        </div>
+      </header>
+
+      <nav class="doc-nav" aria-label="Índice del documento">
+        <a href="#decisiones">Decisiones tomadas</a>
+        <a href="#t1">01 · El Arquitecto de Loyalty</a>
+        <a href="#t2">02 · El Ejecutivo que Construye</a>
+        <a href="#t3">03 · Growth Through Loyalty</a>
+        <a href="#comparativa">Comparativa</a>
+      </nav>
+
+      <!-- ============ DECISIONES YA TOMADAS ============ -->
+      <section id="decisiones">
+        <div class="sec-head">
+          <span class="sec-num">§0</span>
+          <h2>Decisiones ya tomadas — no se reabren</h2>
+        </div>
+        <p class="sec-sub">Acordadas en el punto de validación 1. Los tres territorios se construyen sobre estas bases; ninguno las contradice ni las renegocia.</p>
+        <div class="dec-grid" style="margin-top:20px;">
+          <div class="dec">
+            <h3>Arquitectura</h3>
+            <p>Robin Calvo y Customer House son <b>entidades independientes, mutuamente referenciales</b>. Cuando habla Robin, manda Robin; cuando habla Customer House, manda la casa. Ninguna subordina a la otra y ninguna hereda la identidad de la otra por defecto.</p>
+          </div>
+          <div class="dec">
+            <h3>Idioma</h3>
+            <p>LinkedIn <b>principal en inglés</b>, secundario en español. CV maestro en inglés con variante en español. Portafolio en inglés como versión principal, con versión en español.</p>
+          </div>
+          <div class="dec">
+            <h3>Peso público</h3>
+            <p><b>Empleo dominante</b>: todo canal público se lee primero como candidatura senior. Consultoría mínima, en segundo nivel. <b>IA con el mayor peso posible que permitan sus logros reales</b>: construyó 6 marcas, 8 sitios y sistemas con IA en ~6 meses; su uso es práctico — dirigir y construir con IA. <span class="tag tag-limite">Límite veraz</span> No ha construido agentes ni aplicado IA a segmentación o churn dentro de un empleo, y ningún territorio lo afirmará.</p>
+          </div>
+          <div class="dec">
+            <h3>Narrativa post-Walmart</h3>
+            <p>Salió en <b>abril de 2026</b>, en una reestructura. El periodo posterior se narra como <b>laboratorio aplicado con evidencia pública</b>: lo construido está en línea y se puede verificar; no se afirman ingresos ni clientes que no puedan nombrarse.</p>
+          </div>
+          <div class="dec cifras">
+            <h3>Cifras oficiales · Hoja maestra de trayectoria <span class="tag tag-oficial">Única fuente válida</span></h3>
+            <ul class="cifras-list">
+              <li><span>Miembros (Walmart Pass)</span><b>1M → 2.5M</b></li>
+              <li><span>Membresía en ventas de e-commerce</span><b>33% → 55%</b></li>
+              <li><span>Frecuencia de compra de miembros</span><b>2.7 → 4 /mes</b></li>
+              <li><span>Aporte a la adquisición total</span><b>8%</b></li>
+              <li><span>Uso de beneficios (Programa de Beneficios)</span><b>6% → 16% en 3 meses</b></li>
+              <li><span>Walmart Educación</span><b>~500 → ~4,000 cursos/mes (×8)</b></li>
+              <li><span>MinisoLove</span><b>133% de la meta</b></li>
+              <li><span>Customer Care (MINISO)</span><b>×9 contactos · rediseño en 5 semanas</b></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TERRITORIO 01 ============ -->
+      <section class="terr" id="t1">
+        <div class="terr-head">
+          <div class="terr-kicker"><span class="n">Territorio 01</span><span>Especialidad pura · Punta de lanza: loyalty</span></div>
+          <h2>El Arquitecto de Loyalty</h2>
+          <p class="concept">La especialidad llevada a su forma más pura: el hombre que diseña programas de lealtad como se diseñan edificios — con estructura, sistema y escala.</p>
+        </div>
+
+        <div class="posicion">
+          <h3>Posicionamiento</h3>
+          <p>Diseña y escala <strong>programas de lealtad y membresías como sistemas de negocio</strong>, no como campañas. La metáfora rectora es la arquitectura: un programa tiene cimientos (datos y reglas), estructura (tiers, beneficios, economía del programa) y mantenimiento (gobernanza y evolución). Su formación de ingeniero civil deja de ser un dato biográfico y se vuelve el argumento: piensa en sistemas que aguantan carga — <span class="tag tag-oficial">Cifra oficial</span> una base que pasó de 1M a 2.5M miembros y una membresía que llegó a representar el 55% de las ventas de e-commerce.</p>
+        </div>
+
+        <div class="blocks">
+          <div class="block wide">
+            <h3>Titulares de ejemplo · LinkedIn / portafolio <span class="tag tag-ejemplo">Ejemplo — no publicado</span></h3>
+            <div class="titular">
+              <span class="lang">EN · Versión principal</span>
+              <p>Loyalty &amp; Memberships Leader | I design loyalty programs as business systems — scaled Walmart Pass from 1M to 2.5M members | Mexico City</p>
+            </div>
+            <div class="titular" style="margin-bottom:0;">
+              <span class="lang">ES · Versión secundaria</span>
+              <p>Líder de Loyalty y Membresías | Diseño programas de lealtad como sistemas de negocio — escalé Walmart Pass de 1M a 2.5M miembros | CDMX</p>
+            </div>
+            <small>Fórmula: rol | expertise | prueba de escala | ubicación — la estructura que un reclutador lee en 15 segundos (Fase 1, §1.3).</small>
+          </div>
+
+          <div class="block">
+            <h3>Personalidad y tono</h3>
+            <p><strong>Sobrio, preciso, de pares.</strong> Habla como quien ha operado a escala y no necesita adornarlo: frases cortas, cifras con contexto, cero adjetivos aspiracionales («apasionado», «innovador» están prohibidos en este territorio). El vocabulario es de sistema y negocio: <em>arquitectura, reglas, economía del programa, gobernanza, frecuencia, retención</em>. Nunca «Loyalty Marketing» como término fusionado; si hace falta, «Marketing &amp; Loyalty», en palabras separadas.</p>
+          </div>
+
+          <div class="block">
+            <h3>Cómo trata a Customer House</h3>
+            <p>Como <strong>referencia mutua en una línea</strong>. En el perfil de Robin, Customer House aparece una sola vez, en el bloque de actividad actual, nombrada como su estudio de estrategia de cliente — sin desplegar tiendas ni productos. Desde Customer House, la casa lo referencia como fundador cuando habla ella, con su propia voz. Ningún elemento visual de la casa (su ícono, sus colores) entra a la marca de Robin.</p>
+          </div>
+
+          <div class="block wide">
+            <h3>Dirección visual</h3>
+            <div class="swatches">
+              <div class="sw"><div class="chip" style="background:#0C3B3C"></div><span>Teal oscuro<br>#0C3B3C · principal</span></div>
+              <div class="sw"><div class="chip" style="background:#FFFFFF"></div><span>Blanco<br>#FFFFFF · fondo</span></div>
+              <div class="sw"><div class="chip" style="background:#F1EFE9"></div><span>Gris roto<br>#F1EFE9 · superficies</span></div>
+              <div class="sw"><div class="chip" style="background:#22261F"></div><span>Tinta<br>#22261F · texto</span></div>
+              <div class="sw"><div class="chip" style="background:#7A7E78"></div><span>Gris medio<br>#7A7E78 · apoyo</span></div>
+            </div>
+            <div class="spec">
+              <b>Tipografía:</b> titulares <b>Source Serif 4</b> (gratuita, Google Fonts) → fallback Georgia, serif · texto <b>Inter</b> → fallback system-ui, sans-serif · datos y cifras en la misma sans, tabular.<br>
+              <b>Sistema gráfico:</b> editorial sobrio. Reglas finas, columnas de texto, cifras grandes como único ornamento. Sin iconografía decorativa.
+            </div>
+            <figure class="fotomock" style="margin:0;">
+              <div class="frame bw"><div class="sil"></div><div class="shirt"></div></div>
+              <figcaption><strong>Tratamiento de foto:</strong> evoluciona su estilo actual — retrato en <strong>blanco y negro con un solo elemento en color</strong>: la camisa teal oscura queda en color sobre el fondo gris roto de estudio; todo lo demás, en grises. Retoque natural: lentes derechos, pelo y barba arreglados, ojeras suavizadas; sin rejuvenecer ni parecer generado por IA.</figcaption>
+            </figure>
+          </div>
+
+          <div class="block">
+            <h3>Cómo trata la IA</h3>
+            <p><strong>En segundo plano, como evidencia de método.</strong> Una sola pieza la documenta — la ficha «cómo se hizo este portafolio» — y una línea en el «Acerca de»: trabaja con IA para investigar, analizar y construir sus materiales. No es titular, no es promesa, no compite con las cifras corporativas. El peso público de IA en este territorio es el menor de los tres, por diseño.</p>
+          </div>
+
+          <div class="block">
+            <h3>Riesgos y mitigación</h3>
+            <ul>
+              <li><strong>Riesgo:</strong> es el territorio correcto pero el menos distintivo — compite con otros perfiles de loyalty por exactamente las mismas palabras clave, y el filtro inicial lo pasa igual que a ellos.</li>
+              <li><strong>Mitigación:</strong> la diferenciación se traslada a la prueba, no al adjetivo: cada canal abre con la cifra de escala (2.5M miembros, 55% de las ventas) antes que con el título del puesto, y el caso se narra delimitando qué poseía él frente al equipo.</li>
+              <li><strong>Riesgo secundario:</strong> leerse «especialista de nicho» puede cerrar puertas de ecosistemas/CRM. <strong>Mitigación:</strong> las palabras clave de ecosistema (CRM, lifecycle, journeys) viven en la sección de experiencia, no en el titular.</li>
+            </ul>
+          </div>
+
+          <div class="block lectura">
+            <span class="reloj">Lectura en 15 segundos · Reclutador senior</span>
+            <p>«Especialista senior de loyalty de retail grande. Diseñó y escaló membresías de verdad — 2.5M miembros — y habla de programas como negocio, no como marketing. Es exactamente el perfil del título de la vacante.»</p>
+          </div>
+
+          <div class="block">
+            <h3>Vacantes a las que apunta mejor</h3>
+            <ul>
+              <li><strong>Head / Sr Manager de Loyalty o Memberships</strong> en retail, aerolíneas y servicios financieros — el patrón de vacante de Aeroméxico (Loyalty Ecosystem) y Alsea (Gerente Sr. Estrategia de Lealtad) revisado en la Fase 1.</li>
+              <li>Roles de <strong>diseño y relanzamiento de programa</strong> (tiers, beneficios, economía del programa).</li>
+              <li>Posiciones donde el título mismo dice «loyalty»: aquí gana por coincidencia exacta de palabra clave.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TERRITORIO 02 ============ -->
+      <section class="terr" id="t2">
+        <div class="terr-head">
+          <div class="terr-kicker"><span class="n">Territorio 02</span><span>Diferenciación: construir · IA con peso máximo veraz</span></div>
+          <h2>El Ejecutivo que Construye (con IA)</h2>
+          <p class="concept">Un líder de loyalty que además construye: marcas, sitios y sistemas con IA, operando de verdad — la prueba no es un claim, es Customer House entero, hecho en meses.</p>
+        </div>
+
+        <div class="posicion">
+          <h3>Posicionamiento</h3>
+          <p>La mayoría de los ejecutivos de loyalty presenta resultados; este además presenta <strong>obra construida por él mismo</strong>. El posicionamiento separa dos capas en orden estricto: primero la escala corporativa (<span class="tag tag-oficial">Cifra oficial</span> 1M → 2.5M miembros; frecuencia de miembros de 2.7 a 4 compras por mes), después la capacidad de construir con IA como prueba de método directivo — <span class="tag tag-hecho">Hecho verificable</span> 6 marcas, 8 sitios y sistemas construidos con IA, levantados en ~6 meses y públicos. La frase de control es <strong>«dirijo con IA»</strong>: una capacidad de management, no una skill técnica.</p>
+        </div>
+
+        <div class="blocks">
+          <div class="block wide">
+            <h3>Titulares de ejemplo · LinkedIn / portafolio <span class="tag tag-ejemplo">Ejemplo — no publicado</span></h3>
+            <div class="titular">
+              <span class="lang">EN · Versión principal</span>
+              <p>Loyalty Executive Who Builds | Scaled membership to 2.5M members at Walmart — then built 6 brands, 8 sites and systems with AI to prove the method | Mexico City</p>
+            </div>
+            <div class="titular" style="margin-bottom:0;">
+              <span class="lang">ES · Versión secundaria</span>
+              <p>Ejecutivo de Loyalty que construye | Escaló una membresía a 2.5M miembros en Walmart — y construyó 6 marcas, 8 sitios y sistemas con IA para probar el método | CDMX</p>
+            </div>
+            <small>El orden es la mitigación principal del territorio: la escala corporativa abre siempre; la construcción con IA prueba después, nunca antes.</small>
+          </div>
+
+          <div class="block">
+            <h3>Personalidad y tono</h3>
+            <p><strong>Directo y demostrativo: muestra, no promete.</strong> El verbo rector es construir — cada afirmación va acompañada de su artefacto (el sitio, la marca, el sistema) con enlace. Tono de negocio contenido, con energía de taller: menos ceremonia que el Territorio 01, la misma precisión. Prohibido el lenguaje de «gurú de IA»: nada de agentes autónomos ni futuro especulativo; todo lo que se dice de IA ya existe y se puede abrir en el navegador.</p>
+          </div>
+
+          <div class="block">
+            <h3>Cómo trata a Customer House</h3>
+            <p>Es <strong>la prueba central, sin dejar de ser otra entidad</strong>. Customer House se presenta como el laboratorio que el ejecutivo construyó para aplicar su método — con enlace saliente a la casa, que habla con su propia voz y no depende de esta narrativa. En los materiales de Robin la casa es evidencia; jamás se presenta como su «empleador» ni él como su empleado: la relación declarada es fundador–obra, y la arquitectura de independencia mutua se mantiene intacta.</p>
+          </div>
+
+          <div class="block wide">
+            <h3>Dirección visual</h3>
+            <div class="swatches">
+              <div class="sw"><div class="chip" style="background:#0B3333"></div><span>Teal oscuro<br>#0B3333 · base</span></div>
+              <div class="sw"><div class="chip" style="background:#E4572E"></div><span>Acento vivo<br>#E4572E · solo datos y CTA</span></div>
+              <div class="sw"><div class="chip" style="background:#FFFFFF"></div><span>Blanco<br>#FFFFFF · fondo</span></div>
+              <div class="sw"><div class="chip" style="background:#ECEEEA"></div><span>Gris roto<br>#ECEEEA · fichas</span></div>
+              <div class="sw"><div class="chip" style="background:#1D2120"></div><span>Tinta<br>#1D2120 · texto</span></div>
+            </div>
+            <div class="spec">
+              <b>Tipografía:</b> <b>Archivo</b> (gratuita, Google Fonts) en pesos altos para titulares → fallback Helvetica, Arial · <b>IBM Plex Mono</b> para specs, cifras y etiquetas técnicas → fallback ui-monospace, monospace.<br>
+              <b>Sistema gráfico:</b> «fichas de construcción» — cada caso se presenta como una ficha técnica (objetivo / qué se construyó / con qué / resultado), con el acento vivo reservado a la cifra de resultado. Más contraste que el Territorio 01; la retícula se ve, no se esconde.
+            </div>
+            <figure class="fotomock" style="margin:0;">
+              <div class="frame"><div class="sil"></div><div class="shirt"></div></div>
+              <figcaption><strong>Tratamiento de foto:</strong> a <strong>color, sobria</strong> — la línea ya definida: camisa teal oscura sobre gris roto de estudio, retoque natural (lentes derechos, pelo y barba arreglados, ojeras suavizadas). Sin blanco y negro: en este territorio la foto «real» respalda la idea de obra tangible.</figcaption>
+            </figure>
+          </div>
+
+          <div class="block">
+            <h3>Cómo trata la IA</h3>
+            <p><strong>Con el mayor peso que la verdad permite — y ese límite se declara.</strong> La IA es la segunda capa del posicionamiento: «dirijo con IA» como forma de management (dirigir con IA el trabajo de investigar, redactar, publicar y operar), demostrada con el inventario construido en ~6 meses. <span class="tag tag-limite">Límite veraz</span> Su uso en empleo fue práctico — resumir, presentar, investigar, generar SQL con apoyo de IA — y no incluye agentes ni IA aplicada a segmentación o churn; el territorio lo dice así, porque la honestidad del alcance es parte de la señal de seniority.</p>
+          </div>
+
+          <div class="block">
+            <h3>Riesgos y mitigación</h3>
+            <ul>
+              <li><strong>Riesgo:</strong> leerse técnico o freelancer — «el que hace sitios» — y que la IA opaque la escala corporativa, que es lo que contrata una empresa grande.</li>
+              <li><strong>Mitigación estructural:</strong> orden fijo e innegociable en todos los canales: cifras de Walmart/Miniso primero, construcción después. Customer House se nombra como laboratorio y evidencia, nunca como actividad principal ni como negocio que busca clientes en estos canales.</li>
+              <li><strong>Riesgo secundario:</strong> que un reclutador conservador descarte el perfil como «emprendedor que volverá a lo suyo». <strong>Mitigación:</strong> la narrativa aprobada del laboratorio aplicado — periodo con fecha y propósito declarados, orientado a volver a un rol senior — aparece junto a la prueba, no escondida.</li>
+            </ul>
+          </div>
+
+          <div class="block lectura">
+            <span class="reloj">Lectura en 15 segundos · Reclutador senior</span>
+            <p>«Ejecutivo de loyalty con escala real que, además, construye con IA: tiene un ecosistema entero operando como muestra. No se parece a ningún otro candidato de la lista — hay que hablar con él para ubicarlo.»</p>
+          </div>
+
+          <div class="block">
+            <h3>Vacantes a las que apunta mejor</h3>
+            <ul>
+              <li>Roles <strong>híbridos loyalty + producto digital / transformación</strong>, donde construir y operar sistemas es parte del puesto.</li>
+              <li>Empresas de plataforma (marketplace, delivery, fintech) que valoran operadores que prototipan y lanzan, incluido el uso de GenAI que ya aparece en descripciones reales (Mercado Libre, Fase 1 §1.1).</li>
+              <li>Procesos donde el diferenciador decide el desempate entre finalistas de loyalty con cifras similares.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TERRITORIO 03 ============ -->
+      <section class="terr" id="t3">
+        <div class="terr-head">
+          <div class="terr-kicker"><span class="n">Territorio 03</span><span>El operador de ecosistemas · Loyalty como motor</span></div>
+          <h2>Growth Through Loyalty</h2>
+          <p class="concept">La lealtad como motor de crecimiento omnicanal: programas, alianzas y canales que se refuerzan en un círculo virtuoso — el ecosistema como producto.</p>
+        </div>
+
+        <div class="posicion">
+          <h3>Posicionamiento</h3>
+          <p>Robin no opera un programa: <strong>opera el sistema completo que hace crecer al negocio a través de la lealtad</strong> — programa + alianzas + canales en un loop. Es el territorio de su diseño más ambicioso: el journey del ecosistema de Walmart (salud, telecom, educación, fintech) pensado como círculo virtuoso donde cada vertical alimenta la frecuencia de las demás. La evidencia corre por el mismo carril: <span class="tag tag-oficial">Cifra oficial</span> la membresía aportó el 8% de la adquisición total y Educación creció de ~500 a ~4,000 cursos al mes (×8) como vertical del ecosistema. La frase permitida se cumple al pie de la letra: <em>growth</em> nunca aparece solo; vive subordinado en la frase completa «growth through loyalty and memberships».</p>
+        </div>
+
+        <div class="blocks">
+          <div class="block wide">
+            <h3>Titulares de ejemplo · LinkedIn / portafolio <span class="tag tag-ejemplo">Ejemplo — no publicado</span></h3>
+            <div class="titular">
+              <span class="lang">EN · Versión principal</span>
+              <p>Growth Through Loyalty &amp; Memberships | Ecosystem operator — programs, partnerships &amp; channels that compound: members drove 55% of e-commerce sales | Mexico City</p>
+            </div>
+            <div class="titular" style="margin-bottom:0;">
+              <span class="lang">ES · Versión secundaria</span>
+              <p>Growth a través de Loyalty y Membresías | Operador de ecosistemas — programas, alianzas y canales que se refuerzan: los miembros generaron el 55% de las ventas de e-commerce | CDMX</p>
+            </div>
+            <small>«Growth» abre la frase pero nunca la cierra: queda gramaticalmente subordinado a loyalty en cada aparición, en todos los canales.</small>
+          </div>
+
+          <div class="block">
+            <h3>Personalidad y tono</h3>
+            <p><strong>Sistémico y conector.</strong> Piensa en voz alta en términos de relaciones: qué alimenta a qué, dónde se cierra el loop, qué socio aporta la siguiente vuelta. Tono de operador senior que ha coordinado áreas y aliados, no de especialista de un solo instrumento. Vocabulario: <em>ecosistema, journey, vertical, alianza, ciclo de vida, frecuencia, compounding</em>. Evita la jerga de performance (CAC, ROAS, paid) no por ignorarla, sino porque no es su instrumento — y no la reclama.</p>
+          </div>
+
+          <div class="block">
+            <h3>Cómo trata a Customer House</h3>
+            <p>Como <strong>un ecosistema en operación, citado como caso</strong> — el ejemplo vivo y a escala personal del mismo modelo que diseñó en Walmart: varias unidades que se referencian y se alimentan entre sí. La referencia es mutua y simétrica: Robin lo presenta como su laboratorio de ecosistemas; Customer House, cuando habla, presenta su propio sistema sin deberle la narrativa a este territorio. La casa no se convierte en «la empresa de Robin» dentro de su perfil: es un caso enlazado, no su identidad.</p>
+          </div>
+
+          <div class="block wide">
+            <h3>Dirección visual</h3>
+            <div class="swatches">
+              <div class="sw"><div class="chip" style="background:#0E3A3A"></div><span>Teal oscuro<br>#0E3A3A · principal</span></div>
+              <div class="sw"><div class="chip" style="background:#2B2F33"></div><span>Grafito<br>#2B2F33 · estructura</span></div>
+              <div class="sw"><div class="chip" style="background:#7FB3B0"></div><span>Teal claro<br>#7FB3B0 · diagramas</span></div>
+              <div class="sw"><div class="chip" style="background:#FFFFFF"></div><span>Blanco<br>#FFFFFF · fondo</span></div>
+              <div class="sw"><div class="chip" style="background:#EFEFEA"></div><span>Gris roto<br>#EFEFEA · superficies</span></div>
+            </div>
+            <div class="spec">
+              <b>Tipografía:</b> <b>Libre Franklin</b> (gratuita, Google Fonts) → fallback Franklin Gothic, system-ui · datos en la misma familia con cifras tabulares.<br>
+              <b>Sistema gráfico:</b> editorial con <b>diagramas de sistema</b> como recurso firmado: el loop del ecosistema (programa → alianzas → canales → datos → programa) dibujado siempre igual, en teal y grafito, como firma visual reconocible entre canales.
+            </div>
+            <figure class="loopbox">
+              <svg viewBox="0 0 640 190" role="img" aria-label="Diagrama del loop del ecosistema: programa, alianzas, canales y datos se refuerzan en círculo">
+                <defs>
+                  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="#0E3A3A"></path>
+                  </marker>
+                </defs>
+                <g font-family="Archivo, sans-serif" font-size="14" fill="#191D1C">
+                  <rect x="235" y="12" width="170" height="42" fill="#0E3A3A"></rect>
+                  <text x="320" y="38" text-anchor="middle" fill="#FFFFFF" font-weight="600">Programa</text>
+                  <rect x="452" y="74" width="170" height="42" fill="#FFFFFF" stroke="#2B2F33"></rect>
+                  <text x="537" y="100" text-anchor="middle" font-weight="600">Alianzas</text>
+                  <rect x="235" y="136" width="170" height="42" fill="#FFFFFF" stroke="#2B2F33"></rect>
+                  <text x="320" y="162" text-anchor="middle" font-weight="600">Canales</text>
+                  <rect x="18" y="74" width="170" height="42" fill="#FFFFFF" stroke="#2B2F33"></rect>
+                  <text x="103" y="100" text-anchor="middle" font-weight="600">Datos</text>
+                  <path d="M405,28 C480,32 520,48 532,68" fill="none" stroke="#0E3A3A" stroke-width="2" marker-end="url(#arr)"></path>
+                  <path d="M530,116 C505,150 470,168 412,172" fill="none" stroke="#0E3A3A" stroke-width="2" marker-end="url(#arr)"></path>
+                  <path d="M235,164 C160,160 120,140 108,122" fill="none" stroke="#0E3A3A" stroke-width="2" marker-end="url(#arr)"></path>
+                  <path d="M110,74 C135,35 165,18 228,14" fill="none" stroke="#0E3A3A" stroke-width="2" marker-end="url(#arr)"></path>
+                  <text x="320" y="100" text-anchor="middle" font-size="12.5" fill="#6E7471">cada vuelta sube la frecuencia</text>
+                </g>
+              </svg>
+              <figcaption>Recurso gráfico del territorio: el loop del ecosistema, en la forma en que se dibujaría en portafolio y presentaciones de entrevista.</figcaption>
+            </figure>
+            <figure class="fotomock" style="margin:0;">
+              <div class="frame duo"><div class="sil"></div><div class="shirt"></div></div>
+              <figcaption><strong>Tratamiento de foto:</strong> la línea definida sin cambios — camisa teal oscura sobre gris roto de estudio, retoque natural. En piezas con diagrama, la foto puede ir en <strong>duotono teal/grafito</strong> para integrarse al sistema; la foto principal de perfil siempre va a color natural.</figcaption>
+            </figure>
+          </div>
+
+          <div class="block">
+            <h3>Cómo trata la IA</h3>
+            <p><strong>Como capa operativa del ecosistema, en peso medio.</strong> La IA aparece donde sostiene el sistema: los sistemas con los que construyó y opera su laboratorio (6 marcas, 8 sitios en ~6 meses) son la demostración de que sabe montar la infraestructura que un ecosistema necesita para funcionar sin un ejército. No es el titular ni la promesa — es el «cómo» detrás del «qué». El límite veraz se mantiene: dirigir y construir con IA, sin reclamar agentes ni IA aplicada a segmentación o churn en un empleo.</p>
+          </div>
+
+          <div class="block">
+            <h3>Riesgos y mitigación</h3>
+            <ul>
+              <li><strong>Riesgo:</strong> la palabra <em>growth</em> arrastra la expectativa de paid media/performance en los filtros de vacantes y en la primera lectura de un reclutador — es su hueco declarado (Fase 1, §1.2: en las vacantes revisadas, «growth» a secas casi siempre significa medios pagados).</li>
+              <li><strong>Mitigación gramatical:</strong> growth nunca aparece solo — siempre dentro de la frase completa «growth through loyalty and memberships», en titular, bio, CV y portafolio. Si la frase no cabe, se usa «Loyalty &amp; Memberships» a secas; jamás «Growth» suelto.</li>
+              <li><strong>Riesgo secundario:</strong> «ecosistema» puede leerse abstracto. <strong>Mitigación:</strong> cada mención del ecosistema va anclada a una cifra del loop (frecuencia 2.7 → 4/mes; 8% de la adquisición total) o al diagrama con sus cuatro nodos nombrados.</li>
+            </ul>
+          </div>
+
+          <div class="block lectura">
+            <span class="reloj">Lectura en 15 segundos · Reclutador senior</span>
+            <p>«No es solo el del programa: es el que conecta programa, alianzas y canales para que el crecimiento se componga. Encaja en la vacante de ecosistema y también en la de CRM/lifecycle que tengo abierta.»</p>
+          </div>
+
+          <div class="block">
+            <h3>Vacantes a las que apunta mejor</h3>
+            <ul>
+              <li><strong>Loyalty Ecosystem Sr Manager / Head</strong> — el título literal de las vacantes de Aeroméxico revisadas en la Fase 1 — y roles de ecosistema en retail y plataformas.</li>
+              <li><strong>CRM y Lifecycle Sr Manager</strong>: el territorio amplía el embudo más allá de los títulos que dicen «loyalty», hacia el vocabulario dominante de las vacantes reales (CRM, CDP, journeys, datos de cliente).</li>
+              <li>Roles de <strong>partnerships y alianzas</strong> ligados a programa, y de growth en plataformas donde el rol incluye ciclo de vida y suscripción (patrón Rappi/Uber de la Fase 1).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ COMPARATIVA ============ -->
+      <section id="comparativa">
+        <div class="sec-head">
+          <span class="sec-num">§4</span>
+          <h2>Comparativa de territorios</h2>
+        </div>
+        <p class="sec-sub">Los tres territorios contra los diez criterios de evaluación del brief. Puntuación de 1 (débil) a 5 (fuerte) por criterio, con total sobre 50. La tabla ordena la conversación del punto de validación 2; no ordena un veredicto.</p>
+
+        <div class="tabla-wrap" style="margin-top:20px;">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Criterio</th>
+                <th scope="col"><span class="tn">T · 01</span>El Arquitecto de Loyalty</th>
+                <th scope="col"><span class="tn">T · 02</span>El Ejecutivo que Construye (con IA)</th>
+                <th scope="col"><span class="tn">T · 03</span>Growth Through Loyalty</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Coherencia estratégica</th>
+                <td><span class="score">5</span><div class="bar"><i style="width:100%"></i></div></td>
+                <td><span class="score">4</span><div class="bar"><i style="width:80%"></i></div></td>
+                <td><span class="score">5</span><div class="bar"><i style="width:100%"></i></div></td></tr>
+              <tr><th scope="row">Diferenciación</th>
+                <td><span class="score">2</span><div class="bar"><i style="width:40%"></i></div></td>
+                <td><span class="score">5</span><div class="bar"><i style="width:100%"></i></div></td>
+                <td><span class="score">4</span><div class="bar"><i style="width:80%"></i></div></td></tr>
+              <tr><th scope="row">Relevancia para reclutadores senior</th>
+                <td><span class="score">5</span><div class="bar"><i style="width:100%"></i></div></td>
+                <td><span class="score">4</span><div class="bar"><i style="width:80%"></i></div></td>
+                <td><span class="score">5</span><div class="bar"><i style="width:100%"></i></div></td></tr>
+              <tr><th scope="row">Reconocimiento</th>
+                <td><span class="score">3</span><div class="bar"><i style="width:60%"></i></div></td>
+                <td><span class="score">5</span><div class="bar"><i style="width:100%"></i></div></td>
+                <td><span class="score">4</span><div class="bar"><i style="width:80%"></i></div></td></tr>
+              <tr><th scope="row">Consistencia entre canales</th>
+                <td><span class="score">5</span><div class="bar"><i style="width:100%"></i></div></td>
+                <td><span class="score">3</span><div class="bar"><i style="width:60%"></i></div></td>
+                <td><span class="score">4</span><div class="bar"><i style="width:80%"></i></div></td></tr>
+              <tr><th scope="row">Capacidad de generar entrevistas</th>
+                <td><span class="score">4</span><div class="bar"><i style="width:80%"></i></div></td>
+                <td><span class="score">4</span><div class="bar"><i style="width:80%"></i></div></td>
+                <td><span class="score">5</span><div class="bar"><i style="width:100%"></i></div></td></tr>
+              <tr><th scope="row">Viabilidad operativa</th>
+                <td><span class="score">5</span><div class="bar"><i style="width:100%"></i></div></td>
+                <td><span class="score">3</span><div class="bar"><i style="width:60%"></i></div></td>
+                <td><span class="score">4</span><div class="bar"><i style="width:80%"></i></div></td></tr>
+              <tr><th scope="row">Escalabilidad</th>
+                <td><span class="score">3</span><div class="bar"><i style="width:60%"></i></div></td>
+                <td><span class="score">5</span><div class="bar"><i style="width:100%"></i></div></td>
+                <td><span class="score">5</span><div class="bar"><i style="width:100%"></i></div></td></tr>
+              <tr><th scope="row">Facilidad de implementación</th>
+                <td><span class="score">5</span><div class="bar"><i style="width:100%"></i></div></td>
+                <td><span class="score">3</span><div class="bar"><i style="width:60%"></i></div></td>
+                <td><span class="score">4</span><div class="bar"><i style="width:80%"></i></div></td></tr>
+              <tr><th scope="row">Costo-beneficio</th>
+                <td><span class="score">5</span><div class="bar"><i style="width:100%"></i></div></td>
+                <td><span class="score">4</span><div class="bar"><i style="width:80%"></i></div></td>
+                <td><span class="score">4</span><div class="bar"><i style="width:80%"></i></div></td></tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Total · /50</th>
+                <td><span class="score">42</span></td>
+                <td><span class="score">40</span></td>
+                <td><span class="score">44</span></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <p class="tabla-nota"><strong>Lectura de la tabla.</strong> Cada territorio gana en el criterio que lo define y cede en otro: el 01 es el más seguro y el más fácil de operar, pero el menos distintivo; el 02 es el más memorable y el que más disciplina exige para no desviar la lectura; el 03 es el que abre más tipos de vacante y el que más cuidado gramatical requiere. Las diferencias de total son estrechas a propósito de la evidencia: ningún territorio domina en los diez criterios, y ponderar los criterios — cuánto vale la diferenciación frente a la seguridad, por ejemplo — es una decisión del fundador, no de esta tabla. <strong>Esta fase no declara ganador ni recomendación.</strong></p>
+      </section>
+
+      <!-- ============ CIERRE ============ -->
+      <div class="cierre">
+        <p class="frase">«La recomendación llega en la Fase 4; el fundador puede adelantar si alguno le latió.»</p>
+        <p>Lo que sigue depende de esa decisión: con el territorio elegido, la Fase 4 formula la recomendación completa y la Fase 5 la convierte en lámina base de identidad (voz, color, tipografía, imagen y ejemplo de aplicación) para su validación, antes de tocar cualquier aplicación.</p>
+      </div>
+
+      <footer>
+        Fase 3 · Territorios creativos — Desarrollo de marca personal de Robin Calvo.<br>
+        Cifras: Hoja maestra de trayectoria (punto de validación 1). Evidencia de mercado: informe de Fase 1, 2026-12-19. Titulares marcados como ejemplo: no publicados.
+      </footer>
+
+    </div>
+  </body>
+</html>

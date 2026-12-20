@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Expediente maestro — Marca personal de Robin Calvo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --crema:#F4EEE1; --petroleo:#16403B; --tinta:#1E2622; --beige:#C8B294; --salvia:#93A189; --terracota:#B0512C;
+  --crema2:#EFE7D3; --linea:#D8CDB2; --blanco:#FFFFFF;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --sans:'Inter',system-ui,sans-serif;
+  --disp:'Libre Franklin',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--crema);color:var(--tinta);font-family:var(--sans);font-size:16px;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--petroleo);text-underline-offset:3px}
+button,[role="button"],summary{min-height:2.25rem}
+h1,h2,h3{font-family:var(--disp);color:var(--petroleo);line-height:1.05;margin:0}
+p{margin:0 0 1em}
+.mono{font-family:var(--mono)}
+/* COVER */
+.cover{background:var(--petroleo);color:var(--crema);padding:28px 20px 36px}
+.cover-in{max-width:1120px;margin:0 auto}
+.cover-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid rgba(244,238,225,.25);padding-bottom:20px}
+.mono-mark{font-family:var(--disp);font-weight:900;font-size:52px;letter-spacing:-.04em;line-height:1;color:var(--crema)}
+.mono-mark i{font-style:normal;color:var(--terracota)}
+.cover-meta{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-align:right;line-height:1.9;opacity:.92}
+.cover h1{color:var(--crema);font-size:clamp(38px,7vw,72px);font-weight:900;letter-spacing:-.02em;margin:28px 0 10px;max-width:820px}
+.cover .sub{font-size:clamp(17px,2.4vw,22px);line-height:1.45;max-width:680px;color:#E9E0C8}
+.firma{font-family:var(--disp);font-weight:800;font-size:28px;color:var(--crema);margin-top:26px}
+.firma span{display:block;font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.85;margin-top:4px}
+.cover-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:28px}
+.cover-stat{border:1px solid rgba(244,238,225,.3);padding:14px 16px}
+.cover-stat b{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:block;opacity:.8;font-weight:500;margin-bottom:4px}
+.cover-stat span{font-weight:600;font-size:15px;line-height:1.4;display:block}
+@media(min-width:760px){.cover-grid{grid-template-columns:repeat(3,1fr)} .cover{padding:36px 32px 44px}}
+/* LAYOUT */
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+@media(min-width:760px){.wrap{padding:0 32px}}
+.layout{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:980px){.layout{grid-template-columns:230px 1fr;gap:44px}}
+nav.toc{padding:22px 0 6px}
+@media(min-width:980px){nav.toc{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 0}}
+nav.toc p{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--petroleo);margin-bottom:10px}
+nav.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+@media(min-width:980px){nav.toc ol{flex-direction:column;flex-wrap:nowrap;gap:0}}
+nav.toc li a{display:inline-flex;align-items:center;min-height:36px;padding:6px 10px;text-decoration:none;font-size:13.5px;font-weight:500;color:var(--tinta);border:1px solid var(--linea);background:#FBF8EF}
+@media(min-width:980px){nav.toc li a{border:0;border-bottom:1px solid var(--linea);background:transparent;width:100%;padding:8px 4px}}
+nav.toc li a b{font-family:var(--mono);font-weight:600;color:var(--petroleo);margin-right:8px;font-size:12px}
+main{padding-bottom:60px}
+section{padding:34px 0 8px;border-bottom:1px solid var(--linea)}
+section:first-child{padding-top:26px}
+.sec-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.sec-num{font-family:var(--mono);font-size:13px;font-weight:600;background:var(--petroleo);color:var(--crema);width:40px;height:40px;flex:0 0 40px;display:flex;align-items:center;justify-content:center}
+.sec-head h2{font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:-.01em;padding-top:2px}
+.sec-head .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;display:block;margin-top:6px;color:#5A665E;font-weight:500}
+h3{font-size:19px;font-weight:800;margin:26px 0 10px}
+h3:first-of-type{margin-top:8px}
+.lead{font-size:18px;line-height:1.6}
+.quote{border-left:4px solid var(--petroleo);background:#FBF8EF;padding:16px 18px;font-size:17px;line-height:1.55;margin:18px 0}
+.quote b{color:var(--petroleo)}
+.callout{background:var(--petroleo);color:var(--crema);padding:18px;margin:18px 0}
+.callout p{margin:0}
+.callout .mono{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;display:block;margin-bottom:6px}
+ul,ol.plain{margin:0 0 1em;padding-left:20px}
+li{margin-bottom:.45em}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
+.card{background:#FBF8EF;border:1px solid var(--linea);padding:16px 18px}
+.card h4{margin:0 0 8px;font-family:var(--disp);color:var(--petroleo);font-size:16px}
+.card p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--petroleo);color:var(--petroleo);padding:3px 8px;margin:0 6px 6px 0}
+/* ficha 4 campos */
+.ficha{display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--petroleo);margin:16px 0}
+@media(min-width:700px){.ficha{grid-template-columns:repeat(4,1fr)}}
+.ficha div{padding:14px 16px;border-bottom:1px solid var(--linea)}
+.ficha div:last-child{border-bottom:0}
+@media(min-width:700px){.ficha div{border-bottom:0;border-right:1px solid var(--linea)} .ficha div:last-child{border-right:0}}
+.ficha b{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--petroleo);display:block;margin-bottom:4px}
+.ficha span{font-size:14px;line-height:1.5;display:block}
+/* colores */
+.color-row{display:grid;grid-template-columns:64px 1fr;gap:14px;background:#FBF8EF;border:1px solid var(--linea);padding:12px;margin-bottom:10px;align-items:center}
+.swatch{width:64px;height:64px;border:1px solid rgba(30,38,34,.18)}
+.color-row h4{margin:0;font-size:16px;font-family:var(--disp);color:var(--tinta)}
+.color-row .datos{font-family:var(--mono);font-size:12.5px;line-height:1.7}
+.bar{display:flex;height:18px;margin:14px 0 6px;border:1px solid rgba(30,38,34,.2);overflow:hidden}
+.bar i{display:block;height:100%}
+.bar-legend{font-family:var(--mono);font-size:11px;display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:18px}
+/* tablas */
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 18px;background:#FBF8EF}
+.tbl th{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;text-align:left;background:var(--crema2);color:var(--petroleo);padding:10px 12px;border:1px solid var(--linea)}
+.tbl td{padding:10px 12px;border:1px solid var(--linea);vertical-align:top}
+.tbl td.mono{font-size:13px;white-space:nowrap}
+@media(max-width:640px){
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+ .tbl thead{display:none}
+ .tbl tr{border:1px solid var(--linea);margin-bottom:10px;background:#FBF8EF}
+ .tbl td{border:0;border-bottom:1px solid var(--linea)}
+ .tbl td:last-child{border-bottom:0}
+ .tbl td.mono{white-space:normal}
+}
+.pill{display:inline-block;font-family:var(--mono);font-size:11px;padding:2px 7px;border:1px solid var(--petroleo);color:var(--petroleo)}
+.pill.no{border-color:var(--terracota);color:var(--terracota)}
+/* textos oficiales */
+.copybox{border:1px solid var(--petroleo);background:var(--blanco);margin:14px 0 20px}
+.copybox-head{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--petroleo);color:var(--crema);padding:8px 12px 8px 16px;flex-wrap:wrap}
+.copybox-head span{font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase}
+.copy-btn{background:var(--crema);color:var(--petroleo);border:0;font-family:var(--mono);font-size:12px;font-weight:600;padding:8px 14px;cursor:pointer;min-height:36px}
+.copy-btn:active{transform:translateY(1px)}
+.copybox pre{margin:0;padding:16px 18px;font-family:var(--sans);font-size:15px;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:var(--tinta)}
+.copybox pre.en{font-size:15.5px}
+.copied{font-family:var(--mono);font-size:12px;color:var(--petroleo);min-height:18px}
+/* cifras */
+.cifra-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+@media(min-width:700px){.cifra-grid{grid-template-columns:1fr 1fr}}
+.cifra{background:#FBF8EF;border:1px solid var(--linea);padding:16px 18px}
+.cifra .big{font-family:var(--disp);font-weight:900;font-size:30px;color:var(--petroleo);line-height:1.1;letter-spacing:-.01em}
+.cifra .big em{font-style:normal;color:var(--terracota)}
+.cifra p{font-size:14px;margin:6px 0 0}
+.limite{border:1px solid var(--terracota);background:#FBF3EC;padding:14px 16px;margin:14px 0;font-size:14.5px}
+.limite b{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--terracota);display:block;margin-bottom:4px}
+/* nunca / siempre */
+.ns{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:700px){.ns{grid-template-columns:1fr 1fr}}
+.ns-box{padding:18px}
+.ns-nunca{background:#2A1710;color:#F3E6DC}
+.ns-nunca h3{color:#F0C9B2}
+.ns-siempre{background:var(--petroleo);color:var(--crema)}
+.ns-siempre h3{color:var(--crema)}
+.ns-box ul{padding-left:18px;margin-bottom:0}
+.ns-box li{font-size:14.5px}
+/* timeline */
+.tl{list-style:none;margin:14px 0;padding:0}
+.tl li{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--linea)}
+.tl li:last-child{border-bottom:0}
+.tl .n{font-family:var(--mono);font-weight:600;background:var(--crema2);border:1px solid var(--linea);width:34px;height:34px;flex:0 0 34px;display:flex;align-items:center;justify-content:center;color:var(--petroleo)}
+.tl b{display:block}
+.tl span{font-size:14.5px}
+footer{padding:30px 0 10px}
+footer .firma2{font-family:var(--disp);font-weight:900;font-size:30px;color:var(--petroleo)}
+footer .firma2 i{font-style:normal;color:var(--terracota)}
+footer p{font-family:var(--mono);font-size:12px;line-height:1.8}
+.small{font-size:14px;color:#3E4A42}
+strong{color:var(--petroleo)}
+@media print{nav.toc{display:none} body{background:#fff} section{break-inside:avoid} .copy-btn{display:none}}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-in">
+    <div class="cover-top">
+      <div class="mono-mark">RC<i>.</i></div>
+      <div class="cover-meta">Expediente maestro · Fase 7<br>Desarrollo de marca personal<br>Cierre — 19 de diciembre de 2026<br>Documento normativo · Fuente única de verdad</div>
+    </div>
+    <h1>Marca personal de Robin Calvo</h1>
+    <p class="sub">Loyalty &amp; Membership primero: diseño y escalo programas de lealtad y membresías que mueven frecuencia, retención y venta — <em>growing through loyalty and memberships.</em></p>
+    <div class="firma">Robin Calvo<span>Loyalty &amp; Membership Leader · Ciudad de México</span></div>
+    <div class="cover-grid">
+      <div class="cover-stat"><b>Objetivo</b><span>Senior Manager+ en loyalty, membresías, ecosistemas o CRM / lifecycle</span></div>
+      <div class="cover-stat"><b>Territorio</b><span>El Arquitecto de Loyalty — que también construye</span></div>
+      <div class="cover-stat"><b>Sistema</b><span>T1 «Petróleo sobre crema» · Libre Franklin · Inter · IBM Plex Mono</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="layout">
+<nav class="toc" aria-label="Índice del expediente">
+  <p>Índice normativo</p>
+  <ol>
+    <li><a href="#s1"><b>01</b>Propósito y objetivo</a></li>
+    <li><a href="#s2"><b>02</b>Arquitectura vs. Customer House</a></li>
+    <li><a href="#s3"><b>03</b>Posicionamiento y territorio</a></li>
+    <li><a href="#s4"><b>04</b>Perfil de esencia</a></li>
+    <li><a href="#s5"><b>05</b>Identidad cromática T1</a></li>
+    <li><a href="#s6"><b>06</b>Tipografía y fotografía</a></li>
+    <li><a href="#s7"><b>07</b>Textos oficiales ES / EN</a></li>
+    <li><a href="#s8"><b>08</b>Cifras y veracidad</a></li>
+    <li><a href="#s9"><b>09</b>Aplicaciones y estado</a></li>
+    <li><a href="#s10"><b>10</b>Reglas permanentes</a></li>
+    <li><a href="#s11"><b>11</b>Estado y siguientes pasos</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- 1 -->
+<section id="s1">
+  <div class="sec-head"><div class="sec-num">01</div><div><h2>Propósito y objetivo</h2><span class="kicker">Para qué existe esta marca</span></div></div>
+  <p class="lead"><strong>Objetivo:</strong> un puesto <strong>Senior Manager+</strong> en loyalty, membresías, ecosistemas o CRM / lifecycle en una empresa grande de México / LatAm. Referencias de mercado: Mercado Libre, Uber, Rappi, Walmart, Alsea.</p>
+  <p>La prueba de este expediente es simple: que un reclutador entienda en <strong>menos de 30 segundos</strong> quién es Robin, para qué puestos es candidato, qué probó y por qué es senior.</p>
+  <div class="callout"><span class="mono">Hallazgo del diagnóstico — Fase 1</span><p>Las entrevistas le llegan por LinkedIn, no por postulaciones. Y «Growth» a secas se lee <em>paid media</em> en el mercado: por eso el posicionamiento pone <strong style="color:#fff">Loyalty &amp; Membership primero</strong>, siempre.</p></div>
+  <ul>
+    <li><strong>Presupuesto mínimo.</strong> Nada de esta marca depende de pauta ni de producción costosa.</li>
+    <li><strong>Una sola fuente de verdad:</strong> este expediente. Si un texto, una cifra o un color no está aquí, no es oficial.</li>
+    <li>Este documento <strong>consolida lo aprobado en las fases 1–6</strong>; no inventa textos ni cifras nuevas.</li>
+  </ul>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <div class="sec-head"><div class="sec-num">02</div><div><h2>Arquitectura e independencia</h2><span class="kicker">Decisión D1 · Robin y Customer House</span></div></div>
+  <div class="quote">«Cuando yo hablo, yo mando. Cuando habla Customer, Customer manda. Somos entidades independientes, mutuamente referenciales.»</div>
+  <div class="grid2">
+    <div class="card"><h4>En materiales de Robin manda Robin</h4><p>Customer House aparece solo como su referencia y evidencia: el laboratorio donde probó, no el tema del material.</p></div>
+    <div class="card"><h4>En materiales de Customer House manda la casa</h4><p>Robin aparece como fundador que endosa. La casa no es un escaparate de su búsqueda de empleo.</p></div>
+  </div>
+  <h3>Prohibido en esta marca</h3>
+  <ul>
+    <li>Usar la <strong>casita de Customer House</strong> o cualquier ícono en la marca personal. La firma es tipográfica: «Robin Calvo» y el monograma <strong>RC</strong>.</li>
+    <li>Meter las <strong>tiendas del fundador</strong> en materiales para reclutadores.</li>
+    <li>Mezclar paletas, logotipos o sistemas entre ambas marcas.</li>
+  </ul>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <div class="sec-head"><div class="sec-num">03</div><div><h2>Posicionamiento y territorio</h2><span class="kicker">Territorio aprobado · Decisiones D2 y D3</span></div></div>
+  <p class="lead"><strong>Territorio:</strong> «El Arquitecto de Loyalty — que también construye».</p>
+  <p>La especialidad manda: Robin diseña programas como <strong>sistemas de negocio</strong> — bases, reglas, ecosistemas, datos. La construcción con IA es evidencia distintiva de <strong>segundo nivel con peso alto</strong>, nunca la especialidad declarada.</p>
+  <div class="quote"><b>Posicionamiento cerrado.</b> «Loyalty &amp; Membership primero: diseño y escalo programas de lealtad y membresías que mueven frecuencia, retención y venta — growing through loyalty and memberships.»</div>
+  <div class="quote"><b>Promesa cerrada.</b> «Programas que el cliente usa porque le convienen, y que a la empresa le convienen porque se usan.»</div>
+  <h3>La ficha de casos: 4 campos fijos</h3>
+  <p>Ningún logro se cuenta sin los cuatro. El resultado siempre lleva cifra <strong>con denominador</strong>.</p>
+  <div class="ficha">
+    <div><b>CONTEXTO</b><span>El negocio, el momento y el problema.</span></div>
+    <div><b>DECISIÓN</b><span>Qué se decidió y por qué.</span></div>
+    <div><b>MÉTODO</b><span>Cómo se ejecutó, con qué sistema.</span></div>
+    <div><b>RESULTADO</b><span>Cifra con denominador, siempre.</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h4>Peso público — D3</h4><p><span class="tag">Empleo dominante</span><span class="tag">Consultoría mínima</span><span class="tag">IA · peso máximo verificable</span></p><p class="small">La IA pesa lo más posible <em>dentro de lo verificable</em> (ver sección 08).</p></div>
+    <div class="card"><h4>Idioma — D2</h4><p>LinkedIn principal en <strong>inglés</strong> + secundario en español. CV maestro en inglés con variante en español <strong>idéntica en cifras</strong>. Portafolio en inglés principal con versión en español enlazada.</p></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <div class="sec-head"><div class="sec-num">04</div><div><h2>Perfil de esencia validado</h2><span class="kicker">Robin · 19-dic-2026 · «Va, soy yo» — sin correcciones</span></div></div>
+  <p class="lead"><strong>Síntesis: «seguridad cálida».</strong> Que quien lo lea sienta que encontró a alguien que sabe lo que dice, que tiene la solución o la puede encontrar — sin frialdad: calidez con límite firme.</p>
+  <h3>Cinco palabras de quienes lo conocen bien</h3>
+  <p><span class="tag">Alegre</span><span class="tag">Amable</span><span class="tag">Inteligente</span><span class="tag">Bondadoso</span><span class="tag">Resiliente</span></p>
+  <div class="grid2">
+    <div class="card"><h4>Cómo escribe</h4><p>Calidez + estructura: peticiones concretas en viñetas, límites claros sin rencor — «necesitamos que seamos más apoyo y no carga».</p></div>
+    <div class="card"><h4>Nunca quiere parecer</h4><p>Alguien que finge, que presume lo que no tiene, un engreído o poco empático.</p></div>
+    <div class="card"><h4>Su sistema de color vivido</h4><p>Base verde-azulada profunda + neutros beige / crema + <strong>un</strong> punto focal cálido (terracota / rojo) que realza la base: gorra terracota, bici y refri rojos contra todo su verde.</p></div>
+    <div class="card"><h4>Le atrae</h4><p>Madera, plantas, formas orgánicas, fibras tejidas, textiles de calidad. «Las cosas reducidas al mínimo, pero pensando en todo lo necesario».</p></div>
+  </div>
+  <h3>Rechazos firmes</h3>
+  <ul>
+    <li><strong>Negro solo</strong> — «absorbente, pesado y aburrido».</li>
+    <li>Morado · fluorescentes · pasteles solos como composición.</li>
+    <li>Amarillo / rojo / naranja desbordados de protagonistas (sí terrosos o de acento).</li>
+    <li>Verdes institucionales tipo banco.</li>
+  </ul>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <div class="sec-head"><div class="sec-num">05</div><div><h2>Identidad cromática T1</h2><span class="kicker">Normativa · «Petróleo sobre crema»</span></div></div>
+
+  <div class="color-row"><div class="swatch" style="background:#F4EEE1"></div><div><h4>Crema Mañana — Fondo</h4><div class="datos">#F4EEE1 · RGB 244 · 238 · 225 · 50%</div></div></div>
+  <div class="color-row"><div class="swatch" style="background:#16403B"></div><div><h4>Petróleo Profundo — Pilar</h4><div class="datos">#16403B · RGB 22 · 64 · 59 · 20%</div></div></div>
+  <div class="color-row"><div class="swatch" style="background:#1E2622"></div><div><h4>Tinta Verdosa — Texto</h4><div class="datos">#1E2622 · RGB 30 · 38 · 34 · 15%</div></div></div>
+  <div class="color-row"><div class="swatch" style="background:#C8B294"></div><div><h4>Beige Madera — Apoyo neutro</h4><div class="datos">#C8B294 · RGB 200 · 178 · 148 · 5%</div></div></div>
+  <div class="color-row"><div class="swatch" style="background:#93A189"></div><div><h4>Salvia Apagada — Apoyo vivo</h4><div class="datos">#93A189 · RGB 147 · 161 · 137 · 5%</div></div></div>
+  <div class="color-row"><div class="swatch" style="background:#B0512C"></div><div><h4>Terracota Gorra — Focal único</h4><div class="datos">#B0512C · RGB 176 · 81 · 44 · 5%</div></div></div>
+
+  <div class="bar" aria-hidden="true"><i style="width:50%;background:#F4EEE1"></i><i style="width:20%;background:#16403B"></i><i style="width:15%;background:#1E2622"></i><i style="width:5%;background:#C8B294"></i><i style="width:5%;background:#93A189"></i><i style="width:5%;background:#B0512C"></i></div>
+  <div class="bar-legend"><span>Crema 50%</span><span>Petróleo 20%</span><span>Tinta 15%</span><span>Beige 5%</span><span>Salvia 5%</span><span>Terracota 5%</span></div>
+
+  <h3>Contrastes WCAG verificados</h3>
+  <table class="tbl">
+    <thead><tr><th>Combinación</th><th>Ratio</th><th>Uso</th></tr></thead>
+    <tbody>
+      <tr><td>Tinta Verdosa / Crema Mañana</td><td class="mono">13.40</td><td><span class="pill">AA</span> Texto principal</td></tr>
+      <tr><td>Petróleo Profundo / Crema Mañana</td><td class="mono">9.92</td><td><span class="pill">AA</span> Titulares y bloques</td></tr>
+      <tr><td>Crema Mañana / Petróleo Profundo</td><td class="mono">9.92</td><td><span class="pill">AA</span> Texto sobre petróleo</td></tr>
+      <tr><td>Petróleo Profundo / Blanco</td><td class="mono">11.47</td><td><span class="pill">AA</span> Encabezados del CV</td></tr>
+      <tr><td>Terracota Gorra / Blanco</td><td class="mono">5.17</td><td><span class="pill">AA</span> Focal y acentos</td></tr>
+      <tr><td>Terracota Gorra / Crema Mañana</td><td class="mono">4.47</td><td><span class="pill">Solo texto grande</span> Nunca texto chico</td></tr>
+      <tr><td>Salvia Apagada como texto</td><td class="mono">2.36 – 2.73</td><td><span class="pill no">Nunca texto</span> Solo fondos y bloques</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Reglas de color</h3>
+  <ul>
+    <li><strong>Un solo punto focal cálido por pieza. Jamás dos.</strong></li>
+    <li>La salvia nunca es fondo dominante ni texto.</li>
+    <li>La tinta es verdosa, <strong>nunca negro solo</strong>.</li>
+    <li><strong>El CV va sobre blanco por regla permanente</strong> — el crema impreso se lee como mancha gris. T1 entra por el petróleo en encabezados y bandas, la tinta verdosa en el texto y un solo toque terracota por página.</li>
+  </ul>
+
+  <h3>Historial — para que nadie reviva lo descartado</h3>
+  <ul>
+    <li><strong>v1 · Teal + amarillo señal</strong> — descartada por Robin: «parece banco o universidad».</li>
+    <li><strong>v2 · Negro + cobalto</strong> — descartada por el prompt adicional de esencia: nació de convenciones de categoría, no de la persona.</li>
+    <li>El desarrollo se rehízo desde la esencia y Robin eligió <strong>T1 entre tres territorios el 19-dic-2026</strong>.</li>
+    <li>Territorio 2 («Gris roto de estudio») y Territorio 3 («Tinta petróleo, un punto focal»): <strong>archivados</strong> como alternativas documentadas, no vigentes.</li>
+  </ul>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <div class="sec-head"><div class="sec-num">06</div><div><h2>Tipografía y fotografía</h2><span class="kicker">Sistema tipográfico y tratamiento de imagen</span></div></div>
+  <table class="tbl">
+    <thead><tr><th>Uso</th><th>Fuente</th><th>Peso / nota</th></tr></thead>
+    <tbody>
+      <tr><td>Titulares</td><td><strong>Libre Franklin</strong></td><td class="mono">800 / 900</td></tr>
+      <tr><td>Texto</td><td><strong>Inter</strong></td><td class="mono">400 / 500 / 600</td></tr>
+      <tr><td>Cifras y micro-datos</td><td><strong>IBM Plex Mono</strong></td><td class="mono">Datos, fichas, bandas</td></tr>
+    </tbody>
+  </table>
+  <p style="font-family:var(--disp);font-weight:900;font-size:30px;color:var(--petroleo);line-height:1.15;margin:6px 0 4px">Robin Calvo — Libre Franklin 900</p>
+  <p class="mono" style="font-size:14px;margin-bottom:18px">1M → 2.5M · 33% → 55% · 2.7 → 4 · 133% — IBM Plex Mono</p>
+  <h3>Tratamiento fotográfico</h3>
+  <ul>
+    <li><strong>Principal, a color:</strong> camisa teal / petróleo sobre fondo gris roto de estudio o crema.</li>
+    <li><strong>Variante editorial en blanco y negro puro</strong> para piezas impresas o donde el color compite.</li>
+    <li>En piezas gráficas el color vive en <strong>un bloque plano T1 junto a la foto</strong>, nunca repartido dentro de ella.</li>
+    <li>Retoque justo y natural: pelo y barba arreglados; sin rejuvenecer y sin que parezca generado con IA.</li>
+    <li>Actitud: directa a cámara, sobria, de operador — <strong>«sé lo que hago», no «mírenme»</strong>.</li>
+  </ul>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <div class="sec-head"><div class="sec-num">07</div><div><h2>Textos oficiales ES / EN</h2><span class="kicker">Cerrados · Listos para copiar, sin editar</span></div></div>
+  <p class="small">Estos textos están cerrados. Se copian tal cual; cualquier cambio se decide y se registra en este expediente (sección 11).</p>
+
+  <div class="copybox"><div class="copybox-head"><span>Titular LinkedIn — EN · Primario</span><button class="copy-btn" data-copy="t1">Copiar</button></div><pre id="t1">Loyalty &amp; Membership Leader | Retail &amp; E-commerce | Membership Ecosystems, CRM &amp; Lifecycle | Mexico City</pre></div>
+  <div class="copybox"><div class="copybox-head"><span>Titular LinkedIn — ES</span><button class="copy-btn" data-copy="t2">Copiar</button></div><pre id="t2">Líder de Loyalty y Membresías | Retail y E-commerce | Ecosistemas de Membresías, CRM y Ciclo de Vida | Ciudad de México</pre></div>
+  <div class="copybox"><div class="copybox-head"><span>Extracto «Acerca de» — EN · Texto íntegro</span><button class="copy-btn" data-copy="t3">Copiar</button></div><pre class="en" id="t3">Loyalty and membership leader in retail and e-commerce. I design programs as business systems: foundations, rules, ecosystems and data in service of frequency, retention and sales. As Product Owner of an e-commerce membership, I scaled the base from 1M to 2.5M members; membership grew from 33% to 55% of e-commerce sales, member frequency rose from 2.7 to 4 purchases a month, and the program contributed 8% of total acquisition. Previously, I led growth for a benefits program —usage from 6% to 16% in 3 months—, scaled an education vertical ×8, from ~500 to ~4,000 monthly sales, and reached 133% of the MinisoLove registration target. Certified in loyalty by Kellogg Executive Education.</pre></div>
+  <div class="copybox"><div class="copybox-head"><span>Subtítulo del CV maestro</span><button class="copy-btn" data-copy="t4">Copiar</button></div><pre id="t4">Loyalty &amp; Membership Leader. Diseño y escalo programas de lealtad y membresías que mueven frecuencia, retención y venta — growing through loyalty and memberships.</pre></div>
+  <div class="copybox"><div class="copybox-head"><span>Posicionamiento cerrado</span><button class="copy-btn" data-copy="t5">Copiar</button></div><pre id="t5">Loyalty &amp; Membership primero: diseño y escalo programas de lealtad y membresías que mueven frecuencia, retención y venta — growing through loyalty and memberships.</pre></div>
+  <div class="copybox"><div class="copybox-head"><span>Promesa cerrada</span><button class="copy-btn" data-copy="t6">Copiar</button></div><pre id="t6">Programas que el cliente usa porque le convienen, y que a la empresa le convienen porque se usan.</pre></div>
+  <div class="copybox"><div class="copybox-head"><span>Ficha de la capa IA — Tarjeta ejecutiva</span><button class="copy-btn" data-copy="t7">Copiar</button></div><pre id="t7">CONSTRUIDO CON IA — Este sistema de marca y sus piezas se construyen con IA como herramienta de trabajo, con dirección y criterio propios. Sin agentes; la IA no segmenta ni predice churn aquí.</pre></div>
+  <p class="copied" id="copyMsg" aria-live="polite"></p>
+
+  <h3>Contacto oficial</h3>
+  <div class="card">
+    <p class="mono" style="font-size:14px;line-height:2;margin:0">
+      robin.calvo@customerhouse.mx<br>
+      <a href="https://www.linkedin.com/in/robin-tristán-calvo-ribera-72861410a">linkedin.com/in/robin-tristán-calvo-ribera-72861410a</a><br>
+      <a href="https://robin.customerhouse.mx">robin.customerhouse.mx</a> · Ciudad de México
+    </p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <div class="sec-head"><div class="sec-num">08</div><div><h2>Cifras oficiales y veracidad</h2><span class="kicker">Fuente única: Hoja maestra de trayectoria · 3-dic-2026</span></div></div>
+  <p>La Hoja maestra <strong>zanja toda discrepancia</strong>. Toda cifra se publica <strong>con su denominador</strong>; sin denominador, no se publica.</p>
+
+  <h3>Membresía de e-commerce — Walmart, Product Owner</h3>
+  <div class="cifra-grid">
+    <div class="cifra"><div class="big">1M → <em>2.5M</em></div><p>Miembros de la base de la membresía.</p></div>
+    <div class="cifra"><div class="big">33% → 55%</div><p>De las ventas de <strong>e-commerce</strong> vía la membresía.</p></div>
+    <div class="cifra"><div class="big">2.7 → 4</div><p>Compras al mes por miembro (frecuencia).</p></div>
+    <div class="cifra"><div class="big">8%</div><p>De la adquisición total del e-commerce.</p></div>
+  </div>
+  <div class="limite"><b>Denominador — ventas totales</b>El 50% corresponde a ventas <strong>totales</strong> y solo puede usarse en narrativa de portafolio nombrando el denominador. Nunca mezclarlo con el 55% de e-commerce.</div>
+
+  <h3>Programa de Beneficios — «Suma Beneficios» de cara al cliente</h3>
+  <div class="cifra"><div class="big">6% → 16%</div><p>Uso de beneficios, de clientes activos, en 3 meses, vía activación SMS.</p></div>
+  <div class="limite"><b>Límite de atribución</b>Robin lideró el <strong>crecimiento</strong> del piloto. El <strong>diseño</strong> del programa <strong>no es suyo</strong> y nunca se presenta como tal.</div>
+
+  <div class="grid2" style="margin-top:16px">
+    <div class="cifra"><div class="big">~500 → ~4,000 <span style="font-size:18px">(×8)</span></div><p><strong>Walmart Educación:</strong> ventas mensuales de programas educativos.</p></div>
+    <div class="cifra"><div class="big"><em>133%</em></div><p><strong>MINISO · MinisoLove:</strong> de la meta de registros. Es la cifra héroe de MINISO.</p></div>
+  </div>
+  <ul style="margin-top:14px">
+    <li>El ticket <strong>+57% NO es cifra héroe</strong>: es efecto de selección.</li>
+    <li>Customer Care fue <strong>rediseñado, no creado</strong>: equipo de 2 a 6 personas, 9× contactos atendidos, en 5 semanas; chatbot ×15 contactos.</li>
+    <li>La idea de MINISO House Creators es <strong>del CMO</strong>, no de Robin.</li>
+    <li><strong>Walmart: octubre 2022 – abril 2026.</strong> Todo material que diga junio 2026 está incorrecto.</li>
+  </ul>
+
+  <h3>Límites por tipo de material</h3>
+  <ul>
+    <li><strong>Materiales públicos de marketing:</strong> prohibidos totales absolutos, montos y audiencias internas de Walmart; solo cifras ya públicas, resultados relativos y celdas cualitativas.</li>
+    <li><strong>CV y portafolio para reclutadores:</strong> ahí sí valen las cifras héroe completas, con denominador.</li>
+  </ul>
+
+  <h3>Huecos declarados — se dicen, no se disimulan</h3>
+  <p><span class="tag">Paid media / performance</span><span class="tag">Partnerships desde cero</span><span class="tag">CRM hands-on</span><span class="tag">Automatización · RFM · LTV por segmento</span></p>
+
+  <h3>IA real y verificable</h3>
+  <div class="grid2">
+    <div class="card"><h4>Sí — verificable</h4><p>Resúmenes, presentaciones, investigación, SQL asistido, y construir su portafolio, sus marcas y sus sitios con IA.</p></div>
+    <div class="card"><h4>No — nunca se afirma</h4><p>Agentes; IA en segmentación, churn o personalización dentro de un empleo.</p></div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <div class="sec-head"><div class="sec-num">09</div><div><h2>Aplicaciones y su estado</h2><span class="kicker">Fase 6 · Aprobadas 19-dic-2026 · Ninguna publicada todavía</span></div></div>
+  <div class="grid2">
+    <div class="card"><h4>LinkedIn</h4><p>Banner <span class="mono">1584 × 396</span> en T1: fondo crema, bloque petróleo con monograma RC, un solo punto terracota. Foto de perfil en dos tratamientos. Titulares EN / ES y About EN listos para pegar (sección 07).</p><p><span class="pill">Aprobada · Sin publicar</span></p></div>
+    <div class="card"><h4>Portafolio — robin.customerhouse.mx</h4><p>Hero en Crema Mañana con el posicionamiento cerrado, foto tratada, CTA «Let's talk» y banda de cifras oficiales en IBM Plex Mono con una sola cifra focal en terracota.</p><p><span class="pill">Aprobada · Sin publicar</span></p></div>
+    <div class="card"><h4>CV maestro</h4><p>Primera página en primera persona sobre blanco. Banda de 4 hitos héroe captables en 3 segundos:</p><p class="mono" style="font-size:14px">1M → 2.5M · 33% → 55% · 2.7 → 4 · 133%</p><p>Cierra con Información adicional (Educación + Habilidades) y QR al pie hacia robin.customerhouse.mx.</p><p><span class="pill">Aprobada · Sin publicar</span></p></div>
+    <div class="card"><h4>Tarjeta ejecutiva</h4><p>Frente en Petróleo Profundo (monograma RC, sin casita) y reverso en crema con tres cifras con denominador, ficha «Construido con IA» en mono y CTA «Let's talk». Pieza distinta de la card de Customer House.</p><p><span class="pill">Aprobada · Sin publicar</span></p></div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <div class="sec-head"><div class="sec-num">10</div><div><h2>Reglas permanentes y «nunca»</h2><span class="kicker">Lo que no se negocia en ninguna pieza</span></div></div>
+  <div class="ns">
+    <div class="ns-box ns-nunca"><h3>Nunca</h3><ul>
+      <li>«Loyalty Marketing» fusionado — si hace falta, «Marketing &amp; Loyalty», palabras separadas</li>
+      <li>«Growth» como titular solo — va subordinado en «growing through loyalty and memberships»</li>
+      <li>Cifras sin denominador</li>
+      <li>Atribuirle el diseño del Programa de Beneficios ni la idea de House Creators</li>
+      <li>Claims de IA no verificables (agentes, segmentación, churn)</li>
+      <li>Negro solo como base · más de un punto focal cálido por pieza</li>
+      <li>Salvia como fondo dominante o texto · terracota en texto chico sobre crema</li>
+      <li>Mezclar esta marca con Customer House: ni casita, ni su paleta, ni tiendas en materiales de reclutadores</li>
+      <li>Vagón en el CV</li>
+      <li>Nombrar en público a PUG, Picnic o Flourish Now Digital hasta que Robin hable con ellos</li>
+    </ul></div>
+    <div class="ns-box ns-siempre"><h3>Siempre</h3><ul>
+      <li>CV en primera persona y fondo blanco</li>
+      <li>Números primero, con dos palabras de contexto</li>
+      <li>En entrevistas: loyalty / membresías y negocio al frente, sin el lado creativo</li>
+      <li>Tono de negocio</li>
+      <li>Todo cambio en la hoja maestra (Word) se aplica el mismo día a su espejo en Notion</li>
+    </ul></div>
+  </div>
+  <h3>Narrativa de salida de Walmart — aprobada</h3>
+  <p>Salió en una <strong>reestructura (abril 2026)</strong>. El periodo independiente es un <strong>laboratorio aplicado (Customer House)</strong> con evidencia pública verificable, sin claims de ingresos ni de clientes no nombrables. <strong>Único cliente nombrable hoy: Atelier 388.</strong></p>
+</section>
+
+<!-- 11 -->
+<section id="s11" style="border-bottom:0">
+  <div class="sec-head"><div class="sec-num">11</div><div><h2>Estado del desarrollo y siguientes pasos</h2><span class="kicker">Desarrollo cerrado · 19 de diciembre de 2026</span></div></div>
+  <ol class="tl">
+    <li><div class="n">1</div><div><b>Fase 1 — Diagnóstico</b><span>Canal real (LinkedIn) y el problema de lectura de «Growth».</span></div></li>
+    <li><div class="n">2</div><div><b>Fase 2 — Arquitectura y estrategia</b><span>Independencia vs. Customer House (D1), idioma (D2) y peso público (D3).</span></div></li>
+    <li><div class="n">3</div><div><b>Fase 3 — Territorios creativos</b><span>Tres territorios explorados.</span></div></li>
+    <li><div class="n">4</div><div><b>Fase 4 — Recomendación</b><span>«El Arquitecto de Loyalty» + capa IA de segundo nivel.</span></div></li>
+    <li><div class="n">5</div><div><b>Fase 5 — Lámina base</b><span>Textos cerrados ES / EN.</span></div></li>
+    <li><div class="n">✓</div><div><b>Perfil de esencia validado</b><span>«Va, soy yo», sin correcciones — 19-dic-2026.</span></div></li>
+    <li><div class="n">T1</div><div><b>Territorios cromáticos y elección de T1</b><span>«Petróleo sobre crema», elegido entre tres territorios.</span></div></li>
+    <li><div class="n">6</div><div><b>Fase 6 — Aplicaciones</b><span>LinkedIn, portafolio, CV maestro y tarjeta ejecutiva — aprobadas, sin publicar.</span></div></li>
+    <li><div class="n">7</div><div><b>Fase 7 — Este expediente</b><span>Fuente única de verdad de la marca.</span></div></li>
+  </ol>
+  <p class="small">Todos los documentos viven en GitHub (<span class="mono">RobinTCalvo/desarrollos-de-marca</span>, carpeta <span class="mono">marca-personal/</span>) con índice en Notion.</p>
+  <h3>Implementación pendiente — en este orden, aún no publicada</h3>
+  <ol class="tl">
+    <li><div class="n">1</div><div><b>LinkedIn</b><span>Titular, About, banner y foto.</span></div></li>
+    <li><div class="n">2</div><div><b>Portafolio robin.customerhouse.mx en T1</b><span>Hero, cifras y foto tratada.</span></div></li>
+    <li><div class="n">3</div><div><b>CV maestro EN + variante ES</b><span>Idénticas en cifras.</span></div></li>
+    <li><div class="n">4</div><div><b>Tarjeta ejecutiva</b><span>Frente petróleo, reverso crema.</span></div></li>
+  </ol>
+  <div class="callout"><span class="mono">Regla de cambio</span><p>La paleta o los textos solo cambian por decisión de Robin registrada en este expediente. Los ajustes de color se hacen por ejes, no reiniciando el sistema.</p></div>
+</section>
+
+<footer>
+  <div class="firma2">Robin Calvo<i>.</i></div>
+  <p>EXPEDIENTE MAESTRO · MARCA PERSONAL · FASE 7 — CIERRE DEL DESARROLLO<br>
+  SISTEMA T1 «PETRÓLEO SOBRE CREMA» · SIN ÍCONO · FIRMA TIPOGRÁFICA Y MONOGRAMA RC<br>
+  CONTACTO — ROBIN.CALVO@CUSTOMERHOUSE.MX · ROBIN.CUSTOMERHOUSE.MX · CIUDAD DE MÉXICO</p>
+</footer>
+
+</main>
+</div>
+</div>
+
+<script>
+document.querySelectorAll('.copy-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var id = btn.getAttribute('data-copy');
+    var el = document.getElementById(id);
+    var text = el ? el.innerText : '';
+    var msg = document.getElementById('copyMsg');
+    function done(){
+      btn.textContent = 'Copiado ✓';
+      if(msg) msg.textContent = 'Texto copiado al portapapeles.';
+      setTimeout(function(){ btn.textContent='Copiar'; if(msg) msg.textContent=''; }, 2200);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ if(msg) msg.textContent='Selecciona el texto y cópialo manualmente.'; }
+      document.body.removeChild(ta);
+    }
+  });
+});
+</script>
+</body>
+</html>

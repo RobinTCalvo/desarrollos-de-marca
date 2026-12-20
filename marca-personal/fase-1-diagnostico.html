@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Diagnóstico — Marca personal Robin Calvo · Fase 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FDFCFA;
+  --paper-2:#F4F1EC;
+  --ink:#1B1F23;
+  --ink-2:#3E454D;
+  --ink-3:#6B737D;
+  --line:#E3DFD6;
+  --line-2:#CFC9BC;
+  --teal:#0E4A4A;
+  --teal-light:#E6EFEF;
+  --teal-mid:#1A6B6B;
+  --amber-bg:#FDF3D7; --amber-ink:#7A5A00; --amber-border:#D9B64A;
+  --fact-bg:#E6EFEF; --fact-ink:#0E4A4A;
+  --founder-bg:#FEF6E0; --founder-ink:#7A5A00;
+  --hyp-bg:#F0EDF7; --hyp-ink:#4B3A7A;
+  --rec-bg:#EAF0FB; --rec-ink:#24447A;
+  --warn-bg:#FDF0EC; --warn-ink:#8C2E1B;
+  --radius:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,sans-serif;font-size:16.5px;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--teal-mid);text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{color:var(--teal)}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px 80px}
+@media(max-width:560px){.wrap{padding:0 18px 64px} body{font-size:16px}}
+
+/* ---------- header ---------- */
+.topbar{border-bottom:1px solid var(--line);padding:18px 0 14px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.topbar .doc-type{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.phase-pill{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#fff;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:999px;line-height:1.3}
+.phase-pill i{width:7px;height:7px;border-radius:50%;background:#7ED3C6;display:block;flex:none}
+header.hero{padding:36px 0 8px}
+h1{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(30px,5.2vw,46px);line-height:1.08;letter-spacing:-.01em;margin:0 0 14px;font-weight:700}
+h1 em{font-style:normal;color:var(--teal)}
+.lede{font-size:18.5px;line-height:1.55;color:var(--ink-2);max-width:68ch;margin:0 0 22px}
+.objective{border:1px solid var(--line-2);background:#fff;border-radius:var(--radius);padding:18px 20px;display:grid;grid-template-columns:150px 1fr;gap:6px 20px}
+@media(max-width:600px){.objective{grid-template-columns:1fr}}
+.objective dt{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);padding-top:3px}
+.objective dd{margin:0;font-size:15.5px}
+.objective dd strong{font-weight:600}
+.meta-line{margin-top:16px;font-size:13.5px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:6px 18px}
+.meta-line b{color:var(--ink-2);font-weight:600}
+
+/* legend */
+.legend{margin:26px 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.legend span.lbl{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-right:2px}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
+
+/* tags */
+.tag{display:inline-flex;align-items:center;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:999px;line-height:1;white-space:nowrap;vertical-align:2px}
+.tag-fact{background:var(--fact-bg);color:var(--fact-ink);border:1px solid #BFD9D9}
+.tag-founder{background:var(--founder-bg);color:var(--founder-ink);border:1px solid var(--amber-border)}
+.tag-hyp{background:var(--hyp-bg);color:var(--hyp-ink);border:1px dashed #A99BD1}
+.tag-rec{background:var(--rec-bg);color:var(--rec-ink);border:1px solid #B9CBEF}
+.tag-warn{background:var(--warn-bg);color:var(--warn-ink);border:1px solid #E8B4A6}
+.src{font-size:12.5px;color:var(--ink-3)}
+.src::before{content:"Fuente: "}
+
+/* TOC */
+.toc{margin:28px 0 10px;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.toc h2{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px;font-weight:500}
+.toc ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;counter-reset:toc}
+@media(max-width:640px){.toc ol{grid-template-columns:1fr}}
+.toc li a{display:flex;gap:10px;align-items:baseline;padding:7px 2px;color:var(--ink);text-decoration:none;font-size:14.5px;border-bottom:1px solid transparent}
+.toc li a:hover{color:var(--teal);border-bottom-color:var(--line-2)}
+.toc li a b{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--teal);font-weight:500;min-width:22px}
+
+/* sections */
+section{padding:44px 0 6px;border-top:1px solid var(--line);margin-top:36px}
+section:first-of-type{border-top:none}
+.sec-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.sec-num{font-family:"IBM Plex Mono",monospace;font-size:13px;color:#fff;background:var(--teal);width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;margin-top:4px}
+h2.sec-title{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(24px,3.6vw,30px);line-height:1.15;margin:0;font-weight:700;letter-spacing:-.01em}
+.sec-kicker{font-size:14px;color:var(--ink-3);margin:4px 0 0}
+h3{font-size:17px;font-weight:600;margin:28px 0 8px;line-height:1.35}
+h3:first-child{margin-top:0}
+p{margin:0 0 14px;color:var(--ink-2)}
+p strong, li strong{color:var(--ink)}
+ul,ol{margin:0 0 16px;padding-left:22px;color:var(--ink-2)}
+li{margin-bottom:7px}
+li::marker{color:var(--teal-mid)}
+.small{font-size:14px}
+.muted{color:var(--ink-3)}
+
+/* exec summary */
+.exec{border:1.5px solid var(--teal);border-radius:12px;background:#fff;padding:6px 22px 10px}
+.exec ul{list-style:none;padding:0;margin:6px 0}
+.exec li{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:28px 1fr;gap:12px;margin:0}
+.exec li:last-child{border-bottom:none}
+.exec li .n{font-family:"Source Serif 4",serif;font-size:20px;font-weight:700;color:var(--teal);line-height:1.2}
+.exec li p{margin:0;font-size:15.5px}
+
+/* callout */
+.callout{border-radius:var(--radius);padding:16px 18px;margin:18px 0;font-size:15px}
+.callout p{margin:0}
+.callout-warn{background:var(--warn-bg);border:1px solid #EBC0B2}
+.callout-teal{background:var(--teal-light);border:1px solid #BFD9D9}
+.callout-amber{background:#FFFBEB;border:1px solid var(--amber-border)}
+.callout .ct{font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.callout-warn .ct{color:var(--warn-ink)} .callout-teal .ct{color:var(--teal)} .callout-amber .ct{color:var(--amber-ink)}
+
+/* tables */
+.tbl-wrap{border:1px solid var(--line-2);border-radius:var(--radius);overflow:hidden;background:#fff;margin:16px 0 20px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.5}
+thead th{background:var(--paper-2);text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:600;padding:11px 14px;border-bottom:1px solid var(--line-2)}
+tbody td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+tbody tr:last-child td{border-bottom:none}
+tbody td strong{color:var(--ink)}
+td.num, th.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.salary td:last-child{font-weight:600;color:var(--ink);white-space:nowrap}
+@media(max-width:680px){
+  .tbl-wrap{border:none;background:transparent;overflow:visible}
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tbody tr{background:#fff;border:1px solid var(--line-2);border-radius:var(--radius);margin-bottom:10px;padding:6px 0}
+  tbody td{border-bottom:1px solid var(--line);padding:10px 14px}
+  tbody td:last-child{border-bottom:none}
+  tbody td::before{content:attr(data-l);display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:3px}
+  td.num{white-space:normal}
+}
+
+/* status chips */
+.st{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;line-height:1.4;white-space:nowrap}
+.st-def{background:#E2F0E6;color:#1E5B2E;border:1px solid #A9D2B4}
+.st-par{background:#FFF3D6;color:#7A5A00;border:1px solid #E3C56B}
+.st-ine{background:#F1F1F1;color:#5A5A5A;border:1px solid #D5D5D5}
+.st-con{background:#FDE8E2;color:#8C2E1B;border:1px solid #E8B4A6}
+
+/* vocab chips */
+.vocab{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.vocab span{background:#fff;border:1px solid var(--line-2);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:500;color:var(--ink)}
+
+/* audit cards */
+.audit-card{border:1px solid var(--line-2);border-radius:12px;background:#fff;padding:20px 22px;margin:16px 0}
+.audit-card h3{margin:0 0 2px;font-size:18px}
+.audit-card .url{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-3);margin-bottom:12px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:680px){.cols2{grid-template-columns:1fr}}
+.cols2 h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px;font-weight:600}
+.cols2 .good h4{color:#1E5B2E}.cols2 .bad h4{color:var(--warn-ink)}
+.cols2 ul{font-size:14.5px;margin:0}
+.quote{font-family:"Source Serif 4",serif;font-size:16.5px;line-height:1.45;color:var(--ink);border-left:3px solid var(--teal);padding:4px 0 4px 14px;margin:12px 0;font-style:italic}
+
+/* FODA */
+.foda{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+@media(max-width:680px){.foda{grid-template-columns:1fr}}
+.foda-cell{border-radius:12px;padding:18px 20px;border:1px solid var(--line-2);background:#fff}
+.foda-cell h3{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:10px}
+.foda-cell h3 .letter{font-family:"Source Serif 4",serif;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;flex:none}
+.f-f{background:#EAF4EC}.f-f .letter{background:#2E7D46}
+.f-d{background:#FDF6E3}.f-d .letter{background:#9A7B12}
+.f-o{background:#EAF0FB}.f-o .letter{background:#2F5AA6}
+.f-a{background:#FDF0EC}.f-a .letter{background:#B23B22}
+.foda-cell ul{font-size:14.5px;margin:0}
+
+/* pattern steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+@media(max-width:760px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:440px){.steps{grid-template-columns:1fr}}
+.step{border:1px solid var(--line-2);border-radius:10px;background:#fff;padding:14px 16px}
+.step .sn{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--teal);letter-spacing:.08em}
+.step p{font-size:14px;margin:6px 0 0}
+.step strong{display:block;font-size:15px;color:var(--ink)}
+
+/* transfer */
+.transfer{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+@media(max-width:680px){.transfer{grid-template-columns:1fr}}
+.tbox{border-radius:10px;padding:16px 18px}
+.tbox h4{margin:0 0 8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.tbox ul{font-size:14.5px;margin:0}
+.t-yes{background:#EAF4EC;border:1px solid #A9D2B4}.t-yes h4{color:#1E5B2E}
+.t-no{background:#FDF0EC;border:1px solid #E8B4A6}.t-no h4{color:var(--warn-ink)}
+
+/* founder list */
+.founder-list{list-style:none;padding:0;margin:0;counter-reset:fl}
+.founder-list li{display:grid;grid-template-columns:36px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);margin:0}
+.founder-list li:last-child{border-bottom:none}
+.founder-list .fn{counter-increment:fl;font-family:"Source Serif 4",serif;font-size:22px;font-weight:700;color:var(--teal);line-height:1.1}
+.founder-list p{margin:0;font-size:15.5px}
+
+/* closing */
+.closing{background:var(--teal);color:#EAF4F4;border-radius:14px;padding:26px 28px;margin:20px 0}
+.closing h3{color:#fff;margin:0 0 8px;font-family:"Source Serif 4",serif;font-size:22px}
+.closing p{color:#CDE3E3;margin:0;font-size:15.5px}
+.closing strong{color:#fff}
+
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:var(--ink-3);line-height:1.6}
+footer p{color:var(--ink-3);font-size:13px}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+@media(max-width:680px){.kpi-row{grid-template-columns:1fr}}
+.kpi{border:1px solid var(--line-2);background:#fff;border-radius:10px;padding:16px 18px}
+.kpi .v{font-family:"Source Serif 4",serif;font-size:28px;font-weight:700;color:var(--teal);line-height:1.1}
+.kpi .l{font-size:13.5px;color:var(--ink-2);margin-top:4px}
+.kpi .s{font-size:12px;color:var(--ink-3);margin-top:2px}
+@media print{body{background:#fff}.toc{display:none}section{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="doc-type">Documento de trabajo · No público · Para el fundador</div>
+    <div class="phase-pill"><i></i> Fase 1 de 6 · Sigue: Arquitectura y estrategia (punto de validación 1)</div>
+  </div>
+
+  <header class="hero">
+    <h1>Marca personal de Robin Calvo — <em>Fase 1 · Investigación y diagnóstico</em></h1>
+    <p class="lede">Qué dice el mercado, cómo evalúan los reclutadores, qué muestran hoy los activos de Robin y qué hay que zanjar antes de diseñar la arquitectura de la marca.</p>
+    <dl class="objective">
+      <dt>Objetivo declarado</dt>
+      <dd><strong>Puesto Senior Manager o superior</strong> en loyalty, membresías, ecosistemas o CRM / lifecycle, en empresa grande (MX / LatAm).</dd>
+      <dt>Empresas de referencia</dt>
+      <dd>Mercado Libre, Uber, Rappi, Walmart, Alsea — no exhaustivas. <span class="tag tag-founder">Dato del fundador</span></dd>
+      <dt>Alcance de esta fase</dt>
+      <dd>Investigación de mercado y benchmarking + auditoría de activos en vivo. Sin diseño de identidad ni aplicaciones todavía.</dd>
+    </dl>
+    <div class="meta-line">
+      <span><b>Fecha de investigación:</b> 19 de diciembre de 2026</span>
+      <span><b>Auditoría de activos:</b> verificada en vivo el 2026-12-19</span>
+      <span><b>Idioma del documento:</b> español</span>
+    </div>
+  </header>
+
+  <div class="legend" aria-label="Leyenda de etiquetas de veracidad">
+    <span class="lbl">Cómo leer las etiquetas</span>
+    <div class="legend-item"><span class="tag tag-fact">Hecho</span> comprobado en fuente citada</div>
+    <div class="legend-item"><span class="tag tag-founder">Dato del fundador</span> aportado en el brief confirmado</div>
+    <div class="legend-item"><span class="tag tag-hyp">Hipótesis</span> interpretación, no hecho</div>
+    <div class="legend-item"><span class="tag tag-rec">Recomendación</span> propuesta para fases siguientes</div>
+  </div>
+
+  <nav class="toc" aria-label="Contenido">
+    <h2>Contenido</h2>
+    <ol>
+      <li><a href="#resumen"><b>01</b> Resumen ejecutivo</a></li>
+      <li><a href="#mercado"><b>02</b> El mercado</a></li>
+      <li><a href="#reclutadores"><b>03</b> Cómo evalúan los reclutadores</a></li>
+      <li><a href="#benchmark"><b>04</b> Benchmarking</a></li>
+      <li><a href="#auditoria"><b>05</b> Auditoría de activos</a></li>
+      <li><a href="#discrepancias"><b>06</b> Discrepancias por zanjar</a></li>
+      <li><a href="#foda"><b>07</b> FODA</a></li>
+      <li><a href="#dimensiones"><b>08</b> Dimensiones de la marca</a></li>
+      <li><a href="#fundador"><b>09</b> Lo que solo puede dar el fundador</a></li>
+      <li><a href="#cierre"><b>10</b> Cierre y señales de seniority</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 RESUMEN -->
+  <section id="resumen">
+    <div class="sec-head"><div class="sec-num">01</div><div><h2 class="sec-title">Resumen ejecutivo</h2><p class="sec-kicker">Las seis conclusiones que condicionan todo lo que sigue.</p></div></div>
+    <div class="exec">
+      <ul>
+        <li><span class="n">1</span><p><strong>El mercado confirma el posicionamiento <em>loyalty-first</em>.</strong> Las vacantes senior reales de loyalty / CRM en empresas grandes piden dueño de ecosistema — CRM, CDP, plataforma de loyalty, journeys y datos de cliente —, que es exactamente la experiencia de Robin. <span class="tag tag-fact">Hecho</span></p></li>
+        <li><span class="n">2</span><p><strong>«Growth» a secas activa la expectativa equivocada.</strong> En la muestra revisada, los puestos titulados Growth tienen como núcleo paid media, CAC y ROAS — justo el hueco declarado de Robin. La excepción visible es Rappi, donde Growth incluye CRM, ciclo de vida y suscripción. <span class="tag tag-fact">Hecho</span></p></li>
+        <li><span class="n">3</span><p><strong>El inglés avanzado es requisito de entrada, no diferenciador.</strong> Aparece como «indispensable», «avanzado» o <em>professional proficiency</em> en prácticamente todas las vacantes senior revisadas. Sin inglés visible, no se entra al filtro. <span class="tag tag-fact">Hecho</span></p></li>
+        <li><span class="n">4</span><p><strong>Los activos ya tienen la evidencia; tienen mal la jerarquía.</strong> El portafolio abre con cifras y casos sólidos, pero cierra como pitch de consultoría del Studio, y la tarjeta digital se lee como «dueño de tiendas». La evidencia dice «ejecutivo senior»; el orden dice «consultor / negocio propio». <span class="tag tag-fact">Hecho</span> <span class="src">auditoría en vivo, §05</span></p></li>
+        <li><span class="n">5</span><p><strong>LinkedIn es el canal que sí produce entrevistas — y es el más desactualizado.</strong> Según el brief del fundador, su perfil aún no refleja la salida de Walmart. Las postulaciones fueron ignoradas; las entrevistas llegaron porque reclutadores lo encontraron ahí. Es la inconsistencia más costosa. <span class="tag tag-founder">Dato del fundador</span></p></li>
+        <li><span class="n">6</span><p><strong>Hay 4 discrepancias de cifras y fechas entre el brief confirmado y lo publicado</strong> (membresía, uso de beneficios, Walmart Educación y fecha de salida de Walmart). Ninguna se corrige en este documento: las zanja el fundador en el punto de validación 1. <span class="tag tag-fact">Hecho</span> <span class="src">tabla en §06</span></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2 MERCADO -->
+  <section id="mercado">
+    <div class="sec-head"><div class="sec-num">02</div><div><h2 class="sec-title">El mercado</h2><p class="sec-kicker">Muestra de vacantes reales revisadas el 2026-12-19, bandas salariales y tamaño del canal.</p></div></div>
+
+    <h3>2.1 · Qué piden las vacantes senior reales</h3>
+    <p>La muestra cubre loyalty puro, CRM / lifecycle y growth en empresas grandes con operación en México y LatAm. El patrón es consistente: 5 a 10+ años, liderazgo de equipos o de iniciativas multiárea, presupuesto y proveedores, y dominio del ecosistema completo — no operación de campañas sueltas.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Vacante / empresa</th><th>Nivel y experiencia</th><th>Temas repetidos</th><th>Inglés</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Vacante"><strong>Loyalty Ecosystem Sr Manager — Aeroméxico</strong> (Aeromexico Rewards)</td><td data-l="Nivel">8–10+ años en producto, transformación digital, plataformas de loyalty o liderazgo; MBA «altamente preferido»</td><td data-l="Temas">Roadmap del ecosistema de loyalty; CRM, CDP, Loyalty Management Systems, eCommerce, APIs, datos de cliente; monetización de partners</td><td data-l="Inglés"><em>Professional proficiency</em></td></tr>
+          <tr><td data-l="Vacante"><strong>Head of Loyalty Ecosystem — Aeroméxico</strong></td><td data-l="Nivel">8–10+ años en estrategia, producto, transformación digital o loyalty</td><td data-l="Temas">Evolución estratégica del programa; tecnología y datos al servicio de crecimiento, partners y engagement</td><td data-l="Inglés"><em>Professional proficiency</em>, escrito y hablado</td></tr>
+          <tr><td data-l="Vacante"><strong>Gerente Sr. Estrategia de Lealtad — Alsea</strong></td><td data-l="Nivel">Mínimo 6 años en CRM y fidelización, preferentemente consumo</td><td data-l="Temas">Estrategia del CRM / Club de Fidelización; frecuencia y consumo; delivery y takeaway; proveedores y presupuesto</td><td data-l="Inglés"><strong>Inglés avanzado</strong> (explícito)</td></tr>
+          <tr><td data-l="Vacante"><strong>Gerente Sr. de Productos, Loyalty / Beneficios — Servicios financieros, CDMX</strong> (Indeed)</td><td data-l="Nivel">5–8+ años en producto / loyalty / CRM; 3+ años liderando equipos o iniciativas multiárea</td><td data-l="Temas">Reglas de acumulación / redención, pricing, gobernanza de beneficios; integración core–CRM–Campaign–Loyalty; Salesforce / Adobe; Agile / SAFe</td><td data-l="Inglés"><strong>Inglés avanzado «indispensable»</strong></td></tr>
+          <tr><td data-l="Vacante"><strong>Senior Manager, Paid Media &amp; Consumer Engagement — Pandora LATAM</strong></td><td data-l="Nivel">8+ años en paid media / marketing digital / engagement en retail o FMCG multinacional</td><td data-l="Temas">Medios pagados + gestión del programa de loyalty regional (adquisición, retención, LTV); CRM y e-commerce; Power BI, Meta / Google Ads, GA4</td><td data-l="Inglés">Puesto regional publicado en inglés</td></tr>
+          <tr><td data-l="Vacante"><strong>Growth Manager — Rappi</strong> (Turbo México)</td><td data-l="Nivel">3+ años en growth, marketing, performance o CRM en e-commerce / retail / marketplaces (Mid-Senior)</td><td data-l="Temas">CRM y ciclo de vida: audiencias, journeys, lealtad y suscripción (Rappi Pro); pricing deseable; liderazgo de equipo</td><td data-l="Inglés"><strong>Inglés avanzado</strong></td></tr>
+          <tr><td data-l="Vacante"><strong>Rider Engagement Manager — Uber México</strong></td><td data-l="Nivel">4+ años en consumer growth, estrategia y operaciones, lifecycle o analítica</td><td data-l="Temas">Roadmap de engagement con presupuesto propio; programas por etapa del ciclo de vida; CRM e in-app; SQL y BI; experimentación</td><td data-l="Inglés">Español e <strong>inglés</strong></td></tr>
+          <tr><td data-l="Vacante"><strong>Especialista de Customer Management y Growth para Marketplace — Mercado Libre</strong></td><td data-l="Nivel">7 años en posiciones similares; ingeniería / ciencias económicas</td><td data-l="Temas">Ciclo de vida de compradores: DAU/MAU, <em>stickiness</em>, frecuencia, nuevos / recuperados / recurrentes; casos de negocio; GenAI para análisis; SQL y MBA deseables</td><td data-l="Inglés">No verificado en el extracto</td></tr>
+          <tr><td data-l="Vacante"><strong>Senior Manager of Lifecycle Marketing</strong> (remoto, vía partner)</td><td data-l="Nivel">7+ años en lifecycle / CRM / retención / growth en SaaS <em>product-led</em></td><td data-l="Temas">Dominio práctico de plataformas: Customer.io, Braze, Iterable, HubSpot</td><td data-l="Inglés"><strong>C2 o equivalente</strong></td></tr>
+          <tr><td data-l="Vacante"><strong>Growth Analyst Sr — Minders</strong> (MarTech; clientes incl. Mercado Libre y Rappi)</td><td data-l="Nivel">5+ años en CRM, lifecycle o growth</td><td data-l="Temas">Estrategia CRM / lifecycle para fintechs; dominio demostrable de Braze; Amplitude como plus</td><td data-l="Inglés">Inglés avanzado</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">Vacantes publicadas en trabajo.org, huntred.com, magneto365.com, Indeed MX, careers.pandoragroup.com, LinkedIn Jobs, kitempleo.com.mx, buscojobs.mx y jobeeta.com — muestra completa y URLs en el informe de investigación de Fase 1.</p>
+
+    <h3>2.2 · El vocabulario dominante: «ecosistema»</h3>
+    <p>Las palabras que se repiten en las descripciones — y por tanto las que filtran los sistemas y los reclutadores — forman un solo campo semántico. En loyalty puro (Aeroméxico) el puesto se define como <strong>dueño del ecosistema y su roadmap</strong>, no como operador de campañas. <span class="tag tag-fact">Hecho</span></p>
+    <div class="vocab" aria-label="Vocabulario dominante de las vacantes">
+      <span>CRM</span><span>CDP</span><span>Plataforma de loyalty</span><span>Journeys</span><span>Datos de cliente</span><span>APIs / integraciones</span><span>Segmentación</span><span>Experimentación</span><span>Lifecycle</span><span>Monetización de partners</span>
+    </div>
+    <p><strong>Plataformas nombradas:</strong> Salesforce, Adobe, Braze, Iterable, Customer.io, HubSpot. <strong>Datos:</strong> SQL, Power BI, Amplitude. En la mayoría el dominio pedido es funcional (trabajar con la plataforma y sus equipos); en lifecycle / SaaS se pide dominio práctico demostrable. <strong>MBA / posgrado:</strong> «altamente preferido» en Aeroméxico y «deseable» en Mercado Libre; en ninguna vacante revisada es requisito excluyente. <span class="tag tag-fact">Hecho</span></p>
+
+    <div class="callout callout-warn">
+      <div class="ct">La trampa de «Growth»</div>
+      <p>En las vacantes con «Growth» en el título orientadas a e-commerce / consumo, el centro de gravedad es <strong>adquisición pagada</strong>: «own our paid media strategy and execution across Meta, TikTok, AppLovin, YouTube, Google» (Senior Growth Manager, marca DTC); «most senior performance marketing leader», dueño de CAC y ROAS (Performance &amp; Growth Senior Manager); presupuestos pagados de seis cifras mensuales (Senior Manager, Growth &amp; Performance). <span class="tag tag-fact">Hecho</span></p>
+      <p style="margin-top:10px"><strong>La excepción: Rappi.</strong> Ahí Growth Manager incluye CRM, ciclo de vida y suscripción (Rappi Pro) — aunque también lista «performance» entre la experiencia aceptada. En Uber y Mercado Libre «growth» también se formula amplio (engagement, retención, <em>stickiness</em>), conviviendo con performance como experiencia esperada.</p>
+      <p style="margin-top:10px"><span class="tag tag-hyp">Hipótesis</span> La palabra «growth» sin calificar activa en quien lee vacantes la expectativa de paid / performance. Por eso la frase permitida del fundador — <em>«growing through loyalty and memberships»</em> — funciona: subordina growth a loyalty en la misma línea.</p>
+    </div>
+
+    <h3>2.3 · Bandas salariales de referencia (México)</h3>
+    <p>Guía Salarial 2026 de Michael Page: rangos mensuales brutos en MXN, sin variable, de su sección Mercadotecnia / Digital (metodología publicada: 4,600+ respuestas de profesionales y empresas). <span class="tag tag-fact">Hecho</span></p>
+    <div class="tbl-wrap">
+      <table class="salary">
+        <thead><tr><th>Posición — Michael Page 2026</th><th>Rango mensual (MXN)</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Posición"><strong>Gerente CRM</strong></td><td data-l="Rango">$70K – $120K</td></tr>
+          <tr><td data-l="Posición"><strong>Gerente de Mercadotecnia Sr.</strong> (marcada «demandada»)</td><td data-l="Rango">$90K – $140K</td></tr>
+          <tr><td data-l="Posición"><strong>Gerente de Growth Marketing</strong> — digital (marcada «demandada»)</td><td data-l="Rango">$140K – $200K</td></tr>
+          <tr><td data-l="Posición"><strong>Gerente Experiencia Cliente</strong></td><td data-l="Rango">$80K – $140K</td></tr>
+          <tr><td data-l="Posición"><strong>Director de Mercadotecnia</strong> (consumo)</td><td data-l="Rango">$140K – $200K</td></tr>
+          <tr><td data-l="Posición"><strong>Director Marketing Digital</strong></td><td data-l="Rango">$140K – $200K</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-amber">
+      <div class="ct">Lectura importante</div>
+      <p><strong>No existe en la guía una línea específica «Loyalty / Memberships».</strong> <span class="tag tag-hyp">Hipótesis</span> La banda de Robin se infiere entre Gerente CRM (piso) y Gerente Sr. / Growth / Dirección (techo) — coherente con que las vacantes de loyalty puro (Aeroméxico) se titulan Sr Manager / Head con requisitos de nivel Director. Los datos de sueldos de Indeed para «CRM specialist» en México llegaron internamente inconsistentes y se descartaron como no verificados.</p>
+    </div>
+
+    <h3>2.4 · El canal: LinkedIn en México</h3>
+    <div class="kpi-row">
+      <div class="kpi"><div class="v">29.0 M</div><div class="l">miembros registrados de LinkedIn en México a finales de 2025</div><div class="s">31.0% de la población adulta · +16.0% interanual · Fuente: DataReportal / Kepios, Digital 2026: Mexico (miembros registrados, no usuarios activos)</div></div>
+      <div class="kpi"><div class="v">72–87%</div><div class="l">de los reclutadores usa LinkedIn para buscar y evaluar candidatos</div><div class="s">Rango según la fuente: 72% en datos de la propia LinkedIn (2025); compilaciones secundarias sitúan el sourcing entre 77% y 87%</div></div>
+      <div class="kpi"><div class="v">~15 seg</div><div class="l">es la primera lectura de un perfil por un reclutador / headhunter</div><div class="s">Fuente: headhunter ejecutiva documentada en §03; otro reclutador describe la misma lectura en 6 segundos</div></div>
+    </div>
+    <p class="small muted">Demanda específica de loyalty en MX: <strong>no verificada</strong> — no se encontró un estudio público que cuantifique vacantes de loyalty / CRM en México. La evidencia disponible es la muestra de vacantes reales de §2.1: empresas grandes publicando roles de loyalty / CRM / lifecycle de forma continua en CDMX durante diciembre de 2026.</p>
+  </section>
+
+  <!-- 3 RECLUTADORES -->
+  <section id="reclutadores">
+    <div class="sec-head"><div class="sec-num">03</div><div><h2 class="sec-title">Cómo evalúan los reclutadores</h2><p class="sec-kicker">Los reclutadores encuentran, no reciben. Así funciona el filtro.</p></div></div>
+
+    <p>Una headhunter de <em>executive search</em> (María Delgado, LinkedIn) afirma que «el 83% de las posiciones C-Level y Dirección no se publican, se detectan mapeando perfiles específicos». <span class="tag tag-hyp">Hipótesis</span> <span class="muted">— cifra de su práctica profesional, no de un estudio citado; su método declarado, en cambio, sí es accionable y coincide con el resto de fuentes.</span></p>
+
+    <h3>El primer filtro: relevancia actual</h3>
+    <p>Antes que trayectoria completa, el filtro pregunta tres cosas: <strong>¿hoy resuelve problemas similares? ¿Opera en un contexto comparable en escala y complejidad? ¿Tiene exposición a decisiones estratégicas?</strong> La mayoría de los candidatos presentados ya ocupa un rol equivalente o inmediatamente inferior. Gran parte del mapeo ocurre vía <strong>conexiones de segundo grado</strong>, y la actividad profesional visible funciona como «señal de mercado». <span class="tag tag-fact">Hecho</span> <span class="src">headhunter ejecutiva, LinkedIn</span></p>
+
+    <h3>La lectura de ~15 segundos</h3>
+    <div class="quote">«LinkedIn se lee en 15 segundos. Un headline genérico elimina opciones.» — Headhunter ejecutiva (LinkedIn)</div>
+    <p>Otro reclutador (Lucas Jiménez, LinkedIn) describe la misma lectura en 6 segundos: titular, empresa actual y dos líneas del resumen. Descartes frecuentes: títulos genéricos, resúmenes que explican lo estudiado y no lo que se hace hoy, y logros «enterrados en bullet points sin contexto de impacto».</p>
+
+    <h3>La fórmula del titular</h3>
+    <div class="callout callout-teal">
+      <div class="ct">Fórmula documentada</div>
+      <p style="font-family:'Source Serif 4',serif;font-size:19px;color:var(--ink)"><strong>Rol &nbsp;|&nbsp; Industria &nbsp;|&nbsp; Expertise clave &nbsp;|&nbsp; Ubicación</strong></p>
+      <p style="margin-top:8px">Ejemplo que funciona según la fuente: «CFO | Fintech &amp; Payments | Serie A-B | Fundraising &amp; Scaling Operations». Ejemplo que no funciona: «Líder apasionado por la innovación». <span class="src">headhunter ejecutiva, LinkedIn</span></p>
+    </div>
+
+    <h3>Números, no responsabilidades</h3>
+    <div class="quote">«Las responsabilidades describen un puesto; los números describen liderazgo.» — Headhunter ejecutiva (LinkedIn)</div>
+    <ul>
+      <li><strong>Mínimo 2–3 logros medibles por rol</strong>, en métricas de negocio (miembros, % de ventas, frecuencia, retención), no de actividad (campañas lanzadas, piezas producidas). <span class="tag tag-fact">Hecho</span></li>
+      <li><strong>El «Acerca de» cuenta la historia, no repite el CV:</strong> historia profesional + propuesta de valor + momento actual. En cargos ejecutivos, «el qué hice importa, pero el para qué, el cómo y con qué impacto pesan muchísimo» (Carolina, headhunter, LinkedIn Pulse). <span class="tag tag-fact">Hecho</span></li>
+      <li><strong>Completitud y palabras clave exactas:</strong> reclutadores y sistemas filtran por cargos, tecnologías y alcance con lenguaje preciso; los perfiles con secciones vacías pierden prioridad, y la ambigüedad sobre ubicación / disponibilidad lleva al descarte (ExecTech Labs). <span class="tag tag-fact">Hecho</span></li>
+      <li><strong>En senior, LinkedIn pesa más que el CV en el descubrimiento</strong> — la fase de búsqueda filtra por ubicación, sector, empresas anteriores y red; el CV decide después, con logros concretos, en una revisión de 6–8 minutos (Launchmind / Hirective, fuente secundaria comercial). <span class="tag tag-fact">Hecho</span></li>
+      <li><strong>Las recomendaciones pesan más en perfiles senior</strong> que en otros niveles — y deben venir de pares y jefes, no de clientes. <span class="tag tag-fact">Hecho</span></li>
+    </ul>
+
+    <h3>La señal que separa senior de ejecutor: delimitar el rol propio</h3>
+    <p>En los casos de portafolio (§04), la delimitación explícita de <strong>«qué poseía yo vs. el equipo vs. la empresa»</strong> aparece como señal de seniority en sí misma. Quien describe la plataforma o el ecosistema que construyó — y el modelo operativo para sostenerlo — se lee Head / Director; quien describe campañas se lee gerente ejecutor. <span class="tag tag-fact">Hecho</span> <span class="src">casos de §04 del informe</span></p>
+  </section>
+
+  <!-- 4 BENCHMARK -->
+  <section id="benchmark">
+    <div class="sec-head"><div class="sec-num">04</div><div><h2 class="sec-title">Benchmarking</h2><p class="sec-kicker">Qué se transfiere, qué no, y el patrón que comparten los casos senior de loyalty.</p></div></div>
+
+    <h3>4.1 · Corey Haines (corey.co) — el referente del fundador</h3>
+    <p><span class="tag tag-fact">Hecho</span> Su página se titula con tres roles — «Marketer, Builder, Writer» — y abre con una <strong>creencia declarada</strong>, no con una lista de servicios: <em>«Marketing something you built to solve a real problem is a service to the world»</em>. Su «About» organiza la identidad como <strong>inventario de prueba</strong>: qué hace (agencia Conversion Factory para B2B SaaS; newsletter SwipeFiles con 30,000+ suscriptores), qué ha construido (decenas de productos, una línea cada uno), qué cree y cómo contactarlo. La prueba de trabajo es visible en la propia portada (suscriptores, pageviews, contribuciones), sin pedir un CV.</p>
+    <div class="transfer">
+      <div class="tbox t-yes">
+        <h4>✓ Se transfiere — la arquitectura</h4>
+        <ul>
+          <li><strong>Un solo hub</strong> que recibe al visitante y ordena todo el trabajo en un lugar.</li>
+          <li><strong>Una creencia declarada</strong> al frente, en vez de una lista de servicios.</li>
+          <li><strong>Inventario de prueba</strong> ordenado y escaneable.</li>
+          <li><strong>Rutas de contacto jerarquizadas:</strong> él usa tres («Three ways to work with me»: llamada pagada de 1 h, su agencia, mensaje directo) — cada ruta filtra un tipo de visitante sin mezclarlos.</li>
+          <li><strong>La sobriedad:</strong> texto primero, sin adornos.</li>
+        </ul>
+      </div>
+      <div class="tbox t-no">
+        <h4>✕ No se transfiere — el modelo</h4>
+        <ul>
+          <li>Haines <strong>convierte clientes</strong> (fundadores que compran consultoría y productos). Su hub está optimizado para vender.</li>
+          <li>Robin necesita lo contrario: <strong>pasar el filtro ejecutivo de 15 segundos</strong> de un reclutador corporativo.</li>
+          <li>Por tanto, el hub de Robin debe abrir con la lectura ejecutiva (rol, escala, resultados) y <strong>relegar la consultoría a un segundo nivel</strong>, no encabezarla.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="src">corey.co, corey.co/about y corey.co/ai-marketing-consultant, consultados el 2026-12-19; análisis de terceros en the-seo-autopilot.com.</p>
+
+    <h3>4.2 · El patrón de los casos de loyalty senior</h3>
+    <p>Cinco casos revisados en el informe (Target — «Rebuilding Loyalty as an Enterprise Growth Platform», T. Shah-Brandenburg; lanzamiento de programa enterprise, Brittany Price; ecosistema de membresías premium, Lawrence Ngo / AnyRoad; caso insignia de consultoría, Richard Schenker en The Wise Marketer; programa NRMA con resultado pausado, Glenn Veugen / Conzept) comparten la misma estructura en cuatro pasos:</p>
+    <div class="steps">
+      <div class="step"><span class="sn">PASO 1</span><strong>Problema con cifra</strong><p>El caso abre con el problema de negocio cuantificado o con una banda de métricas — nunca con la biografía.</p></div>
+      <div class="step"><span class="sn">PASO 2</span><strong>Rol propio delimitado</strong><p>«I owned / Team owned / Company delivered»: qué poseía él, qué el equipo, qué la empresa.</p></div>
+      <div class="step"><span class="sn">PASO 3</span><strong>Sistema construido</strong><p>La plataforma, el ecosistema y su modelo operativo — no la lista de campañas.</p></div>
+      <div class="step"><span class="sn">PASO 4</span><strong>Métricas de negocio</strong><p>Frecuencia, penetración, renovación, ventas, margen. Las métricas de actividad no aparecen como logro.</p></div>
+    </div>
+    <ul>
+      <li><strong>Confidencialidad explícita:</strong> el caso de Brittany Price incluye nota («client identifiers and proprietary creative have been omitted… presented through strategy, process and my role») y aun así reporta resultado duro: <em>«increased rated play by 52% following launch, exceeding the forecasted 40%»</em>. <span class="tag tag-fact">Hecho</span></li>
+      <li><strong>Loyalty como activo financiero:</strong> en el caso de Schenker, la base de datos de loyalty fue citada como una de las razones de la adquisición de la cadena por $12.4B CAD en 2013. <span class="tag tag-fact">Hecho</span> <span class="src">The Wise Marketer</span></li>
+      <li><strong>Un caso sin resultado final también puede leerse senior</strong> si el juicio demostrado es el producto: el caso NRMA declara que el lanzamiento fue pausado por el CEO y que «no retention or NPS impact data exists yet», y convierte eso en la demostración. <span class="tag tag-hyp">Hipótesis</span></li>
+      <li><strong>Identidad visual sobria:</strong> tipografía y texto dominan; el color es acento único. <span class="tag tag-hyp">Hipótesis</span> El estilo actual del portafolio de Robin (foto B/N + un elemento plano de color sobre fondo crema) está alineado con el código del segmento: no requiere reinversión, solo sistema.</li>
+    </ul>
+    <p class="small muted"><strong>Presencia LinkedIn de líderes del segmento: no verificada en esta fase.</strong> No se localizaron perfiles públicos indexados de líderes MX/LatAm de loyalty con contenido abierto suficiente para un análisis perfil por perfil (LinkedIn limita la indexación). Lo verificable es el mecanismo: la autoridad del gremio se construye en canales propios del sector (The Wise Marketer; consultoras MarTech en LatAm que publican con nombre y apellido). <span class="tag tag-hyp">Hipótesis</span> Para Robin, la vía equivalente en MX sería contenido propio en LinkedIn + medios del sector retail / loyalty, no depender de que el perfil «hable solo».</p>
+  </section>
+
+  <!-- 5 AUDITORIA -->
+  <section id="auditoria">
+    <div class="sec-head"><div class="sec-num">05</div><div><h2 class="sec-title">Auditoría de activos</h2><p class="sec-kicker">Verificado en vivo el 2026-12-19. Ningún activo se asume digno de conservarse: se audita.</p></div></div>
+
+    <div class="audit-card">
+      <h3>Portafolio web</h3>
+      <div class="url">robin.customerhouse.mx</div>
+      <div class="cols2">
+        <div class="good"><h4>Fortalezas</h4>
+          <ul>
+            <li>Abre con <strong>cifras héroe</strong> — la evidencia está al frente.</li>
+            <li><strong>5 casos</strong> con resumen ejecutivo.</li>
+            <li>Sección <strong>«Cómo trabajo»</strong> con método propio articulado.</li>
+            <li><strong>Trayectoria clara</strong> y legible.</li>
+          </ul>
+        </div>
+        <div class="bad"><h4>Problemas</h4>
+          <ul>
+            <li><strong>(a) Cierra como pitch de consultoría</strong> — compite directamente con el objetivo de empleo.</li>
+            <li><strong>(b) El subtítulo ordena «Growth, loyalty y membresías»</strong> — growth primero, contra la regla <em>loyalty-first</em>.</li>
+            <li><strong>(c) «Fundador de Customer House» aparece en el hero</strong>, antes que la escala corporativa.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="quote">«Este portafolio es el respaldo del Studio… ¿Quieres resultados así en tu negocio? Hablemos» — cierre actual del portafolio, citado en la auditoría en vivo.</div>
+      <p class="small">El problema no es de evidencia sino de <strong>jerarquía y de lector</strong>: el portafolio está escrito para un cliente potencial de consultoría, y el objetivo prioritario es un reclutador senior. <span class="tag tag-rec">Recomendación</span> Resolver en la Fase 2 (arquitectura), no con retoques sueltos.</p>
+    </div>
+
+    <div class="audit-card">
+      <h3>Tarjeta digital para reclutadores</h3>
+      <div class="url">card.customerhouse.mx</div>
+      <p>Hoy muestra el <strong>universo de tiendas</strong>: 6 marcas, 78 piezas vendidas y 8 sitios. <span class="tag tag-fact">Hecho</span> <span class="src">auditoría en vivo, 2026-12-19</span></p>
+      <div class="callout callout-warn" style="margin-bottom:0">
+        <div class="ct">El riesgo central</div>
+        <p>Para un reclutador senior, esa tarjeta se lee <strong>«dueño de negocio»</strong>, no «ejecutivo de corporativo grande». Es el riesgo central que debe resolver la arquitectura de marca — modelos A / B / C comparados contra el objetivo de empleo — en la fase siguiente.</p>
+      </div>
+    </div>
+
+    <div class="audit-card">
+      <h3>LinkedIn</h3>
+      <div class="url">linkedin.com/in/robin-tristán-calvo-ribera-72861410a</div>
+      <p>Según el brief del fundador, el perfil <strong>aún no refleja su salida de Walmart (junio 2026)</strong>. <span class="tag tag-founder">Dato del fundador</span></p>
+      <p>Es el canal del que sí le llegan las entrevistas — tras casi 6 meses de búsqueda, casi ninguna vino de postular; surgieron porque reclutadores lo encontraron por su perfil. <span class="tag tag-founder">Dato del fundador</span> Por eso esta es <strong>la inconsistencia más costosa</strong> de todos los activos: el canal que funciona es el que está desactualizado.</p>
+      <p class="small muted">Nota: en dos procesos de loyalty que no avanzaron, el fundador sospecha que lo percibieron junior. <span class="tag tag-hyp">Hipótesis del fundador</span> — no confirmada; el diagnóstico la trata como riesgo a diseñar contra, no como hecho.</p>
+    </div>
+
+    <div class="audit-card">
+      <h3>CV maestro y variantes</h3>
+      <div class="url">Variantes: loyalty · partnerships y ecosistemas · digital · CRM y ciclo de vida · marketing y brand</div>
+      <p>Existen. <span class="tag tag-founder">Dato del fundador</span> Su alineación con el posicionamiento <em>loyalty-first</em> <strong>no se evalúa en esta fase</strong>: corresponde a la fase de aplicaciones, una vez aprobada la arquitectura. Lo que sí queda fijado desde ahora es la condición: portafolio, CV, LinkedIn y tarjeta deben decir siempre lo mismo, en el mismo orden. <span class="tag tag-rec">Recomendación</span></p>
+    </div>
+  </section>
+
+  <!-- 6 DISCREPANCIAS -->
+  <section id="discrepancias">
+    <div class="sec-head"><div class="sec-num">06</div><div><h2 class="sec-title">Discrepancias por zanjar</h2><p class="sec-kicker">Brief confirmado vs. publicado. Se listan, no se corrigen por cuenta propia.</p></div></div>
+    <p>Cuatro cifras y fechas difieren entre lo que el fundador confirmó en su brief y lo que hoy está publicado (portafolio en vivo) o registrado previamente. Mientras no se zanje, <strong>ningún material nuevo debe usar ninguna de las dos versiones</strong>: un reclutador que cruza portafolio, CV y LinkedIn en minutos detecta la inconsistencia antes que el logro.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Dato</th><th>Brief confirmado del fundador</th><th>Publicado / registro previo</th><th>Brecha</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Dato"><strong>Membresía en e-commerce</strong> (Walmart Pass) — participación en ventas</td><td data-l="Brief">33% → <strong>50%</strong> de las ventas</td><td data-l="Publicado">33% → <strong>55%</strong> (portafolio)</td><td data-l="Brecha">5 puntos porcentuales</td></tr>
+          <tr><td data-l="Dato"><strong>Uso de beneficios</strong> (Programa de Beneficios) — clientes activos que usaron un beneficio</td><td data-l="Brief">6% → 16% <strong>«en menos de un año»</strong></td><td data-l="Publicado">6% → 16% <strong>«en 3 meses»</strong> (portafolio)</td><td data-l="Brecha">El plazo, no la cifra</td></tr>
+          <tr><td data-l="Dato"><strong>Walmart Educación</strong> — ventas mensuales de programas educativos</td><td data-l="Brief">~800 → ~4,000 al mes <strong>(≈ ×5)</strong></td><td data-l="Publicado"><strong>«×8»</strong> (portafolio)</td><td data-l="Brecha">×5 vs. ×8</td></tr>
+          <tr><td data-l="Dato"><strong>Salida de Walmart</strong></td><td data-l="Brief"><strong>Junio 2026</strong></td><td data-l="Publicado"><strong>Abril 2026</strong> (registro previo)</td><td data-l="Brecha">2 meses — afecta el relato del periodo posterior</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-amber">
+      <div class="ct">Decisión requerida</div>
+      <p>Las cuatro las zanja <strong>solo el fundador</strong>, con la cifra o fecha que pueda sostener en entrevista. Hasta entonces quedan marcadas como <span class="tag tag-warn">Por validar</span> en todos los materiales derivados de esta fase.</p>
+    </div>
+  </section>
+
+  <!-- 7 FODA -->
+  <section id="foda">
+    <div class="sec-head"><div class="sec-num">07</div><div><h2 class="sec-title">FODA</h2><p class="sec-kicker">Situación actual de la marca personal frente al objetivo de empleo senior.</p></div></div>
+    <div class="foda">
+      <div class="foda-cell f-f">
+        <h3><span class="letter">F</span> Fortalezas <span class="muted" style="font-weight:400;font-size:12.5px">interno · propio</span></h3>
+        <ul>
+          <li><strong>Especialidad escasa y profunda</strong> (loyalty / membresías) con escala probada: miembros de <strong>1M → 2.5M</strong> y programa de beneficios de <strong>~72M de alcance</strong>. <span class="tag tag-founder">Dato del fundador</span></li>
+          <li><strong>Certificación Kellogg</strong> Executive Education (Northwestern) en lealtad + curso Growth Rockstar (8 semanas).</li>
+          <li><strong>Método propio articulado</strong> — sección «Cómo trabajo» ya construida.</li>
+          <li><strong>Portafolio con casos ya construido</strong>: no se parte de cero.</li>
+          <li>Cita de gremio existente: InformaBTL lo nombró <strong>Jefe de Loyalty de MINISO México</strong> (feb 2022, «Crushmarks: marcas que enamoran»). <span class="tag tag-founder">Dato del fundador</span></li>
+        </ul>
+      </div>
+      <div class="foda-cell f-d">
+        <h3><span class="letter">D</span> Debilidades <span class="muted" style="font-weight:400;font-size:12.5px">interno · propio</span></h3>
+        <ul>
+          <li><strong>Huecos declarados:</strong> paid media / performance (solo retail media interno), cerrar partnerships desde cero, y operar hands-on una plataforma de CRM.</li>
+          <li><strong>LinkedIn desactualizado</strong> — no refleja la salida de Walmart.</li>
+          <li><strong>Jerarquía de activos orientada a consultoría</strong>, no al objetivo de empleo.</li>
+          <li>Uso de IA real pero acotado (resúmenes, presentaciones, investigación, SQL asistido, su propio portafolio): no ha construido agentes ni aplicado IA a segmentación, churn o personalización en un empleo — no debe presentarse como más de lo que es.</li>
+        </ul>
+      </div>
+      <div class="foda-cell f-o">
+        <h3><span class="letter">O</span> Oportunidades <span class="muted" style="font-weight:400;font-size:12.5px">externo · mercado</span></h3>
+        <ul>
+          <li>El <strong>vocabulario de las vacantes</strong> (ecosistema, CDP, journeys, datos de cliente) <strong>coincide con su experiencia real</strong> — no hay que inventar posicionamiento, hay que nombrarlo igual que el mercado.</li>
+          <li>Las entrevistas <strong>ya le llegan por LinkedIn</strong>: es un canal probado y optimizable, no una apuesta.</li>
+          <li><strong>Poca competencia con portafolio de casos</strong> en su especialidad en MX/LatAm — la mayoría de perfiles senior no publica casos con esta estructura.</li>
+          <li>Vacantes de loyalty puro se titulan <strong>Sr Manager / Head</strong> en empresas grandes (Aeroméxico, Alsea, servicios financieros): el nivel objetivo existe y se publica.</li>
+        </ul>
+      </div>
+      <div class="foda-cell f-a">
+        <h3><span class="letter">A</span> Amenazas <span class="muted" style="font-weight:400;font-size:12.5px">externo · mercado</span></h3>
+        <ul>
+          <li>Lectura <strong>«junior»</strong> o <strong>«freelancer / dueño de negocio pequeño»</strong> si Customer House y las tiendas encabezan el relato.</li>
+          <li>Vacantes de <strong>«Growth» que filtran por paid media</strong> — postular ahí es competir en el hueco declarado.</li>
+          <li><strong>Tiempo fuera de corporativo que crece:</strong> cada mes sin jerarquía clara refuerza la lectura equivocada.</li>
+          <li>Titular genérico, experiencia como lista de tareas y perfil sin actividad: los tres errores documentados que más degradan perfiles senior (§03).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 DIMENSIONES -->
+  <section id="dimensiones">
+    <div class="sec-head"><div class="sec-num">08</div><div><h2 class="sec-title">Dimensiones de la marca</h2><p class="sec-kicker">Estado de cada dimensión al cierre de la Fase 1.</p></div></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Dimensión</th><th>Estado</th><th>Lectura</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Dimensión"><strong>Negocio</strong></td><td data-l="Estado"><span class="st st-par">Parcial</span></td><td data-l="Lectura">Objetivo claro (empleo senior); modelo de coexistencia con la consultoría sin definir — es la decisión del punto de validación 1.</td></tr>
+          <tr><td data-l="Dimensión"><strong>Estrategia</strong></td><td data-l="Estado"><span class="st st-par">Parcial</span></td><td data-l="Lectura">Posicionamiento <em>loyalty-first</em> definido por el fundador; propuesta, promesa y públicos se desarrollan en la Fase 2.</td></tr>
+          <tr><td data-l="Dimensión"><strong>Mercado</strong></td><td data-l="Estado"><span class="st st-def">Definida</span></td><td data-l="Lectura">Definida tras esta fase: vacantes, vocabulario, bandas salariales y mecanismo de reclutamiento documentados con fuentes (§02–§03).</td></tr>
+          <tr><td data-l="Dimensión"><strong>Públicos</strong></td><td data-l="Estado"><span class="st st-par">Parcial</span></td><td data-l="Lectura">Identificados (reclutador interno, headhunter, VP / director contratante, colegas que recomiendan); personas por desarrollar.</td></tr>
+          <tr><td data-l="Dimensión"><strong>Propuesta de valor</strong></td><td data-l="Estado"><span class="st st-par">Parcial</span></td><td data-l="Lectura">Existe en el portafolio, pero mezclada con la propuesta del Studio — hay que separarla.</td></tr>
+          <tr><td data-l="Dimensión"><strong>Personalidad</strong></td><td data-l="Estado"><span class="st st-par">Parcial</span></td><td data-l="Lectura">Tono de negocio y growth, sin dramatizar; atributos y arquetipos se formalizan en la fase de identidad verbal.</td></tr>
+          <tr><td data-l="Dimensión"><strong>Comunicación</strong></td><td data-l="Estado"><span class="st st-con">Contradictoria</span></td><td data-l="Lectura">Portafolio = consultoría vs. objetivo = empleo. Es la contradicción central del diagnóstico.</td></tr>
+          <tr><td data-l="Dimensión"><strong>Identidad visual</strong></td><td data-l="Estado"><span class="st st-par">Parcial</span></td><td data-l="Lectura">Estilo editorial actual y teal oscuro preferido por auditar en los territorios creativos (Fase 3). El ícono de Customer House no se modifica.</td></tr>
+          <tr><td data-l="Dimensión"><strong>Identidad verbal</strong></td><td data-l="Estado"><span class="st st-par">Parcial</span></td><td data-l="Lectura">Reglas claras ya fijadas: <em>loyalty-first</em>; prohibido «Loyalty Marketing» como término fusionado (si hace falta, «Marketing &amp; Loyalty»); frase permitida «growing through loyalty and memberships».</td></tr>
+          <tr><td data-l="Dimensión"><strong>Experiencia</strong></td><td data-l="Estado"><span class="st st-par">Parcial</span></td><td data-l="Lectura">Recorrido del reclutador (descubrimiento → consideración → contacto → entrevista → decisión) por mapear en detalle.</td></tr>
+          <tr><td data-l="Dimensión"><strong>Canales</strong></td><td data-l="Estado"><span class="st st-par">Parcial</span></td><td data-l="Lectura">LinkedIn, portafolio, CV y tarjeta existen, sin jerarquía definida entre ellos.</td></tr>
+          <tr><td data-l="Dimensión"><strong>Operación</strong></td><td data-l="Estado"><span class="st st-def">Definida</span></td><td data-l="Lectura">Presupuesto mínimo, herramientas gratuitas o de bajo costo, mantenimiento desde el celular y solo con ayuda de IA.</td></tr>
+          <tr><td data-l="Dimensión"><strong>Medición</strong></td><td data-l="Estado"><span class="st st-ine">Inexistente</span></td><td data-l="Lectura">Sin indicadores semanales aún (vistas de perfil, apariciones en búsqueda, mensajes de reclutadores, entrevistas por semana y fuente).</td></tr>
+          <tr><td data-l="Dimensión"><strong>Gobernanza</strong></td><td data-l="Estado"><span class="st st-ine">Inexistente</span></td><td data-l="Lectura">El expediente maestro — única fuente de verdad — se crea al final del proyecto; hoy no existe.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Escala usada: <span class="st st-def">Definida</span> <span class="st st-par">Parcial</span> <span class="st st-ine">Inexistente</span> <span class="st st-con">Contradictoria</span> <span class="st st-par">Por validar</span> — esta última aplica a las 4 discrepancias de §06.</p>
+  </section>
+
+  <!-- 9 FUNDADOR -->
+  <section id="fundador">
+    <div class="sec-head"><div class="sec-num">09</div><div><h2 class="sec-title">Lo que solo puede dar el fundador</h2><p class="sec-kicker">Nada de esto se investiga ni se decide por él. Sin esto, las fases siguientes avanzan con hipótesis explícitas.</p></div></div>
+    <ol class="founder-list">
+      <li><span class="fn">1</span><p><strong>Zanjar las 4 discrepancias de §06</strong> — membresía 50% vs. 55%, beneficios «menos de un año» vs. «3 meses», Educación ×5 vs. ×8, y salida de Walmart junio vs. abril 2026. Con la versión que pueda sostener en entrevista.</p></li>
+      <li><span class="fn">2</span><p><strong>Testimonios disponibles y sus permisos</strong> — quiénes pueden recomendarlo, en qué canal, y si la cita de InformaBTL (2022) se puede enlazar como validación de gremio.</p></li>
+      <li><span class="fn">3</span><p><strong>Fechas exactas para LinkedIn</strong> — inicio y fin de cada rol (MINISO, los tres roles de Walmart, Customer House), para que el perfil actualizado sea defendible fecha por fecha.</p></li>
+      <li><span class="fn">4</span><p><strong>Decidir en el punto de validación 1 el modelo Robin ↔ Customer House</strong> (A: Robin es la marca principal y Customer House respalda · B: independientes, con códigos propios · C: Customer House es la principal y Robin vive dentro). La Fase 2 llega con recomendación justificada; la confirmación es suya.</p></li>
+      <li><span class="fn">5</span><p><strong>La política de idioma</strong> de los materiales públicos (bilingüe ES/EN) — sus entrevistas y CVs han sido en ambos idiomas; queda como decisión pendiente.</p></li>
+      <li><span class="fn">6</span><p><strong>El peso público de consultoría, IA y contenido</strong> frente al objetivo de empleo — cuánto espacio ocupan en el relato sin diluir el mensaje principal ni confundir a un reclutador senior.</p></li>
+      <li><span class="fn">7</span><p><strong>Cómo se cuenta el periodo posterior a la salida de Walmart</strong> — la narrativa honesta del trabajo independiente y el papel de Customer House en él.</p></li>
+    </ol>
+  </section>
+
+  <!-- 10 CIERRE -->
+  <section id="cierre">
+    <div class="sec-head"><div class="sec-num">10</div><div><h2 class="sec-title">Cierre</h2><p class="sec-kicker">A dónde va esto y la lista accionable que deja la Fase 1.</p></div></div>
+
+    <div class="closing">
+      <h3>Siguiente fase: Arquitectura y estrategia</h3>
+      <p>Modelos <strong>A / B / C</strong> de la relación Robin ↔ Customer House, comparados contra el objetivo de empleo senior — cómo los lee un reclutador que no conoce Customer House, el riesgo de parecer «dueño de un negocio» y la utilidad de la empresa para justificar el periodo reciente — junto con propuesta de valor, posicionamiento, promesa, diferenciadores y públicos. <strong>Termina en el punto de validación 1</strong>: sin su confirmación no se desarrollan aplicaciones.</p>
+    </div>
+
+    <h3>Señales de seniority — lista accionable</h3>
+    <p>Resumen de la tabla de señales del informe de investigación (16 señales en el original), reducida a las 10 de mayor impacto inmediato. Cada fila dice dónde aplica y qué hacer.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Señal</th><th>Dónde</th><th>Qué hacer</th></tr></thead>
+        <tbody>
+          <tr><td data-l="#" class="num"><strong>1</strong></td><td data-l="Señal"><strong>Titular con fórmula</strong></td><td data-l="Dónde">LinkedIn</td><td data-l="Qué hacer">Rol | Industria | Expertise clave | Ubicación. Nada de adjetivos aspiracionales («apasionado», «innovador»).</td></tr>
+          <tr><td data-l="#" class="num"><strong>2</strong></td><td data-l="Señal"><strong>Impacto cuantificado por rol</strong></td><td data-l="Dónde">LinkedIn, CV, portafolio</td><td data-l="Qué hacer">Mínimo 2–3 logros medibles por posición, en métricas de negocio (miembros, % de ventas, frecuencia, retención) — no de actividad.</td></tr>
+          <tr><td data-l="#" class="num"><strong>3</strong></td><td data-l="Señal"><strong>Relevancia actual primero</strong></td><td data-l="Dónde">LinkedIn, CV</td><td data-l="Qué hacer">El primer renglón visible responde qué problema resuelve hoy y a qué escala; el título refleja el alcance real, sin inflar ni subestimar.</td></tr>
+          <tr><td data-l="#" class="num"><strong>4</strong></td><td data-l="Señal"><strong>Palabras clave del ecosistema</strong></td><td data-l="Dónde">LinkedIn, CV</td><td data-l="Qué hacer">Loyalty, Memberships, CRM, CDP, Lifecycle, Customer Data, Journeys, Experimentation, SQL — y plataformas (Braze / Salesforce) solo donde sean verdad en su práctica.</td></tr>
+          <tr><td data-l="#" class="num"><strong>5</strong></td><td data-l="Señal"><strong>Inglés visible</strong></td><td data-l="Dónde">LinkedIn</td><td data-l="Qué hacer">Sección del perfil en inglés / titular bilingüe: el inglés avanzado es requisito «indispensable» en las vacantes objetivo.</td></tr>
+          <tr><td data-l="#" class="num"><strong>6</strong></td><td data-l="Señal"><strong>Rol propio delimitado</strong></td><td data-l="Dónde">Portafolio, entrevistas</td><td data-l="Qué hacer">En cada caso: «qué poseía yo / qué poseía el equipo / qué entregó la empresa».</td></tr>
+          <tr><td data-l="#" class="num"><strong>7</strong></td><td data-l="Señal"><strong>Sistema, no campañas</strong></td><td data-l="Dónde">Portafolio, CV</td><td data-l="Qué hacer">Narrar la plataforma / ecosistema y su modelo operativo (gobernanza, roadmap, equipos multiárea), no la lista de campañas.</td></tr>
+          <tr><td data-l="#" class="num"><strong>8</strong></td><td data-l="Señal"><strong>«Acerca de» como historia</strong></td><td data-l="Dónde">LinkedIn</td><td data-l="Qué hacer">Historia profesional + propuesta de valor + momento actual. Prohibido copiar el CV.</td></tr>
+          <tr><td data-l="#" class="num"><strong>9</strong></td><td data-l="Señal"><strong>Actividad reciente visible</strong></td><td data-l="Dónde">LinkedIn</td><td data-l="Qué hacer">Publicar / interactuar al menos semanalmente sobre el tema núcleo (loyalty / membresías). El perfil sin actividad «parece abandonado».</td></tr>
+          <tr><td data-l="#" class="num"><strong>10</strong></td><td data-l="Señal"><strong>Un hub que cuida al visitante + consistencia</strong></td><td data-l="Dónde">Portafolio y todos los canales</td><td data-l="Qué hacer">Una página que ordena casos, prueba y rutas de contacto por tipo de lector (reclutador primero; consultoría en segundo nivel). LinkedIn, CV, portafolio y tarjeta cuentan la misma historia, en el mismo orden — incluido «growth» siempre calificado, nunca a secas.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">Headhunter ejecutiva y reclutadores en LinkedIn; vacantes de §02; casos de Corey Haines, L. Ngo, Target y B. Price; B2BPro y Launchmind / Hirective — tabla completa de 16 señales en el informe de investigación de Fase 1.</p>
+  </section>
+
+  <footer>
+    <p><strong>Fuentes principales de esta fase.</strong> Vacantes: Aeroméxico (trabajo.org, huntred.com), Alsea (magneto365.com), servicios financieros (Indeed MX), Pandora (careers.pandoragroup.com), Rappi y Mercado Libre (LinkedIn Jobs), Uber (kitempleo.com.mx), Minders (jobeeta.com). Salarios: Guía Salarial 2026 de Michael Page (PageGroup). LinkedIn MX: DataReportal / Kepios, Digital 2026: Mexico. Reclutamiento: publicaciones de headhunters y reclutadores en LinkedIn (M. Delgado, L. Jiménez, Carolina, A. Mangione, M. Cruz Rosende), Launchmind / Hirective, ExecTech Labs, B2BPro. Benchmarking: corey.co, tshah-brandenburg.com, brittanyprice.art, lawrencengo.com, thewisemarketer.com, conzept.be.</p>
+    <p>Datos marcados «No verificado» en el informe y no usados como hechos aquí: demanda cuantificada de loyalty en MX (sin estudio público), cifra de «71% más probabilidad de entrevistas» con perfil completo (sin fuente primaria de LinkedIn) y sueldos de Indeed para CRM specialist (internamente inconsistentes, descartados). Las cifras de logros de Robin provienen de su brief confirmado y de la auditoría en vivo del 2026-12-19; donde difieren, rige la tabla de §06 hasta que el fundador las zanje.</p>
+    <p>Marca personal de Robin Calvo · Fase 1 de 6 — Investigación y diagnóstico · 19 de diciembre de 2026</p>
+  </footer>
+
+</div>
+</body>
+</html>

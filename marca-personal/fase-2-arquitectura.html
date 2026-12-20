@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Arquitectura y estrategia — Marca personal Robin Calvo · Fase 2</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#f2f5f4;
+    --bg-softer:#f8f9f9;
+    --ink:#17201e;
+    --ink-2:#43514e;
+    --ink-3:#6b7a76;
+    --line:#dde4e1;
+    --line-strong:#c3cec9;
+    --teal:#0d4a46;
+    --teal-deep:#093532;
+    --teal-soft:#e6efed;
+    --amber:#8a5a00;
+    --amber-bg:#fdf3e0;
+    --red:#9b2c2c;
+    --red-bg:#fbeeee;
+    --green:#1f6b4a;
+    --green-bg:#e8f3ec;
+    --blue:#274b73;
+    --blue-bg:#eaf0f7;
+    --violet:#5b4a7a;
+    --violet-bg:#efeaf6;
+    --radius:10px;
+    --bottom-padding:0px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:auto}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family: ui-sans-system, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size:16.5px;
+    line-height:1.65;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--teal); text-underline-offset:3px}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--teal); outline-offset:2px}
+
+  .wrap{max-width:920px; margin:0 auto; padding:0 22px 72px}
+
+  /* ---------- Header ---------- */
+  header.doc{
+    border-bottom:3px solid var(--teal);
+    padding:34px 0 26px;
+    margin-bottom:8px;
+  }
+  .phase-line{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:18px;
+  }
+  .phase-pill{
+    display:inline-flex; align-items:center; min-height:32px;
+    background:var(--teal); color:#fff; font-weight:650; font-size:13px;
+    letter-spacing:.01em; padding:5px 12px; border-radius:999px;
+  }
+  .phase-note{font-size:13.5px; color:var(--ink-2)}
+  h1{
+    font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    font-weight:600; font-size:clamp(30px, 5.4vw, 44px); line-height:1.14;
+    letter-spacing:-.01em; margin:0 0 14px; color:var(--ink);
+  }
+  h1 .thin{display:block; font-size:.52em; font-weight:400; color:var(--ink-2); margin-top:10px; letter-spacing:0; line-height:1.35}
+  .lede{font-size:17.5px; color:var(--ink-2); max-width:68ch; margin:0}
+  .lede strong{color:var(--ink)}
+
+  .meta-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:0;
+    border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-top:24px;
+    background:var(--bg-softer);
+  }
+  .meta-grid div{padding:14px 16px; border-right:1px solid var(--line)}
+  .meta-grid div:last-child{border-right:none}
+  .meta-grid .k{font-size:11.5px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-3); margin-bottom:4px}
+  .meta-grid .v{font-size:14.5px; font-weight:600; line-height:1.45}
+  @media (max-width:640px){
+    .meta-grid{grid-template-columns:1fr}
+    .meta-grid div{border-right:none; border-bottom:1px solid var(--line)}
+    .meta-grid div:last-child{border-bottom:none}
+  }
+
+  /* ---------- TOC ---------- */
+  nav.toc{
+    margin:26px 0 6px; padding:16px 18px; background:var(--bg-soft); border-radius:var(--radius);
+  }
+  nav.toc .toc-title{font-size:12px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-3); margin:0 0 8px}
+  nav.toc ol{margin:0; padding:0; list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:2px 24px; counter-reset:toc}
+  nav.toc li a{
+    display:flex; gap:10px; align-items:baseline; min-height:36px; padding:6px 4px;
+    color:var(--ink); text-decoration:none; font-size:14.5px; border-radius:6px;
+  }
+  nav.toc li a:hover{background:#fff; color:var(--teal)}
+  nav.toc li a .n{font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:12.5px; color:var(--teal); font-weight:700; flex:none}
+  @media (max-width:640px){ nav.toc ol{grid-template-columns:1fr} }
+
+  /* ---------- Tags ---------- */
+  .tag{
+    display:inline-flex; align-items:center; font-size:11px; font-weight:700; letter-spacing:.05em;
+    text-transform:uppercase; padding:2px 8px; border-radius:999px; vertical-align:2px; white-space:nowrap;
+  }
+  .tag-founder{background:var(--blue-bg); color:var(--blue)}
+  .tag-checked{background:var(--green-bg); color:var(--green)}
+  .tag-hyp{background:var(--amber-bg); color:var(--amber)}
+  .tag-rec{background:var(--teal); color:#fff}
+  .tag-proposal{background:var(--violet-bg); color:var(--violet)}
+
+  .legend{
+    display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center;
+    font-size:13px; color:var(--ink-2); margin:18px 0 0; padding:12px 0 0; border-top:1px solid var(--line);
+  }
+  .legend .lg-item{display:inline-flex; gap:7px; align-items:center}
+
+  /* ---------- Sections ---------- */
+  section{padding-top:44px}
+  .sec-head{display:flex; gap:16px; align-items:flex-start; margin-bottom:6px}
+  .sec-num{
+    font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:13px; font-weight:700; color:#fff;
+    background:var(--teal); border-radius:8px; min-width:36px; height:36px;
+    display:flex; align-items:center; justify-content:center; flex:none; margin-top:4px;
+  }
+  h2{
+    font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    font-size:clamp(23px, 3.6vw, 29px); font-weight:600; line-height:1.22; margin:0; letter-spacing:-.005em;
+  }
+  .sec-sub{color:var(--ink-2); margin:4px 0 0; font-size:15.5px; max-width:70ch}
+  h3{
+    font-size:17px; font-weight:700; margin:30px 0 8px; letter-spacing:-.005em;
+  }
+  h3:first-of-type{margin-top:20px}
+  p{margin:0 0 14px}
+  ul, ol{margin:0 0 14px; padding-left:22px}
+  li{margin-bottom:7px}
+  li::marker{color:var(--teal); font-weight:700}
+  strong{font-weight:680}
+  .small{font-size:14px; color:var(--ink-2)}
+  .num{font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:.92em; font-weight:650; white-space:nowrap}
+
+  .callout{
+    border:1px solid var(--line-strong); border-left:4px solid var(--teal);
+    background:var(--bg-softer); border-radius:0 var(--radius) var(--radius) 0;
+    padding:18px 20px; margin:20px 0;
+  }
+  .callout p:last-child{margin-bottom:0}
+  .callout .callout-label{font-size:12px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--teal); margin-bottom:8px}
+
+  blockquote.positioning{
+    margin:20px 0; padding:22px 24px; background:var(--teal-soft); border-radius:var(--radius);
+    font-family: Georgia, "Iowan Old Style", serif; font-size:19.5px; line-height:1.5; color:var(--teal-deep);
+  }
+  blockquote.positioning p{margin:0}
+  blockquote.positioning .en{font-style:italic}
+
+  /* ---------- Models ---------- */
+  .model{
+    border:1px solid var(--line); border-radius:14px; padding:24px 24px 10px; margin:18px 0;
+    background:#fff;
+  }
+  .model.recommended{border:2px solid var(--teal); background:linear-gradient(180deg, var(--teal-soft) 0, #fff 130px)}
+  .model-head{display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; margin-bottom:6px}
+  .model-letter{
+    font-family: Georgia, serif; font-size:26px; font-weight:700; color:var(--teal);
+    border:1.5px solid var(--teal); border-radius:50%; width:44px; height:44px; flex:none;
+    display:flex; align-items:center; justify-content:center; background:#fff;
+  }
+  .model.recommended .model-letter{background:var(--teal); color:#fff}
+  .model h3{margin:0; font-size:19px}
+  .model .model-tagline{font-size:14px; color:var(--ink-2); margin:0}
+  .badge-rec{
+    margin-left:auto; background:var(--teal); color:#fff; font-size:11.5px; font-weight:700;
+    letter-spacing:.05em; text-transform:uppercase; padding:5px 11px; border-radius:999px;
+  }
+  .badge-today{
+    margin-left:auto; background:var(--bg-soft); color:var(--ink-2); border:1px solid var(--line-strong);
+    font-size:11.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:5px 11px; border-radius:999px;
+  }
+  .model dl{display:grid; grid-template-columns:150px 1fr; gap:4px 18px; margin:14px 0 16px}
+  .model dt{font-size:12.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-3); padding-top:3px}
+  .model dd{margin:0 0 10px; font-size:15.5px}
+  @media (max-width:560px){ .model dl{grid-template-columns:1fr} .model dd{margin-bottom:12px} .badge-rec,.badge-today{margin-left:0} }
+
+  /* ---------- Tables ---------- */
+  .table-wrap{margin:18px 0 8px; border:1px solid var(--line); border-radius:12px; overflow:hidden}
+  table{border-collapse:collapse; width:100%; font-size:14.5px; line-height:1.5}
+  thead th{
+    background:var(--teal-deep); color:#fff; text-align:left; font-weight:650; font-size:13.5px;
+    padding:12px 14px; vertical-align:top;
+  }
+  thead th .th-sub{display:block; font-weight:400; font-size:12px; opacity:.82; margin-top:2px}
+  tbody th{
+    text-align:left; font-weight:650; padding:13px 14px; vertical-align:top; background:var(--bg-softer);
+    border-top:1px solid var(--line); width:24%;
+  }
+  tbody td{padding:13px 14px; vertical-align:top; border-top:1px solid var(--line)}
+  tbody tr:first-child th, tbody tr:first-child td{border-top:none}
+  td .mark{font-size:17px; font-weight:800; line-height:1; display:inline-block; margin-right:6px; vertical-align:-2px}
+  .m-yes{color:var(--green)} .m-mid{color:var(--amber)} .m-no{color:var(--red)}
+  td .cell-note{display:block; color:var(--ink-2); font-size:13.5px; margin-top:2px}
+  .table-note{font-size:13.5px; color:var(--ink-2); margin:8px 2px 0}
+
+  @media (max-width:700px){
+    .table-wrap{border:none; overflow:visible}
+    table, thead, tbody, tr, th, td{display:block; width:100% !important}
+    thead{display:none}
+    tbody tr{
+      border:1px solid var(--line); border-radius:12px; margin-bottom:14px; overflow:hidden; background:#fff;
+    }
+    tbody th{border-top:none; padding:12px 14px 6px; background:var(--teal-soft); color:var(--teal-deep)}
+    tbody td{border-top:1px solid var(--line); padding:11px 14px}
+    tbody td::before{
+      content:attr(data-th); display:block; font-size:11.5px; font-weight:700; letter-spacing:.06em;
+      text-transform:uppercase; color:var(--ink-3); margin-bottom:4px;
+    }
+    tbody td.no-label::before{content:none}
+  }
+
+  /* Heritage table specifics */
+  .heritage thead th.col-yes{background:#1f6b4a}
+  .heritage thead th.col-mid{background:#7a5a14}
+  .heritage thead th.col-no{background:#8c3030}
+  .heritage td ul{padding-left:18px; margin:0}
+  .heritage td li{margin-bottom:8px}
+  .heritage td li:last-child{margin-bottom:0}
+
+  /* Weight bar */
+  .weight-bar{display:flex; border-radius:10px; overflow:hidden; margin:18px 0 10px; min-height:58px; color:#fff}
+  .weight-bar .w-main{background:var(--teal); flex:80; padding:12px 16px}
+  .weight-bar .w-mid{background:#5b7a75; flex:10; padding:12px 10px; text-align:center}
+  .weight-bar .w-side{background:#93a8a3; flex:10; padding:12px 10px; text-align:center}
+  .weight-bar .w-pct{font-family: Georgia, serif; font-size:24px; font-weight:700; line-height:1.1; display:block}
+  .weight-bar .w-lab{font-size:12.5px; font-weight:600; line-height:1.3; display:block}
+  @media (max-width:560px){
+    .weight-bar{flex-direction:column}
+    .weight-bar .w-mid,.weight-bar .w-side{text-align:left; padding:10px 16px}
+  }
+
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:0 28px}
+  @media (max-width:700px){ .two-col{grid-template-columns:1fr} }
+
+  .rule-box{
+    display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:16px 0;
+  }
+  .rule-box .rb{border-radius:var(--radius); padding:16px 18px}
+  .rb-no{background:var(--red-bg); border:1px solid #eccaca}
+  .rb-yes{background:var(--green-bg); border:1px solid #c4ddcd}
+  .rb .rb-title{font-weight:750; font-size:14.5px; margin-bottom:4px}
+  .rb p{font-size:14.5px; margin:0; color:var(--ink-2)}
+  @media (max-width:560px){ .rule-box{grid-template-columns:1fr} }
+
+  /* ---------- Validation ---------- */
+  section.validation{
+    margin-top:52px; background:var(--teal-deep); color:#eef4f2; border-radius:18px; padding:34px 30px 22px;
+  }
+  section.validation .sec-num{background:#fff; color:var(--teal-deep)}
+  section.validation h2{color:#fff}
+  section.validation .sec-sub{color:#c3d5d0}
+  section.validation p{color:#dbe7e3}
+  .decision{
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.18); border-radius:12px;
+    padding:18px 20px 8px; margin:14px 0;
+  }
+  .decision-head{display:flex; flex-wrap:wrap; gap:10px; align-items:baseline; margin-bottom:6px}
+  .decision .d-code{
+    font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight:700; font-size:14px;
+    background:#fff; color:var(--teal-deep); border-radius:6px; padding:2px 9px;
+  }
+  .decision h3{margin:0; color:#fff; font-size:17.5px}
+  .decision p{font-size:15px}
+  .options{list-style:none; padding:0; margin:10px 0 14px; display:flex; flex-direction:column; gap:8px}
+  .options li{
+    display:flex; gap:11px; align-items:flex-start; background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.14); border-radius:9px; padding:11px 14px; margin:0; font-size:15px;
+  }
+  .options li::marker{content:none}
+  .options .opt-box{
+    width:17px; height:17px; border:2px solid #9fc2bb; border-radius:4px; flex:none; margin-top:3px;
+  }
+  .options li.recommended-opt{border-color:#fff; background:rgba(255,255,255,.14)}
+  .options .opt-tag{font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; background:#fff; color:var(--teal-deep); border-radius:999px; padding:2px 8px; margin-left:6px; white-space:nowrap}
+  .validation-close{
+    border-top:1px solid rgba(255,255,255,.22); margin-top:22px; padding-top:18px; font-size:15.5px;
+  }
+  .validation-close strong{color:#fff}
+
+  footer.doc{
+    margin-top:40px; border-top:1px solid var(--line); padding-top:18px;
+    font-size:13.5px; color:var(--ink-3); display:flex; flex-wrap:wrap; gap:6px 22px; justify-content:space-between;
+  }
+  @media print{
+    nav.toc{display:none}
+    section{padding-top:28px}
+    body{font-size:13.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HEADER ================= -->
+  <header class="doc">
+    <div class="phase-line">
+      <span class="phase-pill">Fase 2 de 6 · Termina en el Punto de validación 1</span>
+      <span class="phase-note">Documento de trabajo — para decisión del fundador</span>
+    </div>
+    <h1>Marca personal de Robin Calvo
+      <span class="thin">Fase 2 · Arquitectura y estrategia</span>
+    </h1>
+    <p class="lede">Esta fase decide <strong>cómo se relacionan Robin Calvo y Customer House</strong> y fija la estrategia que de ahí se deriva: posicionamiento, propuesta de valor, públicos y respuestas a las objeciones previsibles. No se construyen territorios creativos ni aplicaciones hasta que el fundador confirme las decisiones del <strong>Punto de validación 1</strong> (sección 9).</p>
+
+    <div class="meta-grid" role="group" aria-label="Datos de partida de la fase">
+      <div>
+        <div class="k">Objetivo principal</div>
+        <div class="v">Puesto Senior Manager o superior en loyalty, membresías, ecosistemas o CRM, en empresa grande de México / LatAm</div>
+      </div>
+      <div>
+        <div class="k">Diagnóstico de la Fase 1</div>
+        <div class="v">El mercado evalúa en ~15 segundos; «growth» a secas se lee paid media; los activos actuales cierran como consultoría y la tarjeta se lee como dueño de tiendas</div>
+      </div>
+      <div>
+        <div class="k">Recomendación central</div>
+        <div class="v">Modelo A — Robin Calvo es la marca principal; Customer House respalda como evidencia, en segundo nivel</div>
+      </div>
+    </div>
+
+    <div class="legend" aria-label="Leyenda de etiquetas de veracidad">
+      <span><strong>Cómo leer las etiquetas:</strong></span>
+      <span class="lg-item"><span class="tag tag-founder">Dato del fundador</span> aportado por Robin</span>
+      <span class="lg-item"><span class="tag tag-checked">Comprobado</span> verificado en la Fase 1</span>
+      <span class="lg-item"><span class="tag tag-hyp">Hipótesis</span> lectura por confirmar</span>
+      <span class="lg-item"><span class="tag tag-rec">Recomendación</span> propuesta de esta fase</span>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Contenido de la fase">
+    <p class="toc-title">Contenido</p>
+    <ol>
+      <li><a href="#resumen"><span class="n">01</span> Resumen ejecutivo</a></li>
+      <li><a href="#modelos"><span class="n">02</span> Arquitectura: los tres modelos</a></li>
+      <li><a href="#matriz"><span class="n">03</span> Matriz comparativa</a></li>
+      <li><a href="#herencia"><span class="n">04</span> Regla de herencia</a></li>
+      <li><a href="#estrategia"><span class="n">05</span> Estrategia</a></li>
+      <li><a href="#objeciones"><span class="n">06</span> Objeciones y respuesta honesta</a></li>
+      <li><a href="#peso"><span class="n">07</span> Peso público propuesto</a></li>
+      <li><a href="#idioma"><span class="n">08</span> Política de idioma propuesta</a></li>
+      <li><a href="#validacion"><span class="n">09</span> Punto de validación 1 — Decisiones</a></li>
+    </ol>
+  </nav>
+
+  <!-- ================= 1. RESUMEN EJECUTIVO ================= -->
+  <section id="resumen">
+    <div class="sec-head">
+      <span class="sec-num">1</span>
+      <div>
+        <h2>Resumen ejecutivo</h2>
+        <p class="sec-sub">La decisión de arquitectura se toma contra un solo criterio rector: el objetivo principal es un empleo senior en empresa grande. Todo lo demás es subordinado.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-label">Recomendación central <span class="tag tag-rec">Recomendación</span></div>
+      <p><strong>Modelo A: Robin Calvo es la marca principal.</strong> Su nombre firma LinkedIn, el CV, el portafolio y la tarjeta. Customer House aparece en segundo nivel, como su empresa y su laboratorio: respalda con evidencia verificable lo que el candidato afirma de su método, sin encabezar ningún material dirigido a reclutadores.</p>
+    </div>
+
+    <h3>La estrategia que se deriva</h3>
+    <ul>
+      <li><strong>Posicionamiento Loyalty &amp; Membership primero, growth subordinado.</strong> La fórmula que ordena todos los textos es <em>«growing through loyalty and memberships»</em>: growth nunca aparece a secas como punta de lanza, porque en las vacantes revisadas en la Fase 1 se lee como paid media y performance — el hueco declarado del fundador. <span class="tag tag-checked">Comprobado</span></li>
+      <li><strong>Consultoría e IA fuera de la punta de lanza.</strong> La consultoría queda como una línea de disponibilidad para proyectos selectos, fuera del flujo principal; la IA aparece solo como evidencia de método, en la ficha «cómo se hizo». Ninguna de las dos compite con el mensaje de candidato en los primeros 15 segundos de lectura. <span class="tag tag-checked">Comprobado</span> — el portafolio actual cierra como pitch de consultoría, en contradicción con el objetivo.</li>
+      <li><strong>El periodo independiente se narra como construcción y prueba de método.</strong> Salió de Walmart en una reestructura y dedicó el periodo a construir Customer House: marcas, sitios y sistemas operando con IA, con evidencia pública verificable. Sin afirmar ingresos ni clientes que no se puedan nombrar, y sin presentar Customer House como empleador corporativo. <span class="tag tag-founder">Dato del fundador</span></li>
+      <li><strong>Cero claims nuevos.</strong> Todas las cifras de esta fase son las del brief confirmado y la Fase 1: miembros <span class="num">1M → 2.5M</span>, membresía de <span class="num">33% → 50%</span> de las ventas de e-commerce, frecuencia <span class="num">2.7 → 4</span> veces por mes, <span class="num">8%</span> de la adquisición de clientes nuevos, programa de beneficios de <span class="num">~72M</span> de alcance, uso de beneficios de <span class="num">6% → 16%</span>, ventas educativas de <span class="num">~800 → ~4,000</span> al mes y <span class="num">133%</span> de la meta de registros en MinisoLove.</li>
+    </ul>
+
+    <p>El resto del documento desarrolla la recomendación: los tres modelos (§2), su comparación criterio por criterio (§3), qué puede pasar de una marca a la otra y qué no (§4), la estrategia completa (§5), las respuestas honestas a las objeciones (§6), y dos propuestas para validar — peso público (§7) y política de idioma (§8) — antes de las decisiones formales (§9).</p>
+  </section>
+
+  <!-- ================= 2. MODELOS ================= -->
+  <section id="modelos">
+    <div class="sec-head">
+      <span class="sec-num">2</span>
+      <div>
+        <h2>Arquitectura: los tres modelos</h2>
+        <p class="sec-sub">Tres formas de relacionar el nombre personal con Customer House. Pertenecer a la misma persona no implica compartir identidad: cada modelo reparte de forma distinta el protagonismo, la evidencia y el riesgo.</p>
+      </div>
+    </div>
+
+    <article class="model recommended">
+      <div class="model-head">
+        <span class="model-letter" aria-hidden="true">A</span>
+        <div>
+          <h3>«Robin manda, la casa respalda»</h3>
+          <p class="model-tagline">La marca personal es la principal; Customer House es evidencia en segundo nivel.</p>
+        </div>
+        <span class="badge-rec">Recomendado</span>
+      </div>
+      <dl>
+        <dt>Marca principal</dt>
+        <dd><strong>Robin Calvo</strong>, en LinkedIn, CV, portafolio y tarjeta digital. El lector encuentra primero al candidato: rol, escala y resultados.</dd>
+        <dt>Papel de la casa</dt>
+        <dd>Customer House aparece como <strong>su empresa y su laboratorio</strong>: una línea de respaldo — «Fundador de Customer House, su studio de growth» — y una sección breve al final de los materiales, donde funciona como prueba del método, no como oferta comercial.</dd>
+        <dt>Las tiendas</dt>
+        <dd><strong>No aparecen</strong> en ningún material para reclutadores. La cara pública de la Store (Saó, La Loca, La Trastienda, El Cuarto de al Lado) queda fuera de esta narrativa.</dd>
+        <dt>Lectura resultante</dt>
+        <dd>«Ejecutivo senior de corporativo grande, hoy construyendo su propio laboratorio» — el periodo independiente queda explicado con evidencia, sin desplazar la lectura de candidato.</dd>
+      </dl>
+    </article>
+
+    <article class="model">
+      <div class="model-head">
+        <span class="model-letter" aria-hidden="true">B</span>
+        <div>
+          <h3>«Independientes»</h3>
+          <p class="model-tagline">Robin y Customer House sin relación visible; cada uno con sus códigos y canales.</p>
+        </div>
+      </div>
+      <dl>
+        <dt>Marca principal</dt>
+        <dd><strong>Robin Calvo</strong> en los materiales de empleo; Customer House vive su vida por separado, sin mención cruzada en ninguno de los dos sentidos.</dd>
+        <dt>Papel de la casa</dt>
+        <dd>Ninguno en la narrativa profesional. Códigos visuales, canales y mensajes completamente separados.</dd>
+        <dt>El periodo independiente</dt>
+        <dd>Se explica solo como <strong>consultoría / freelance genérico</strong>, sin nombrar la empresa construida ni mostrar sus activos.</dd>
+        <dt>Lectura resultante</dt>
+        <dd>Candidato limpio, pero con un hueco: el periodo reciente se sostiene en una etiqueta genérica, sin la evidencia pública que sí existe.</dd>
+      </dl>
+    </article>
+
+    <article class="model">
+      <div class="model-head">
+        <span class="model-letter" aria-hidden="true">C</span>
+        <div>
+          <h3>«La casa manda»</h3>
+          <p class="model-tagline">Customer House es la marca principal y Robin vive dentro de ella.</p>
+        </div>
+        <span class="badge-today">Situación actual</span>
+      </div>
+      <dl>
+        <dt>Marca principal</dt>
+        <dd><strong>Customer House.</strong> Robin aparece como su fundador dentro del universo de la casa — es el arreglo de hoy en la tarjeta digital y en el cierre del portafolio.</dd>
+        <dt>Papel de la casa</dt>
+        <dd>Encabeza la narrativa: el visitante conoce primero la empresa — y su cara pública hoy son las tiendas de la Store — y después a la persona.</dd>
+        <dt>El periodo independiente</dt>
+        <dd>Queda explicado por completo, pero como <strong>historia de un negocio propio</strong>, no como etapa de un ejecutivo.</dd>
+        <dt>Lectura resultante</dt>
+        <dd>«Dueño de un negocio» antes que «candidato senior»: es la lectura que la Fase 1 ya detectó en la tarjeta actual.</dd>
+      </dl>
+    </article>
+  </section>
+
+  <!-- ================= 3. MATRIZ ================= -->
+  <section id="matriz">
+    <div class="sec-head">
+      <span class="sec-num">3</span>
+      <div>
+        <h2>Matriz comparativa</h2>
+        <p class="sec-sub">Los siete criterios se evalúan contra el objetivo principal. <span class="m-yes" style="font-weight:800">✓</span> favorece, <span class="m-mid" style="font-weight:800">~</span> es parcial o tiene costo, <span class="m-no" style="font-weight:800">✗</span> va en contra.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Criterio</th>
+            <th scope="col">A · Robin manda<span class="th-sub">La casa respalda</span></th>
+            <th scope="col">B · Independientes<span class="th-sub">Sin relación visible</span></th>
+            <th scope="col">C · La casa manda<span class="th-sub">Robin dentro de la casa</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">a) Lectura de un reclutador que no conoce Customer House</th>
+            <td data-th="A · Robin manda"><span class="mark m-yes">✓</span><span class="cell-note">Lee primero rol, escala y resultados del candidato; la casa llega después, ya contextualizada como respaldo.</span></td>
+            <td data-th="B · Independientes"><span class="mark m-mid">~</span><span class="cell-note">Lee al candidato sin ruido, pero sin ninguna prueba adicional del periodo reciente.</span></td>
+            <td data-th="C · La casa manda"><span class="mark m-no">✗</span><span class="cell-note">Lee primero una marca que no conoce y debe descifrar qué es antes de llegar a la persona.</span></td>
+          </tr>
+          <tr>
+            <th scope="row">b) Riesgo de leerse «dueño de un negocio» y no candidato</th>
+            <td data-th="A · Robin manda"><span class="mark m-yes">✓</span><span class="cell-note">Riesgo bajo: la empresa se presenta como laboratorio y evidencia, subordinada al titular de candidato.</span></td>
+            <td data-th="B · Independientes"><span class="mark m-mid">~</span><span class="cell-note">Riesgo bajo frente a la casa, pero la etiqueta «freelance / consultor» genérica también compite con la lectura ejecutiva.</span></td>
+            <td data-th="C · La casa manda"><span class="mark m-no">✗</span><span class="cell-note">Riesgo máximo: es literalmente la lectura actual de la tarjeta, reforzada por las tiendas.</span></td>
+          </tr>
+          <tr>
+            <th scope="row">c) Utilidad para justificar con honestidad el periodo independiente</th>
+            <td data-th="A · Robin manda"><span class="mark m-yes">✓</span><span class="cell-note">Lo explica con lo construido — marcas, sitios, sistemas — que es público y verificable, sin inflar clientes ni ingresos.</span></td>
+            <td data-th="B · Independientes"><span class="mark m-no">✗</span><span class="cell-note">Deja un hueco narrativo: meses de trabajo reducidos a «consultoría genérica» que no se puede mostrar.</span></td>
+            <td data-th="C · La casa manda"><span class="mark m-mid">~</span><span class="cell-note">Lo explica por completo, pero el marco es «mi negocio», que activa la objeción de empleabilidad (ver §6).</span></td>
+          </tr>
+          <tr>
+            <th scope="row">d) Claridad del mensaje en 15 segundos</th>
+            <td data-th="A · Robin manda"><span class="mark m-yes">✓</span><span class="cell-note">Un solo mensaje, en un solo orden: quién es, para qué puestos, con qué escala probada.</span></td>
+            <td data-th="B · Independientes"><span class="mark m-mid">~</span><span class="cell-note">Mensaje claro pero incompleto: falta la prueba del periodo actual.</span></td>
+            <td data-th="C · La casa manda"><span class="mark m-no">✗</span><span class="cell-note">Dos mensajes compiten — empresa y candidato — y el de la empresa llega primero.</span></td>
+          </tr>
+          <tr>
+            <th scope="row">e) Qué pasa con la marca cuando consiga el empleo</th>
+            <td data-th="A · Robin manda"><span class="mark m-mid">~</span><span class="cell-note">La marca personal sigue intacta y suma el nuevo rol; Customer House queda como respaldo en pausa, sin contradecir nada publicado.</span></td>
+            <td data-th="B · Independientes"><span class="mark m-yes">✓</span><span class="cell-note">Nada que desmontar: la marca personal nunca dependió de la casa y la casa sigue su curso por separado.</span></td>
+            <td data-th="C · La casa manda"><span class="mark m-no">✗</span><span class="cell-note">La marca principal queda en tensión con el empleo: o se desmonta la arquitectura o el ejecutivo sigue «viviendo» en su negocio.</span></td>
+          </tr>
+          <tr>
+            <th scope="row">f) Costo de mantener la coherencia</th>
+            <td data-th="A · Robin manda"><span class="mark m-mid">~</span><span class="cell-note">Costo medio y asumible: cuidar la jerarquía (persona primero, casa al final) en cada pieza nueva.</span></td>
+            <td data-th="B · Independientes"><span class="mark m-no">✗</span><span class="cell-note">Costo alto: dos códigos, dos canales y dos narrativas que mantener sin que se crucen nunca.</span></td>
+            <td data-th="C · La casa manda"><span class="mark m-mid">~</span><span class="cell-note">Costo bajo hoy porque ya está montado así — pero ese ahorro se paga con los criterios a–d.</span></td>
+          </tr>
+          <tr>
+            <th scope="row">g) Aprovechamiento de la evidencia construida (marcas, sitios, sistemas con IA)</th>
+            <td data-th="A · Robin manda"><span class="mark m-yes">✓</span><span class="cell-note">Toda la evidencia trabaja a favor: demuestra método, construcción y uso práctico de IA, en su sitio exacto (al final, como prueba).</span></td>
+            <td data-th="B · Independientes"><span class="mark m-no">✗</span><span class="cell-note">Desperdicia la mejor evidencia del periodo independiente: existe, es pública y no se puede mencionar.</span></td>
+            <td data-th="C · La casa manda"><span class="mark m-mid">~</span><span class="cell-note">La evidencia se aprovecha, pero contaminada: llega mezclada con las tiendas, que pertenecen a otro público.</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <div class="callout-label">Resultado <span class="tag tag-rec">Recomendación</span></div>
+      <p><strong>El Modelo A gana en los criterios a, b, c, d y g</strong> — precisamente los que deciden si un reclutador lo lee como candidato senior en la primera pasada. El Modelo B desperdicia la mejor evidencia del periodo independiente y deja un hueco narrativo donde debería haber prueba. El Modelo C maximiza el riesgo «dueño de negocio» y contamina el mensaje con las tiendas, que hoy son la cara pública de la casa. Los únicos criterios donde A no gana — continuidad al conseguir el empleo (e) y costo de coherencia (f) — son costos administrables, no riesgos de lectura.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. HERENCIA ================= -->
+  <section id="herencia">
+    <div class="sec-head">
+      <span class="sec-num">4</span>
+      <div>
+        <h2>Regla de herencia</h2>
+        <p class="sec-sub">Qué puede pasar de Customer House a la marca personal bajo el Modelo A, qué es opcional y qué está prohibido. La regla protege dos cosas: la lectura de candidato y la identidad propia de cada marca.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="heritage">
+        <thead>
+          <tr>
+            <th scope="col" class="col-yes">Se hereda</th>
+            <th scope="col" class="col-mid">Opcional</th>
+            <th scope="col" class="col-no">Prohibido</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-th="Se hereda" class="no-label">
+              <ul>
+                <li><strong>La disciplina de casos y medición:</strong> cada logro se presenta con contexto, decisión, método y resultado medible — el estándar de trabajo que la casa ya practica.</li>
+                <li><strong>El método «cómo trabajo»:</strong> la forma de diagnosticar, diseñar y escalar programas, narrada como método transferible a una empresa grande.</li>
+                <li><strong>El hecho verificable de haber construido marcas y sistemas con IA</strong>, como evidencia — en la ficha «cómo se hizo», no como posicionamiento.</li>
+              </ul>
+            </td>
+            <td data-th="Opcional" class="no-label">
+              <ul>
+                <li>Una línea de endoso <strong>«Fundador de Customer House»</strong> en el bloque final del portafolio.</li>
+                <li>La misma línea en la experiencia actual de LinkedIn, redactada como laboratorio y respaldo.</li>
+                <li>Enlace a <strong>customerhouse.mx</strong> al pie de los materiales, para quien quiera verificar la evidencia.</li>
+              </ul>
+            </td>
+            <td data-th="Prohibido" class="no-label">
+              <ul>
+                <li>El <strong>ícono de la casita</strong> en el wordmark o el encabezado personal.</li>
+                <li>La <strong>metáfora de casa / cuartos</strong> en la narrativa profesional.</li>
+                <li><strong>Cualquier tienda de la Store</strong> — Saó, La Loca, La Trastienda, El Cuarto de al Lado — en materiales para reclutadores.</li>
+                <li>La <strong>paleta ladrillo / crema</strong> de Customer House en la identidad personal.</li>
+                <li>Presentar Customer House como <strong>empleador corporativo</strong> o como consultoría con clientes que no se puedan nombrar.</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Nota: el ícono de Customer House no se modifica en su propia marca; la prohibición aplica únicamente a su uso dentro de la identidad personal de Robin.</p>
+  </section>
+
+  <!-- ================= 5. ESTRATEGIA ================= -->
+  <section id="estrategia">
+    <div class="sec-head">
+      <span class="sec-num">5</span>
+      <div>
+        <h2>Estrategia</h2>
+        <p class="sec-sub">Posicionamiento, propuesta de valor, promesa, diferenciadores, territorio y públicos. Todo texto público — LinkedIn, CV, portafolio y tarjeta — debe decir lo mismo, en el mismo orden.</p>
+      </div>
+    </div>
+
+    <h3>Posicionamiento — texto cerrado propuesto <span class="tag tag-proposal">Para validar</span></h3>
+    <blockquote class="positioning">
+      <p>«Loyalty &amp; Membership primero: diseño y escalo programas de lealtad y membresías que mueven frecuencia, retención y venta — <span class="en">growing through loyalty and memberships</span>.»</p>
+    </blockquote>
+    <div class="rule-box">
+      <div class="rb rb-no">
+        <div class="rb-title">✗ Prohibido: «Loyalty Marketing»</div>
+        <p>Como término fusionado, diluye la especialidad y acerca el perfil a marketing general.</p>
+      </div>
+      <div class="rb rb-yes">
+        <div class="rb-title">✓ Permitido: «Marketing &amp; Loyalty»</div>
+        <p>Como palabras separadas, cuando un formato o una vacante lo requiera.</p>
+      </div>
+    </div>
+
+    <h3>Propuesta de valor</h3>
+    <p>Para una empresa grande, Robin convierte la relación con el cliente en un activo que crece. Sus programas hacen tres cosas a la vez:</p>
+    <ul>
+      <li><strong>Adquieren.</strong> La membresía como instrumento de adquisición, no solo de retención: <span class="num">8%</span> de los clientes nuevos de e-commerce llegaron por la membresía en su caso insignia.</li>
+      <li><strong>Retienen.</strong> La frecuencia de compra de los miembros subió de <span class="num">2.7 → 4</span> veces por mes, y la base creció de <span class="num">1M → 2.5M</span> miembros hasta representar el <span class="num">50%</span> de las ventas de e-commerce.</li>
+      <li><strong>Escalan con lo que la empresa ya tiene</strong> — bases de clientes, canales y aliados — con <span class="num">$0</span> de presupuesto propio de medios en su caso insignia.</li>
+    </ul>
+
+    <h3>Promesa</h3>
+    <div class="callout">
+      <p style="font-family:Georgia,'Iowan Old Style',serif; font-size:18.5px; line-height:1.5">«Programas que el cliente usa porque le convienen, y que a la empresa le convienen porque se usan.»</p>
+      <p class="small" style="margin:0">Formulación sobria, en tono de negocio, sin dramatizar. Es la síntesis del patrón que se repite en su trayectoria: el uso real del beneficio — de <span class="num">6% → 16%</span> en el Programa de Beneficios — es lo que convierte un programa en resultado.</p>
+    </div>
+
+    <h3>Diferenciadores, con su evidencia</h3>
+    <ul>
+      <li><strong>Escala operada, no proyectada.</strong> Base de miembros de <span class="num">1M → 2.5M</span>; programa de beneficios de <span class="num">~72M</span> de alcance cuyo uso activo llevó de <span class="num">6% → 16%</span>. <span class="tag tag-founder">Dato del fundador</span></li>
+      <li><strong>Lealtad como adquisición.</strong> La membresía aportó el <span class="num">8%</span> de los clientes nuevos del e-commerce: loyalty como motor de crecimiento, no solo como defensa de la base.</li>
+      <li><strong>Arquitectura de ecosistemas.</strong> Diseñó el journey que conecta salud, telecom, educación y fintech como círculo virtuoso; en educación, las ventas mensuales de programas subieron de <span class="num">~800 → ~4,000</span>. <span class="tag tag-founder">Dato del fundador</span></li>
+      <li><strong>Marca y programa desde cero.</strong> MinisoLove nació completo de su mano — esencia, misión, visión y adaptación de la marca madre — y el programa alcanzó el <span class="num">133%</span> de la meta de registros.</li>
+      <li><strong>Certificación Kellogg en lealtad.</strong> Respaldo académico formal de la especialidad, verificable. <span class="tag tag-checked">Comprobado</span></li>
+    </ul>
+
+    <h3>Territorio de marca</h3>
+    <p><strong>«La lealtad como sistema de crecimiento»</strong> — programas, ecosistemas y datos. Ese es el terreno donde la marca personal habla con autoridad.</p>
+    <p><strong>Fuera del territorio:</strong> paid media, performance y marca / publicidad como punta de lanza. No se niegan ni se disfrazan: simplemente no encabezan ningún texto, porque no son la especialidad probada y activarían la expectativa equivocada en el lector (ver §6).</p>
+
+    <h3>Públicos y personas</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Quién</th>
+            <th scope="col">Qué busca</th>
+            <th scope="col">Qué teme</th>
+            <th scope="col">Qué le prueba Robin</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Reclutador interno</th>
+            <td data-th="Qué busca">Fit de título y palabras clave contra la vacante: loyalty, memberships, CRM, ecosistemas.</td>
+            <td data-th="Qué teme">Perder tiempo con perfiles que no calzan.</td>
+            <td data-th="Qué le prueba Robin">Titular con la fórmula del posicionamiento y logros medibles en el primer pantallazo.</td>
+          </tr>
+          <tr>
+            <th scope="row">Headhunter</th>
+            <td data-th="Qué busca">Un candidato vendible: fácil de presentar a su cliente con confianza.</td>
+            <td data-th="Qué teme">Perfiles inflados que se caen en la primera entrevista.</td>
+            <td data-th="Qué le prueba Robin">Rol propio delimitado en cada caso — qué poseía él, qué el equipo — y cifras idénticas en LinkedIn, CV y portafolio.</td>
+          </tr>
+          <tr>
+            <th scope="row">VP / Director contratante</th>
+            <td data-th="Qué busca">Impacto en su P&amp;L y escala comparable a la de su operación.</td>
+            <td data-th="Qué teme">Escala menor a la que declara, o un perfil de agencia disfrazado de ejecutivo.</td>
+            <td data-th="Qué le prueba Robin">Casos con contexto, decisión, método y resultado, a escala de corporativo grande (<span class="num">1M → 2.5M</span> miembros; <span class="num">~72M</span> de alcance).</td>
+          </tr>
+          <tr>
+            <th scope="row">Colega que recomienda</th>
+            <td data-th="Qué busca">Poder reenviar algo que se entienda sin que él tenga que explicarlo.</td>
+            <td data-th="Qué teme">Recomendar un perfil confuso y quedar mal.</td>
+            <td data-th="Qué le prueba Robin">Tarjeta y portafolio de lectura en 30 segundos: un mensaje, una escala, un siguiente paso.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= 6. OBJECIONES ================= -->
+  <section id="objeciones">
+    <div class="sec-head">
+      <span class="sec-num">6</span>
+      <div>
+        <h2>Objeciones y respuesta honesta</h2>
+        <p class="sec-sub">Las cuatro objeciones previsibles, con la respuesta que la estrategia sostiene. Ninguna se contesta ocultando el dato: se contesta con orden, delimitación y evidencia.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" style="width:26%">Objeción</th>
+            <th scope="col">Respuesta honesta y cómo la sostiene la estrategia</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">«Se ve junior»</th>
+            <td data-th="Respuesta"><span class="cell-note" style="margin-top:0; color:var(--ink); font-size:14.5px"><span class="tag tag-hyp">Hipótesis</span> del fundador, surgida de dos procesos de loyalty que no avanzaron. La respuesta es de presentación, no de fondo: <strong>escala y antigüedad al frente</strong> en cada material, <strong>rol propio delimitado</strong> en cada caso, y fuera los logros de ejecución sin liderazgo — lo que se narra es sistema construido y decisiones tomadas, no tareas.</span></td>
+          </tr>
+          <tr>
+            <th scope="row">«Su growth no trae paid media»</th>
+            <td data-th="Respuesta"><span class="cell-note" style="margin-top:0; color:var(--ink); font-size:14.5px">Cierto, y la estrategia lo asume: <strong>growth nunca es punta de lanza</strong> y va subordinado a loyalty en todo texto, para no prometer lo que el perfil no trae. Si se pregunta directamente, <strong>el hueco se declara</strong> con su frontera real: sí conoce el retail media interno; la compra de medios externa no es su práctica. <span class="tag tag-founder">Dato del fundador</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">«Lleva meses fuera de corporativo»</th>
+            <td data-th="Respuesta"><span class="cell-note" style="margin-top:0; color:var(--ink); font-size:14.5px"><strong>Narrativa propuesta:</strong> salió de Walmart en una reestructura (junio de 2026) y dedicó el periodo a construir Customer House — marcas, sitios y sistemas operando con IA — presentado como <strong>laboratorio aplicado de su método</strong>. La evidencia es pública y verificable: los sitios mismos. No se afirman ingresos ni clientes que no se puedan nombrar. <span class="tag tag-proposal">Para validar</span> — decisión D4.</span></td>
+          </tr>
+          <tr>
+            <th scope="row">«Es dueño de un negocio: no va a durar / no es empleable»</th>
+            <td data-th="Respuesta"><span class="cell-note" style="margin-top:0; color:var(--ink); font-size:14.5px">El <strong>Modelo A</strong> lo encuadra antes de que la objeción se forme: Customer House aparece como respaldo y evidencia, en segundo nivel, y <strong>las tiendas no aparecen</strong> en materiales para reclutadores. El objetivo de empleo se declara explícito en LinkedIn — «Open to work» dirigido a roles y titular de candidato — para que la primera lectura sea la de alguien que busca el puesto, no la de alguien que vende su negocio.</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= 7. PESO PÚBLICO ================= -->
+  <section id="peso">
+    <div class="sec-head">
+      <span class="sec-num">7</span>
+      <div>
+        <h2>Peso público propuesto <span class="tag tag-proposal">Para validar</span></h2>
+        <p class="sec-sub">Cómo se reparte el mensaje público mientras el objetivo principal siga abierto. La proporción es la que un lector percibe en LinkedIn y en el portafolio, no una cuota de producción.</p>
+      </div>
+    </div>
+
+    <div class="weight-bar" role="img" aria-label="Peso público propuesto: empleo 80 por ciento, consultoría 10 por ciento, IA 10 por ciento">
+      <div class="w-main"><span class="w-pct">80%</span><span class="w-lab">Empleo — el mensaje</span></div>
+      <div class="w-mid"><span class="w-pct">10%</span><span class="w-lab">Consultoría</span></div>
+      <div class="w-side"><span class="w-pct">10%</span><span class="w-lab">IA · método</span></div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h3>Empleo — 80%</h3>
+        <p>El mensaje principal en todos los canales: candidato senior a roles de loyalty, membresías, ecosistemas y CRM. Titular, casos, logros y llamados a la acción sirven a este objetivo.</p>
+        <h3>Consultoría — 10%</h3>
+        <p>Una sola línea de disponibilidad para proyectos selectos, <strong>fuera del flujo principal</strong> del portafolio y de LinkedIn. Existe para no cerrar una puerta real; no encabeza, no cierra y no compite con el mensaje de candidato.</p>
+      </div>
+      <div>
+        <h3>IA — 10%, como evidencia de método</h3>
+        <p>Vive en la ficha «cómo se hizo con IA»: prueba de que construye y opera con las herramientas actuales. <strong>«Experto en IA» está prohibido como posicionamiento</strong>: su uso real es práctico — resumir, presentar, investigar, generar SQL con apoyo, construir su portafolio — no construcción de agentes. <span class="tag tag-founder">Dato del fundador</span></p>
+        <h3>Contenido — fase posterior</h3>
+        <p>El contenido como referente de la especialidad es objetivo secundario y queda <strong>subordinado al empleo</strong>: se diseña en una fase posterior, cuando la arquitectura y la identidad estén aprobadas, y nunca diluye el mensaje principal mientras la búsqueda siga abierta.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 8. IDIOMA ================= -->
+  <section id="idioma">
+    <div class="sec-head">
+      <span class="sec-num">8</span>
+      <div>
+        <h2>Política de idioma propuesta <span class="tag tag-proposal">Para validar</span></h2>
+        <p class="sec-sub">Los headhunters regionales buscan en inglés y las vacantes objetivo lo piden como «indispensable»; el mercado mexicano lee ambos idiomas. La propuesta reparte el esfuerzo sin duplicar mensajes. <span class="tag tag-checked">Comprobado</span> en las vacantes de la Fase 1.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" style="width:22%">Canal</th>
+            <th scope="col">Propuesta</th>
+            <th scope="col" style="width:30%">Regla de consistencia</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">LinkedIn</th>
+            <td data-th="Propuesta">Perfil principal en <strong>inglés</strong> y perfil secundario en español.</td>
+            <td data-th="Regla">Mismo titular-fórmula, mismos logros, mismas cifras en ambos.</td>
+          </tr>
+          <tr>
+            <th scope="row">CV</th>
+            <td data-th="Propuesta">CV maestro en <strong>inglés</strong>, con variante en español.</td>
+            <td data-th="Regla">La variante es traducción fiel: <strong>idéntica en cifras</strong>, sin adaptar resultados por idioma.</td>
+          </tr>
+          <tr>
+            <th scope="row">Portafolio</th>
+            <td data-th="Propuesta">Versión principal en <strong>inglés</strong>, con la versión en español enlazada.</td>
+            <td data-th="Regla">Misma estructura y mismas cifras; una sola fuente de verdad para los casos.</td>
+          </tr>
+          <tr>
+            <th scope="row">Tarjeta digital</th>
+            <td data-th="Propuesta"><strong>Decisión del fundador</strong> entre dos opciones: (1) bilingüe en una pantalla — titular en inglés, datos en español — o (2) idioma según el canal por el que se comparte.</td>
+            <td data-th="Regla">En cualquiera de las dos, el titular sigue la fórmula de posicionamiento y no aparecen las tiendas.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= 9. VALIDACIÓN ================= -->
+  <section id="validacion" class="validation">
+    <div class="sec-head">
+      <span class="sec-num">9</span>
+      <div>
+        <h2>Punto de validación 1 — Decisiones que se piden</h2>
+        <p class="sec-sub">La fase termina aquí. Cada decisión se confirma o se ajusta; con las cinco cerradas se abre la Fase 3 (territorios creativos).</p>
+      </div>
+    </div>
+
+    <div class="decision">
+      <div class="decision-head"><span class="d-code">D1</span><h3>Modelo de arquitectura</h3></div>
+      <p>Cómo se relacionan Robin Calvo y Customer House en todos los materiales (§2 y §3).</p>
+      <ul class="options">
+        <li class="recommended-opt"><span class="opt-box" aria-hidden="true"></span><span><strong>Modelo A</strong> — Robin manda, la casa respalda.<span class="opt-tag">Recomendado</span></span></li>
+        <li><span class="opt-box" aria-hidden="true"></span><span><strong>Modelo B</strong> — Independientes, sin relación visible.</span></li>
+        <li><span class="opt-box" aria-hidden="true"></span><span><strong>Modelo C</strong> — La casa manda, Robin dentro de ella.</span></li>
+      </ul>
+    </div>
+
+    <div class="decision">
+      <div class="decision-head"><span class="d-code">D2</span><h3>Política de idioma</h3></div>
+      <p>Inglés como idioma principal en LinkedIn, CV y portafolio, con versiones en español consistentes; tarjeta bilingüe o según el canal (§8).</p>
+      <ul class="options">
+        <li class="recommended-opt"><span class="opt-box" aria-hidden="true"></span><span><strong>La propuesta</strong> — tal como está en la sección 8.<span class="opt-tag">Recomendado</span></span></li>
+        <li><span class="opt-box" aria-hidden="true"></span><span><strong>Otra</strong> — indicar el ajuste (incluye elegir la opción de la tarjeta).</span></li>
+      </ul>
+    </div>
+
+    <div class="decision">
+      <div class="decision-head"><span class="d-code">D3</span><h3>Peso público de consultoría, IA y contenido</h3></div>
+      <p>Reparto del mensaje público mientras el objetivo de empleo siga abierto (§7).</p>
+      <ul class="options">
+        <li class="recommended-opt"><span class="opt-box" aria-hidden="true"></span><span><strong>La propuesta 80 / 10 / 10</strong> — empleo 80%, consultoría 10%, IA 10% como método; contenido en fase posterior.<span class="opt-tag">Recomendado</span></span></li>
+        <li><span class="opt-box" aria-hidden="true"></span><span><strong>Otra</strong> — indicar la proporción o el ajuste.</span></li>
+      </ul>
+    </div>
+
+    <div class="decision">
+      <div class="decision-head"><span class="d-code">D4</span><h3>Narrativa del periodo independiente</h3></div>
+      <p>Salida de Walmart en reestructura (junio de 2026) y periodo dedicado a construir Customer House como laboratorio aplicado del método, con los sitios como evidencia pública, sin afirmar ingresos ni clientes no nombrables (§6).</p>
+      <ul class="options">
+        <li class="recommended-opt"><span class="opt-box" aria-hidden="true"></span><span><strong>La propuesta</strong> — tal como está redactada en la sección 6.<span class="opt-tag">Recomendado</span></span></li>
+        <li><span class="opt-box" aria-hidden="true"></span><span><strong>Con ajustes</strong> — indicar qué cambia en el relato.</span></li>
+      </ul>
+    </div>
+
+    <div class="decision">
+      <div class="decision-head"><span class="d-code">D5</span><h3>Zanjar las 4 discrepancias de cifras y fechas <span style="font-weight:400; font-size:14px; opacity:.85">(viene de la Fase 1)</span></h3></div>
+      <p>La Fase 1 detectó diferencias entre el brief confirmado y los materiales en vivo — entre ellas, la participación de la membresía en ventas (<span class="num">50%</span> según el brief), el plazo del avance en uso de beneficios (<span class="num">6% → 16%</span>) y el múltiplo de crecimiento de Walmart Educación (<span class="num">~800 → ~4,000</span>) — y las dejó asentadas sin corregir ninguna por cuenta propia. Esta decisión fija <strong>la versión buena de cada una</strong>: a partir de ahí, esa es la cifra única en todos los canales.</p>
+      <ul class="options">
+        <li><span class="opt-box" aria-hidden="true"></span><span><strong>Confirmar cifra por cifra</strong> cuál versión es la correcta en cada discrepancia.</span></li>
+      </ul>
+    </div>
+
+    <div class="validation-close">
+      <p><strong>Sin estas confirmaciones no se construyen territorios ni aplicaciones.</strong> La Fase 3 (territorios creativos) y todo lo que sigue — lámina base, LinkedIn, CV, portafolio y tarjeta — dependen de D1 a D5: construir sobre un modelo o unas cifras no confirmados obligaría a rehacer cada pieza.</p>
+      <p style="margin-bottom:6px">Para responder basta indicar el código y la opción: por ejemplo, «D1: A · D2: la propuesta · D3: la propuesta · D4: la propuesta» y las versiones buenas de D5.</p>
+    </div>
+  </section>
+
+  <footer class="doc">
+    <span>Marca personal de Robin Calvo — Fase 2 · Arquitectura y estrategia</span>
+    <span>Basada en la Fase 1 (investigación y diagnóstico) · Cifras: solo las del brief confirmado y la Fase 1</span>
+  </footer>
+
+</div>
+</body>
+</html>

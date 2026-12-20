@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Recomendación — Marca personal Robin Calvo · Fase 4</title>
+<style>
+  :root{
+    --paper:#ffffff;
+    --paper-2:#f4f6f5;
+    --paper-3:#eef2f1;
+    --ink:#16211f;
+    --ink-2:#3d4a47;
+    --ink-3:#6b7a76;
+    --line:#d9e0de;
+    --line-strong:#16211f;
+    --teal:#0e4f4a;
+    --teal-deep:#093b37;
+    --teal-soft:#e3efed;
+    --amber:#8a5a00;
+    --amber-bg:#fdf3d7;
+    --red:#7a2e22;
+    --bottom-padding:0px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper-2);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:16.5px;
+    line-height:1.62;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .sheet{
+    max-width:880px;
+    margin:0 auto;
+    background:var(--paper);
+    border-left:1px solid var(--line);
+    border-right:1px solid var(--line);
+    padding:0 clamp(20px,5vw,56px) 72px;
+  }
+  a{color:var(--teal);text-underline-offset:3px}
+  /* ---------- doc header ---------- */
+  .doc-head{
+    padding:34px 0 22px;
+    border-bottom:3px solid var(--line-strong);
+  }
+  .doc-meta{
+    display:flex;flex-wrap:wrap;gap:8px 22px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);
+    margin-bottom:22px;
+  }
+  .doc-meta b{color:var(--teal);font-weight:700}
+  h1{
+    font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+    font-weight:700;
+    font-size:clamp(30px,6vw,46px);
+    line-height:1.08;
+    letter-spacing:-.01em;
+    margin:0 0 14px;
+  }
+  h1 .thin{display:block;font-size:.52em;font-weight:400;font-style:italic;color:var(--ink-2);margin-top:10px;line-height:1.25}
+  .lede{font-size:18px;line-height:1.55;color:var(--ink-2);max-width:62ch;margin:0}
+  .lede strong{color:var(--ink)}
+  /* ---------- toc ---------- */
+  nav.toc{
+    display:flex;flex-wrap:wrap;gap:4px 6px;
+    padding:16px 0 4px;
+  }
+  nav.toc a{
+    display:inline-flex;align-items:center;min-height:36px;
+    padding:6px 12px;border:1px solid var(--line);border-radius:999px;
+    color:var(--ink-2);text-decoration:none;font-size:13.5px;font-weight:600;background:var(--paper);
+  }
+  nav.toc a:hover{border-color:var(--teal);color:var(--teal)}
+  /* ---------- sections ---------- */
+  section{padding-top:44px}
+  .sec-head{
+    display:flex;align-items:baseline;gap:14px;
+    border-bottom:1px solid var(--line-strong);
+    padding-bottom:10px;margin-bottom:20px;
+  }
+  .sec-num{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:13px;font-weight:700;color:var(--teal);letter-spacing:.06em;white-space:nowrap;
+  }
+  h2{
+    font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+    font-size:clamp(23px,4.4vw,30px);line-height:1.18;margin:0;font-weight:700;
+  }
+  h3{
+    font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+    font-size:19.5px;line-height:1.3;margin:26px 0 8px;font-weight:700;
+  }
+  p{margin:0 0 14px}
+  ul,ol{margin:0 0 16px;padding-left:22px}
+  li{margin-bottom:7px}
+  li::marker{color:var(--teal);font-weight:700}
+  .small{font-size:14px;color:var(--ink-2)}
+  .note{font-size:13.5px;color:var(--ink-3)}
+  /* veracity tags */
+  .tag{
+    display:inline-block;vertical-align:2px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+    padding:2px 7px;border-radius:3px;margin-right:7px;white-space:nowrap;
+  }
+  .tag-hecho{background:var(--teal-soft);color:var(--teal-deep)}
+  .tag-decision{background:var(--ink);color:#fff}
+  .tag-rec{background:var(--teal);color:#fff}
+  .tag-hip{background:var(--amber-bg);color:var(--amber)}
+  /* ---------- recommendation box ---------- */
+  .rec-box{
+    border:2px solid var(--teal-deep);
+    background:var(--teal-soft);
+    padding:26px clamp(18px,4vw,30px) 10px;
+    margin:6px 0 8px;
+  }
+  .rec-box .k{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);
+    margin-bottom:10px;
+  }
+  .rec-box .name{
+    font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+    font-size:clamp(24px,5vw,34px);line-height:1.15;font-weight:700;margin:0 0 12px;color:var(--teal-deep);
+  }
+  .rec-box p{color:var(--ink)}
+  .levels{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 16px}
+  .level{background:var(--paper);border:1px solid var(--line);padding:16px 18px 6px}
+  .level .lv{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal);margin-bottom:6px;
+  }
+  .level h4{font-family:Georgia,serif;font-size:17.5px;margin:0 0 8px;line-height:1.25}
+  .level p,.level li{font-size:14.5px}
+  /* ---------- context strip ---------- */
+  .ctx{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);margin:4px 0 18px}
+  .ctx>div{padding:16px 18px 8px;border-bottom:1px solid var(--line)}
+  .ctx>div:nth-child(odd){border-right:1px solid var(--line)}
+  .ctx>div:nth-last-child(-n+2){border-bottom:none}
+  .ctx .ck{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:5px}
+  .ctx p{font-size:14.5px;margin-bottom:10px}
+  /* ---------- arguments ---------- */
+  .arg{border-top:1px solid var(--line);padding:22px 0 6px;display:grid;grid-template-columns:64px 1fr;gap:6px 18px}
+  .arg:first-of-type{border-top:none;padding-top:4px}
+  .arg .n{
+    font-family:Georgia,serif;font-size:38px;line-height:1;color:var(--teal);font-weight:700;
+  }
+  .arg h3{margin:2px 0 8px}
+  .arg .body{grid-column:2}
+  .arg .body p:last-child{margin-bottom:10px}
+  .pull{
+    border-left:3px solid var(--teal);
+    padding:4px 0 4px 16px;margin:14px 0 16px;
+    font-family:Georgia,serif;font-style:italic;font-size:17.5px;line-height:1.45;color:var(--teal-deep);
+  }
+  /* ---------- tables ---------- */
+  .table-wrap{margin:6px 0 10px}
+  table{border-collapse:collapse;width:100%;font-size:14.5px}
+  caption{text-align:left;font-size:13.5px;color:var(--ink-2);padding-bottom:10px}
+  th,td{border:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left}
+  thead th{background:var(--ink);color:#fff;font-weight:700;font-size:13.5px;line-height:1.35}
+  thead th.win{background:var(--teal-deep)}
+  tbody th{font-weight:600;background:var(--paper-2);width:34%}
+  td.score{text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;font-size:15px;width:15%}
+  td.score.win{background:var(--teal-soft);color:var(--teal-deep)}
+  tr.total td,tr.total th{background:var(--paper-3);font-weight:700}
+  tr.total td.score{font-size:17px}
+  .w2{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;font-weight:700;color:var(--teal);letter-spacing:.05em}
+  /* bars */
+  .bars{margin:18px 0 6px;display:grid;gap:12px}
+  .bar-row{display:grid;grid-template-columns:170px 1fr 52px;gap:12px;align-items:center;font-size:13.5px}
+  .bar-row .bl{font-weight:600;line-height:1.3}
+  .bar-track{height:14px;background:var(--paper-3);position:relative}
+  .bar-fill{position:absolute;inset:0 auto 0 0;background:var(--ink-3)}
+  .bar-fill.win{background:var(--teal)}
+  .bar-fill.raw{background:transparent;border:1px dashed var(--ink-3);height:6px;top:4px}
+  .bar-row .bv{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;text-align:right}
+  .bars .legend{font-size:12.5px;color:var(--ink-3)}
+  /* ---------- figures ---------- */
+  .figs{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);margin:4px 0 14px}
+  .fig{padding:14px 12px 10px;border-right:1px solid var(--line)}
+  .fig:last-child{border-right:none}
+  .fig .fv{font-family:Georgia,serif;font-size:19px;font-weight:700;color:var(--teal-deep);line-height:1.2}
+  .fig .fl{font-size:12px;color:var(--ink-2);line-height:1.4;margin-top:4px}
+  /* ---------- risks ---------- */
+  .risk{border:1px solid var(--line);padding:18px 20px 8px;margin-bottom:14px;background:var(--paper)}
+  .risk h4{font-family:Georgia,serif;font-size:17.5px;margin:0 0 6px;line-height:1.3}
+  .risk .mit{background:var(--paper-2);border-top:1px solid var(--line);margin:12px -20px 0;padding:12px 20px 4px}
+  .risk .mit .mk{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+  /* ---------- plan ---------- */
+  .plan{display:grid;gap:0;border-top:1px solid var(--line-strong)}
+  .step{display:grid;grid-template-columns:110px 1fr;gap:6px 20px;padding:18px 0 8px;border-bottom:1px solid var(--line)}
+  .step .when{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;font-weight:700;color:var(--teal);letter-spacing:.04em;text-transform:uppercase;padding-top:3px}
+  .step h4{font-family:Georgia,serif;font-size:18px;margin:0 0 6px}
+  .step p,.step li{font-size:15px}
+  /* ---------- discarded ---------- */
+  .disc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:4px 0 8px}
+  .disc>div{border:1px solid var(--line);padding:16px 18px 6px}
+  .disc h4{font-family:Georgia,serif;font-size:17px;margin:0 0 8px}
+  .disc li{font-size:14.5px}
+  .strike{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:1.5px}
+  /* ---------- closing ---------- */
+  .closing{
+    margin-top:48px;border:2px solid var(--line-strong);padding:26px clamp(18px,4vw,30px) 12px;background:var(--paper-2);
+  }
+  .closing h2{margin-bottom:12px}
+  .closing .quote{
+    font-family:Georgia,serif;font-size:19px;line-height:1.5;font-style:italic;color:var(--teal-deep);
+    border-left:3px solid var(--teal);padding-left:16px;margin:16px 0 20px;
+  }
+  .approve{list-style:none;padding:0;margin:0 0 14px}
+  .approve li{
+    display:flex;gap:12px;align-items:flex-start;
+    background:var(--paper);border:1px solid var(--line);padding:13px 16px;margin-bottom:9px;font-size:15px;
+  }
+  .approve .box{
+    flex:0 0 auto;width:19px;height:19px;border:2px solid var(--teal);border-radius:3px;margin-top:3px;
+  }
+  .approve li strong{display:block}
+  footer.doc{
+    margin-top:36px;padding-top:16px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--ink-3);line-height:1.55;
+  }
+  @media (max-width:720px){
+    .levels,.ctx,.disc{grid-template-columns:1fr}
+    .ctx>div:nth-child(odd){border-right:none}
+    .ctx>div{border-bottom:1px solid var(--line)!important}
+    .ctx>div:last-child{border-bottom:none!important}
+    .figs{grid-template-columns:1fr 1fr}
+    .fig{border-bottom:1px solid var(--line)}
+    .fig:last-child{border-bottom:none}
+    .arg{grid-template-columns:44px 1fr}
+    .arg .n{font-size:30px}
+    .step{grid-template-columns:1fr}
+    .bar-row{grid-template-columns:1fr 52px}
+    .bar-track{grid-column:1/-1;order:3}
+    table{font-size:13px}
+    th,td{padding:7px 7px}
+    td.score{font-size:13.5px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- ============ ENCABEZADO ============ -->
+  <header class="doc-head">
+    <div class="doc-meta">
+      <span>Marca personal · Robin Calvo</span>
+      <span><b>Fase 4 de 6</b></span>
+      <span>Documento de trabajo</span>
+      <span>Punto de validación 2</span>
+    </div>
+    <h1>Recomendación
+      <span class="thin">Entre los tres territorios de la Fase 3, una dirección — y las razones para defenderla frente a la suma cruda.</span>
+    </h1>
+    <p class="lede">La Fase 3 dejó tres territorios evaluados sin recomendar. Esta fase recomienda: <strong>el Territorio 01, «El Arquitecto de Loyalty», como dirección, con un solo elemento prestado del 02 — la capa de construcción con IA como evidencia distintiva de segundo nivel, con peso alto.</strong> El Territorio 03, que ganó la suma cruda, queda segundo; el 02 puro, tercero. Abajo está la argumentación completa, la tabla reponderada y los riesgos de la dirección elegida con su mitigación.</p>
+  </header>
+
+  <nav class="toc" aria-label="Contenido">
+    <a href="#recomendacion">La recomendación</a>
+    <a href="#argumentos">Argumentos</a>
+    <a href="#descartado">Qué se descarta</a>
+    <a href="#ponderada">Tabla ponderada</a>
+    <a href="#riesgos">Riesgos y mitigación</a>
+    <a href="#arranque">Plan de arranque</a>
+    <a href="#aprobacion">Aprobación</a>
+  </nav>
+
+  <!-- ============ 01 LA RECOMENDACIÓN ============ -->
+  <section id="recomendacion">
+    <div class="sec-head"><span class="sec-num">01</span><h2>La recomendación</h2></div>
+
+    <div class="rec-box">
+      <div class="k">Dirección recomendada · Nombre de trabajo</div>
+      <p class="name">«El Arquitecto de Loyalty — que también construye»</p>
+      <p><span class="tag tag-rec">Recomendación</span>El Territorio 01 manda en el titular, en el orden de los casos y en el primer pantallazo de cada canal. La construcción con IA — el elemento más distintivo del Territorio 02 — no lidera: <strong>prueba</strong>. Aparece como evidencia de segundo nivel, con peso alto, después de que la escala corporativa ya pasó el filtro.</p>
+      <div class="levels">
+        <div class="level">
+          <div class="lv">Nivel 1 · El titular</div>
+          <h4>El Arquitecto de Loyalty</h4>
+          <p>La especialidad dicha con el vocabulario de las vacantes: ecosistema, plataforma, journeys, membresías. Es lo que el reclutador busca y lo que filtra en ~15 segundos.</p>
+        </div>
+        <div class="level">
+          <div class="lv">Nivel 2 · La evidencia distintiva</div>
+          <h4>Que también construye (con IA)</h4>
+          <p>Un ecosistema entero construido y operando — 6 marcas, 8 sitios, sistemas con IA en ~6 meses — como prueba fresca de ejecución, en su propia sección, nunca en el titular.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3>Decisiones previas que esta recomendación respeta</h3>
+    <div class="ctx">
+      <div>
+        <div class="ck">Arquitectura</div>
+        <p><span class="tag tag-decision">Decisión</span>Independencia mutua Robin ↔ Customer House: cuando habla Robin, manda Robin; cuando habla Customer House, manda la casa. Entidades independientes, mutuamente referenciales. La capa IA se narra desde Robin, no desde la casa.</p>
+      </div>
+      <div>
+        <div class="ck">Idioma</div>
+        <p><span class="tag tag-decision">Decisión</span>Inglés principal en LinkedIn, CV y portafolio; español como espejo. La dirección se formula primero en inglés y se traduce, no al revés.</p>
+      </div>
+      <div>
+        <div class="ck">Peso público</div>
+        <p><span class="tag tag-decision">Decisión</span>Empleo dominante, consultoría mínima, e IA con el mayor peso <em>veraz</em> posible. Esta recomendación es la forma de cumplir esa instrucción sin inflar la IA hasta volverla titular.</p>
+      </div>
+      <div>
+        <div class="ck">Veracidad de la capa IA</div>
+        <p><span class="tag tag-hecho">Hecho</span>Robin dirige y construye con IA: su portafolio, el ecosistema de Customer House y sus sistemas. No se afirma que haya construido agentes ni aplicado IA a segmentación o churn en un empleo, porque no ocurrió.</p>
+      </div>
+    </div>
+
+    <h3>Las cifras que sostienen la dirección</h3>
+    <p class="small">Solo cifras oficiales de la Hoja maestra de trayectoria. Son el Nivel 1: abren cada caso antes de que aparezca cualquier mención a IA.</p>
+    <div class="figs" role="table" aria-label="Cifras oficiales">
+      <div class="fig"><div class="fv">1M → 2.5M</div><div class="fl">Miembros de Walmart Pass bajo su liderazgo como Product Owner</div></div>
+      <div class="fig"><div class="fv">33% → 55%</div><div class="fl">Participación de la membresía en las ventas de e-commerce</div></div>
+      <div class="fig"><div class="fv">6% → 16%</div><div class="fl">Clientes activos que usaron un beneficio, en 3 meses (Programa de Beneficios)</div></div>
+      <div class="fig"><div class="fv">×8</div><div class="fl">Ventas mensuales de Walmart Educación (~500 → ~4,000 programas)</div></div>
+      <div class="fig"><div class="fv">133%</div><div class="fl">De la meta de registros de MinisoLove (MINISO México)</div></div>
+    </div>
+    <p class="note">Fuente: Hoja maestra de experiencia del fundador (Notion), que prevalece sobre cualquier otra versión. Ninguna cifra de esta página promete un resultado de empleo: la recomendación ordena evidencia, no garantiza entrevistas.</p>
+  </section>
+
+  <!-- ============ 02 ARGUMENTOS ============ -->
+  <section id="argumentos">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Los cinco argumentos</h2></div>
+
+    <div class="arg">
+      <div class="n">1</div>
+      <h3>El filtro manda</h3>
+      <div class="body">
+        <p><span class="tag tag-hecho">Hecho · Fase 1</span>El reclutador lee LinkedIn en ~15 segundos y su primer filtro es la <strong>relevancia actual</strong>: título, escala y contexto comparable. No es una opinión de esta fase: es el mecanismo documentado en la investigación de mercado de la Fase 1, y coincide con la experiencia del propio fundador — tras casi 6 meses de búsqueda, las entrevistas llegaron porque reclutadores lo encontraron por su perfil, no por postulaciones.</p>
+        <p>Solo el Territorio 01 pasa ese filtro sin fricción. Dice exactamente la especialidad que las vacantes de loyalty y memberships buscan, con el vocabulario que esas vacantes usan: <em>ecosistema, plataforma, journeys</em>. Los otros dos territorios obligan al lector a traducir («¿construye con IA… entonces es técnico?», «¿growth… entonces es performance?») y cada traducción, en 15 segundos, es una fricción que cuesta el pase al siguiente filtro.</p>
+        <div class="pull">Si el primer pantallazo exige una explicación, la dirección está mal ordenada — por buena que sea la explicación.</div>
+      </div>
+    </div>
+
+    <div class="arg">
+      <div class="n">2</div>
+      <h3>La suma cruda engaña: el 44 del Territorio 03</h3>
+      <div class="body">
+        <p><span class="tag tag-hecho">Hecho · Fase 3</span>En la suma cruda de la Fase 3, el Territorio 03 «Growth Through Loyalty» obtuvo 44/50, por encima del 01 (42) y del 02 (40). Ese 44 se construye con amplitud y viabilidad: puntúa alto en criterios de ejecución y de alcance hacia roles adyacentes.</p>
+        <p><span class="tag tag-hecho">Hecho · Fase 1</span>Pero su palabra central es la trampa documentada en la Fase 1: en las vacantes reales, «growth» a secas significa <strong>paid media y performance</strong> — el hueco declarado del fundador. Liderar con esa palabra no abre los roles de growth: abre los roles equivocados, donde la primera entrevista técnica expone el hueco. La amplitud comprada con el término equivocado <strong>cuesta entrevistas en vez de ganarlas</strong>.</p>
+        <p>Y la amplitud real no se pierde al descartarlo: los roles de CRM y lifecycle se alcanzan desde el 01 con palabras clave secundarias buscables en LinkedIn y CV, sin necesidad de poner «growth» en la punta. La única forma aprobada de la palabra sobrevive subordinada, dentro de la frase <em>«growing through loyalty and memberships»</em>.</p>
+      </div>
+    </div>
+
+    <div class="arg">
+      <div class="n">3</div>
+      <h3>El 02 puro agrava su propio riesgo nº 1</h3>
+      <div class="body">
+        <p><span class="tag tag-hip">Hipótesis del fundador</span>La sospecha documentada del Territorio 02 es que lo perciban <strong>junior o freelancer</strong> — la misma sospecha que el fundador tiene sobre dos procesos de loyalty que no avanzaron. Es una hipótesis suya, no un hecho confirmado, pero es el riesgo que el propio territorio declara como principal.</p>
+        <p>Liderar con «construye con IA» antes que con la escala corporativa alimenta exactamente esa lectura: en el primer pantallazo, «el que construye» se lee técnico e independiente; «el que llevó una membresía de 1M a 2.5M miembros» se lee ejecutivo. El orden no es un detalle de estilo — es la diferencia entre pasar el filtro de seniority y caer en el de proveedor.</p>
+        <div class="pull">La IA rinde más como prueba que como titular: las cifras de Walmart y MINISO abren; la construcción con IA diferencia después.</div>
+        <p>Diferencia, además, contra el competidor correcto: no contra otros constructores, sino contra los demás candidatos de loyalty, que traen trayectoria comparable pero ninguna evidencia construida y operando fuera del corporativo.</p>
+      </div>
+    </div>
+
+    <div class="arg">
+      <div class="n">4</div>
+      <h3>El elemento prestado resuelve el punto débil del 01</h3>
+      <div class="body">
+        <p><span class="tag tag-hecho">Hecho · Fase 3</span>El punto débil declarado del Territorio 01 es la diferenciación: «arquitecto de loyalty» es preciso, pero otro candidato senior de loyalty puede decir algo parecido. La capa prestada del 02 ataca justo ahí.</p>
+        <p>Entre dos arquitectos de loyalty, gana el que además puede mostrar un ecosistema entero construido y operando: <strong>6 marcas, 8 sitios y sistemas con IA levantados en ~6 meses</strong>. Esa evidencia hace tres trabajos a la vez:</p>
+        <ul>
+          <li><strong>Convierte el periodo fuera del corporativo en la evidencia más fresca</strong>, en vez de dejarlo como un hueco que hay que explicar.</li>
+          <li><strong>Cumple la instrucción del fundador</strong> de dar a la IA el mayor peso posible — peso alto, en sección propia y con casos — <strong>sin violar la veracidad</strong>: dirige y construye con IA; no agentes, no IA en segmentación ni churn.</li>
+          <li><strong>Mantiene la arquitectura aprobada</strong>: la evidencia se presenta como obra de Robin que refiere a Customer House como entidad independiente, no como «su negocio» vendiendo servicios.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="arg">
+      <div class="n">5</div>
+      <h3>Recomendar también es descartar</h3>
+      <div class="body">
+        <p>Una dirección híbrida sin descartes explícitos termina en un perfil que dice todo y no filtra nada. Por eso la recomendación incluye, con la misma firmeza, lo que <strong>no</strong> se toma de cada territorio perdedor — ver la sección siguiente.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 QUÉ SE DESCARTA ============ -->
+  <section id="descartado">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Qué se descarta, y qué sobrevive</h2></div>
+    <div class="disc">
+      <div>
+        <h4>Del Territorio 02 — se descarta</h4>
+        <ul>
+          <li><span class="strike">El titular liderado por IA</span> — la IA no abre ningún canal; abre la escala.</li>
+          <li><span class="strike">Cualquier claim técnico</span> — nada de agentes, automatización de segmentación o churn con IA: no es veraz.</li>
+        </ul>
+        <p class="small"><strong>Sobrevive:</strong> la construcción con IA como evidencia de segundo nivel, con peso alto, en sección propia («Construido con IA»).</p>
+      </div>
+      <div>
+        <h4>Del Territorio 03 — se descarta</h4>
+        <ul>
+          <li><span class="strike">«Growth» en titulares</span> — activa la expectativa de paid media, su hueco declarado.</li>
+          <li><span class="strike">Los diagramas de loop como recurso principal</span> — explican el método, pero no pasan el filtro de 15 segundos.</li>
+        </ul>
+        <p class="small"><strong>Sobrevive:</strong> la palabra solo subordinada — <em>«growing through loyalty and memberships»</em> — y el vocabulario de ecosistemas como palabras clave secundarias.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 TABLA PONDERADA ============ -->
+  <section id="ponderada">
+    <div class="sec-head"><span class="sec-num">04</span><h2>La tabla, reponderada por el objetivo</h2></div>
+
+    <p><span class="tag tag-decision">Criterio de ponderación</span>La Fase 3 sumó los 10 criterios en crudo, como si todos pesaran igual. No pesan igual: el objetivo declarado del fundador es <strong>empleo senior primero</strong>. Por eso esta tabla repite los mismos 10 criterios y las mismas calificaciones base, pero pondera <strong>×2 los dos criterios atados directamente a ese objetivo</strong>: <em>relevancia para reclutadores senior</em> y <em>capacidad de generar entrevistas</em>. La ponderación no refleja un gusto del equipo: refleja el objetivo que el fundador fijó y confirmó en la Fase 2.</p>
+    <p class="small">Nota de método: la dirección recomendada se evalúa como <strong>01 + capa IA</strong>. Frente al 01 puro de la Fase 3 (42 crudos), la capa prestada hace dos movimientos: sube <em>Diferenciación</em> de 3 a 5 (<strong>+2</strong>) y baja <em>Facilidad de implementación</em> de 4 a 3 (<strong>−1</strong>), porque hay una sección más que construir y mantener. Neto: <strong>42 + 2 − 1 = 43</strong> de equivalente crudo. Las calificaciones del 03 y del 02 puro son las de la Fase 3, sin tocar.</p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Calificaciones 1–5 por criterio. Máximo crudo: 50 · Máximo ponderado: 60 (los dos criterios ×2 aportan hasta 10 puntos extra).</caption>
+        <thead>
+          <tr>
+            <th scope="col">Criterio</th>
+            <th scope="col" class="win">01 + capa IA<br><span style="font-weight:400">Dirección recomendada</span></th>
+            <th scope="col">03<br><span style="font-weight:400">Growth Through Loyalty</span></th>
+            <th scope="col">02 puro<br><span style="font-weight:400">El Ejecutivo que Construye</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Coherencia estratégica</th><td class="score win">5</td><td class="score">5</td><td class="score">4</td></tr>
+          <tr><th scope="row">Diferenciación</th><td class="score win">5</td><td class="score">4</td><td class="score">5</td></tr>
+          <tr><th scope="row">Relevancia para reclutadores senior <span class="w2">×2</span></th><td class="score win">5</td><td class="score">3</td><td class="score">3</td></tr>
+          <tr><th scope="row">Reconocimiento</th><td class="score win">4</td><td class="score">5</td><td class="score">4</td></tr>
+          <tr><th scope="row">Consistencia entre canales</th><td class="score win">4</td><td class="score">4</td><td class="score">4</td></tr>
+          <tr><th scope="row">Capacidad de generar entrevistas <span class="w2">×2</span></th><td class="score win">5</td><td class="score">3</td><td class="score">3</td></tr>
+          <tr><th scope="row">Viabilidad operativa</th><td class="score win">4</td><td class="score">5</td><td class="score">4</td></tr>
+          <tr><th scope="row">Escalabilidad</th><td class="score win">4</td><td class="score">5</td><td class="score">4</td></tr>
+          <tr><th scope="row">Facilidad de implementación</th><td class="score win">3</td><td class="score">5</td><td class="score">4</td></tr>
+          <tr><th scope="row">Costo-beneficio</th><td class="score win">4</td><td class="score">5</td><td class="score">5</td></tr>
+          <tr class="total"><th scope="row">Suma cruda (Fase 3, /50)</th><td class="score">43</td><td class="score">44</td><td class="score">40</td></tr>
+          <tr class="total"><th scope="row">Total ponderado (/60)</th><td class="score win">53</td><td class="score">50</td><td class="score">46</td></tr>
+          <tr class="total"><th scope="row">Lugar ponderado</th><td class="score win">1º</td><td class="score">2º</td><td class="score">3º</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bars" aria-hidden="true">
+      <div class="bar-row"><span class="bl">01 + capa IA — ponderado</span><span class="bv">53/60</span><span class="bar-track"><span class="bar-fill win" style="width:88.3%"></span></span></div>
+      <div class="bar-row"><span class="bl">03 — ponderado</span><span class="bv">50/60</span><span class="bar-track"><span class="bar-fill" style="width:83.3%"></span></span></div>
+      <div class="bar-row"><span class="bl">02 puro — ponderado</span><span class="bv">46/60</span><span class="bar-track"><span class="bar-fill" style="width:76.7%"></span></span></div>
+      <p class="legend">Lectura: el 03 gana la suma cruda por amplitud y viabilidad (5 en viabilidad, escalabilidad, facilidad y costo-beneficio), pero califica 3 en los dos criterios que deciden el objetivo. Al ponderarlos ×2, la dirección recomendada gana por 3 puntos — y el 02 puro, que empata en diferenciación, queda tercero porque también califica 3 donde el empleo se decide.</p>
+    </div>
+  </section>
+
+  <!-- ============ 05 RIESGOS ============ -->
+  <section id="riesgos">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Riesgos de la dirección elegida y mitigación</h2></div>
+    <p>La dirección recomendada no es la de menor riesgo absoluto — es la de mejor balance para el objetivo. Sus cuatro riesgos conocidos, cada uno con su mitigación ya incorporada al plan:</p>
+
+    <div class="risk">
+      <h4><span class="tag tag-hip">Riesgo A</span>Que «arquitecto» se lea teórico o consultor</h4>
+      <p>«Arquitecto» puede sonar a quien diseña desde fuera y no opera. En un perfil que además trae una empresa propia visible, la lectura «consultor» es el riesgo más serio de la dirección.</p>
+      <div class="mit"><span class="mk">Mitigación</span>
+        <p class="small" style="margin-top:6px">Cada afirmación va pegada a una cifra operada y a un rol propio delimitado. Los verbos mandan: «dirigí», «operé», «llevé de 1M a 2.5M» — nunca «diseñé» a secas. La delimitación «qué poseía yo / qué poseía el equipo» es, según los casos senior benchmarkados en la Fase 1, una señal de seniority en sí misma.</p>
+      </div>
+    </div>
+
+    <div class="risk">
+      <h4><span class="tag tag-hip">Riesgo B</span>Que la capa IA distraiga en empresas tradicionales</h4>
+      <p>Parte del mercado objetivo (retail y consumo tradicionales) puede leer «IA» como moda o como perfil técnico, y distraer del mensaje de loyalty en el primer contacto.</p>
+      <div class="mit"><span class="mk">Mitigación</span>
+        <p class="small" style="margin-top:6px">La IA vive en una sección propia — «Construido con IA» — ubicada <strong>después</strong> de los casos corporativos. Nunca aparece en el titular ni en el hero de LinkedIn. Quien no llegue a esa sección ya recibió el mensaje completo de Nivel 1; quien llegue, encuentra la diferenciación.</p>
+      </div>
+    </div>
+
+    <div class="risk">
+      <h4><span class="tag tag-hip">Riesgo C</span>Que el territorio se sienta estrecho para roles de ecosistemas</h4>
+      <p>Varias vacantes objetivo se titulan «ecosistema», CRM o lifecycle, no «loyalty». Un territorio demasiado literal podría quedar fuera de esas búsquedas.</p>
+      <div class="mit"><span class="mk">Mitigación</span>
+        <p class="small" style="margin-top:6px">La arquitectura de palabras clave de LinkedIn y CV incluye <strong>ecosistemas, CRM y lifecycle como términos secundarios buscables</strong> — en habilidades, experiencia y «Acerca de» — sin cederles el titular. Se es encontrable por el ecosistema y memorable por loyalty.</p>
+      </div>
+    </div>
+
+    <div class="risk">
+      <h4><span class="tag tag-hip">Riesgo D</span>Dependencia de un solo canal: LinkedIn</h4>
+      <p>La evidencia del fundador dice que las entrevistas llegan por LinkedIn; concentrar todo ahí deja la marca expuesta a un solo algoritmo y a una sola red.</p>
+      <div class="mit"><span class="mk">Mitigación</span>
+        <p class="small" style="margin-top:6px">El sistema de visibilidad de la fase de aplicaciones reparte la presencia entre tres vías: <strong>LinkedIn</strong> (descubrimiento), <strong>recomendaciones</strong> de pares y ex-jefes (validación senior) y la <strong>tarjeta digital</strong> reenfocada a ejecutivo (conversión en contacto directo). LinkedIn lidera, pero no es el único canal.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 PLAN DE ARRANQUE ============ -->
+  <section id="arranque">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Plan de arranque tras la aprobación</h2></div>
+    <p>En este orden, y por una razón: se empieza por el canal del que <em>sí</em> llegan las entrevistas. Cada paso deja el siguiente más fácil, porque todos heredan el mismo titular, el mismo orden de casos y las mismas cifras oficiales.</p>
+
+    <div class="plan">
+      <div class="step">
+        <div class="when">Semana 1</div>
+        <div>
+          <h4>1 · LinkedIn — el canal que convierte</h4>
+          <ul>
+            <li><strong>Titular</strong> loyalty-first con la fórmula del mercado: rol, industria, expertise y ubicación — sin «growth» a secas y sin IA.</li>
+            <li><strong>«Acerca de»</strong> como historia y propuesta de valor, no como copia del CV; cierra con el momento actual narrado según la narrativa aprobada en la Fase 2.</li>
+            <li><strong>Experiencia</strong> reescrita con las cifras oficiales de la Hoja maestra (mínimo 2–3 logros medibles por rol) y palabras clave secundarias: ecosistemas, CRM, lifecycle.</li>
+            <li>Perfil principal en inglés, con su espejo en español.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step">
+        <div class="when">Semana 2</div>
+        <div>
+          <h4>2 · Portafolio — reordenar al modelo de independencia</h4>
+          <ul>
+            <li><strong>Fuera el cierre de consultoría</strong>: el portafolio deja de terminar como pitch del Studio y cierra como candidato.</li>
+            <li><strong>Hero loyalty-first</strong>: la especialidad primero; la frase «growing through loyalty and memberships» solo subordinada.</li>
+            <li>Casos en el orden de la dirección: Walmart Pass, Programa de Beneficios, MINISO, Walmart Educación.</li>
+            <li>Nueva sección <strong>«Construido con IA»</strong> después de los casos: el ecosistema construido como evidencia, con sus límites de veracidad declarados.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step">
+        <div class="when">Semana 3</div>
+        <div>
+          <h4>3 · CV maestro alineado</h4>
+          <ul>
+            <li>Mismo titular, mismo orden y mismas cifras que LinkedIn y portafolio: el reclutador cruza los tres canales en minutos y no debe encontrar tres historias.</li>
+            <li>CV maestro en inglés; las variantes (loyalty, ecosistemas, CRM/lifecycle) se derivan de él sin reescribir la narrativa.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step">
+        <div class="when">Semana 4</div>
+        <div>
+          <h4>4 · Tarjeta digital reenfocada a ejecutivo</h4>
+          <ul>
+            <li>La tarjeta pasa a hablar como Robin ejecutivo: especialidad, cifras y contacto — el tercer canal del sistema de visibilidad.</li>
+            <li>La tarjeta actual, centrada en las tiendas, <strong>queda solo para el universo Customer House</strong>: no se mezcla con la búsqueda de empleo, conforme a la arquitectura de independencia mutua.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px">Sin costos en esta fase: el plan usa los canales y activos que ya existen. Cualquier costo de aplicación (fotografía, hosting, impresión) se cotiza en su fase correspondiente, con precios investigados y separados de las estimaciones.</p>
+  </section>
+
+  <!-- ============ 07 APROBACIÓN ============ -->
+  <section id="aprobacion">
+    <div class="closing">
+      <div class="sec-head" style="border-bottom:none;margin-bottom:4px"><span class="sec-num">07</span><h2>Aprobación del fundador</h2></div>
+      <p>Esta fase termina aquí, como terminó la Fase 2: con una decisión tuya. La dirección recomendada es <strong>«El Arquitecto de Loyalty — que también construye»</strong>: Territorio 01 al frente, la capa de construcción con IA como evidencia distintiva de segundo nivel con peso alto, y los descartes de la sección 03 aplicados sin excepción.</p>
+      <div class="quote">«Si apruebas la dirección, sigue la Fase 5: la lámina base de identidad (concepto, voz, color teal, tipografía, foto y una aplicación de ejemplo).»</div>
+      <p class="small" style="margin-bottom:12px">Responde con una de estas tres:</p>
+      <ul class="approve">
+        <li><span class="box" aria-hidden="true"></span><span><strong>Apruebo la dirección</strong>Pasamos a la Fase 5, la lámina base de identidad.</span></li>
+        <li><span class="box" aria-hidden="true"></span><span><strong>Apruebo con ajustes</strong>Dime qué ajustar — el peso de la capa IA, un descarte, un riesgo — y la recomendación se reemite antes de la lámina.</span></li>
+        <li><span class="box" aria-hidden="true"></span><span><strong>No apruebo</strong>La dirección vuelve a territorios con tu objeción por escrito, para que la siguiente propuesta responda a ella y no la rodee.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="doc">
+    <p><strong>Etiquetas de veracidad usadas en este documento:</strong> <em>Hecho</em> = dato de la Hoja maestra, de la investigación de la Fase 1 o de la evaluación de la Fase 3. <em>Decisión</em> = determinación del fundador en la Fase 2. <em>Hipótesis</em> = lectura no confirmada, señalada como tal (incluye la sospecha de percepción junior). <em>Recomendación</em> = juicio argumentado de esta fase, sujeto a la aprobación de arriba.</p>
+    <p>Fase 4 · Recomendación — Desarrollo de marca personal de Robin Calvo. Documento de trabajo; la única fuente de verdad de cifras es la Hoja maestra de trayectoria.</p>
+  </footer>
+
+</div>
+</body>
+</html>
