@@ -29,3 +29,19 @@ Kits y personalización para eventos memorables (despedidas de soltera y cumplea
 | 5 · Lámina base | [Lámina base de identidad](la-loca/fase-5-lamina-base.html) |
 | 6 · Aplicaciones | [Sistema de aplicaciones](la-loca/fase-6-aplicaciones.html) |
 | 7 · Expediente | [Expediente maestro](la-loca/expediente-maestro.html) |
+
+## Marca personal — Robin Calvo
+
+Marca personal profesional de Robin Calvo, independiente de Customer House: posicionamiento «Loyalty & Membership primero» para roles Senior Manager+ en loyalty, membresías, ecosistemas y CRM/lifecycle. Territorio aprobado: **«El Arquitecto de Loyalty»** (+ capa de construcción con IA). Identidad cromática derivada de su esencia validada: **T1 «Petróleo sobre crema»**.
+
+| Fase | Documento |
+|---|---|
+| 1 · Diagnóstico | [Investigación y diagnóstico](marca-personal/fase-1-diagnostico.html) |
+| 2 · Arquitectura | [Arquitectura y estrategia](marca-personal/fase-2-arquitectura.html) |
+| 3 · Territorios | [Tres territorios creativos](marca-personal/fase-3-territorios.html) |
+| 4 · Recomendación | [Recomendación: El Arquitecto de Loyalty](marca-personal/fase-4-recomendacion.html) |
+| 5 · Lámina base | [Lámina base (textos cerrados)](marca-personal/fase-5-lamina-base.html) |
+| Esencia | [Perfil de esencia validado](marca-personal/perfil-de-esencia.html) |
+| Color | [Territorios cromáticos — T1 elegido](marca-personal/territorios-cromaticos.html) |
+| 6 · Aplicaciones | [Aplicaciones en T1](marca-personal/fase-6-aplicaciones.html) |
+| 7 · Expediente | [Expediente maestro](marca-personal/expediente-maestro.html) |
