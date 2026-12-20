@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Arquitectura de productos — La Loca · Documento vigente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blanco:#FFFFFF; --tinta:#141412; --rojo:#E8420C; --naranja:#FF6B1A;
+  --amarillo:#FFC800; --azul:#2438D6; --verde:#0E7A3E; --rosa:#FF8FB1;
+  --gris:#F2F2F0; --linea:#141412;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--blanco);color:var(--tinta);font-family:'Archivo',system-ui,sans-serif;font-size:16px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+::selection{background:var(--amarillo);color:var(--tinta)}
+h1,h2,h3,.anton{font-family:'Anton',sans-serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase}
+.mono{font-family:'IBM Plex Mono',monospace}
+a{color:var(--azul)}
+
+/* ===== Barra superior / índice ===== */
+.topbar{position:sticky;top:0;z-index:50;background:var(--tinta);color:var(--blanco);border-bottom:4px solid var(--rojo)}
+.topbar-in{max-width:1280px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.topbar .brand{font-family:'Anton',sans-serif;font-size:20px;letter-spacing:.04em;margin-right:6px}
+.topbar .brand em{font-style:normal;color:var(--amarillo)}
+.topbar nav{display:flex;flex-wrap:wrap;gap:6px}
+.topbar nav a{color:var(--blanco);text-decoration:none;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;padding:8px 10px;border:2px solid #3a3a36;min-height:36px;display:inline-flex;align-items:center}
+.topbar nav a:hover{border-color:var(--amarillo);color:var(--amarillo)}
+.topbar nav a.activa{background:var(--rojo);border-color:var(--rojo);color:var(--blanco)}
+
+.layout{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:230px 1fr;gap:0}
+aside.indice{position:sticky;top:64px;align-self:start;padding:28px 18px 28px 20px;border-right:3px solid var(--tinta);max-height:calc(100vh - 64px);overflow:auto}
+aside.indice .etq{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--rojo);margin-bottom:12px}
+aside.indice a{display:block;color:var(--tinta);text-decoration:none;font-weight:700;font-size:14px;padding:9px 10px;border-left:6px solid transparent;margin-bottom:2px;min-height:36px}
+aside.indice a small{display:block;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:11px;color:#55554f}
+aside.indice a:hover{background:var(--gris)}
+aside.indice a.activa{border-left-color:var(--rojo);background:var(--gris)}
+aside.indice .nota{margin-top:18px;font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:1.6;border:2px solid var(--tinta);padding:10px}
+main{min-width:0;padding:0 28px 80px}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  aside.indice{display:none}
+  main{padding:0 16px 64px}
+}
+
+/* ===== Portada ===== */
+.portada{padding:44px 0 0}
+.portada .ficha-top{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.08em;padding:6px 10px;border:2px solid var(--tinta);display:inline-block}
+.tag.rojo{background:var(--rojo);color:var(--blanco);border-color:var(--rojo)}
+.tag.amarillo{background:var(--amarillo)}
+.tag.azul{background:var(--azul);color:var(--blanco);border-color:var(--azul)}
+.tag.verde{background:var(--verde);color:var(--blanco);border-color:var(--verde)}
+.tag.rosa{background:var(--rosa)}
+.portada h1{font-size:clamp(84px,17vw,220px);line-height:.88;margin:0;color:var(--tinta)}
+.portada h1 .rojo{color:var(--rojo)}
+.portada h2{font-size:clamp(30px,5.4vw,64px);line-height:1;margin:14px 0 0}
+.portada .firma{font-family:'Anton',sans-serif;font-size:clamp(20px,3vw,32px);text-transform:none;letter-spacing:0;margin-top:16px}
+.portada .firma span{color:var(--rojo)}
+.ficha{border:3px solid var(--tinta);margin-top:30px}
+.ficha .fila{display:grid;grid-template-columns:210px 1fr;border-bottom:2px solid var(--tinta)}
+.ficha .fila:last-child{border-bottom:none}
+.ficha .k{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.06em;padding:12px 14px;background:var(--tinta);color:var(--blanco)}
+.ficha .v{font-family:'IBM Plex Mono',monospace;font-size:13px;padding:12px 14px}
+@media(max-width:640px){.ficha .fila{grid-template-columns:1fr}.ficha .k{padding:8px 14px}}
+.aviso{margin-top:22px;background:var(--amarillo);border:3px solid var(--tinta);padding:16px 18px;font-weight:700;font-size:17px}
+.tira{display:flex;flex-wrap:wrap;margin-top:26px;border:3px solid var(--tinta)}
+.tira div{flex:1 1 140px;padding:12px 14px;border-right:2px solid var(--tinta)}
+.tira div:last-child{border-right:none}
+.tira b{font-family:'Anton',sans-serif;font-size:30px;display:block;line-height:1}
+.tira span{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em}
+.tira .c-rojo{background:var(--rojo);color:var(--blanco)} .tira .c-azul{background:var(--azul);color:var(--blanco)}
+.tira .c-verde{background:var(--verde);color:var(--blanco)} .tira .c-rosa{background:var(--rosa)}
+
+/* ===== Secciones ===== */
+section{padding-top:56px;scroll-margin-top:76px}
+.sec-head{border-top:6px solid var(--tinta);padding-top:18px;margin-bottom:22px}
+.sec-head .num{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;color:var(--rojo);letter-spacing:.1em}
+.sec-head h2{font-size:clamp(30px,4.6vw,52px);margin:4px 0 8px;line-height:1.02}
+.sec-head p{max-width:72ch;margin:0;font-size:16.5px}
+h3.sub{font-size:clamp(21px,3vw,30px);margin:34px 0 6px}
+h3.sub .mono{font-size:.55em;vertical-align:middle}
+p{max-width:78ch}
+strong{font-weight:800}
+
+/* Épocas */
+.epocas{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:3px solid var(--tinta);margin:22px 0}
+.epoca{padding:18px;border-right:2px solid var(--tinta)}
+.epoca:last-child{border-right:none}
+.epoca .letra{font-family:'Anton',sans-serif;font-size:44px;line-height:1}
+.epoca h3{font-size:19px;margin:6px 0}
+.epoca p{font-size:14.5px;margin:0}
+.epoca.a .letra{color:var(--verde)} .epoca.b .letra{color:var(--naranja)} .epoca.c .letra{color:var(--azul)}
+@media(max-width:820px){.epocas{grid-template-columns:1fr}.epoca{border-right:none;border-bottom:2px solid var(--tinta)}.epoca:last-child{border-bottom:none}}
+.regla{background:var(--tinta);color:var(--blanco);padding:18px 20px;font-size:16.5px}
+.regla b{color:var(--amarillo)}
+
+/* Modalidades */
+.modalidades{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+.mod{border:3px solid var(--tinta);padding:16px}
+.mod .n{font-family:'Anton',sans-serif;font-size:34px;line-height:1}
+.mod h3{font-size:18px;margin:6px 0 4px}
+.mod p{font-size:14px;margin:0}
+.mod.m1{box-shadow:8px 8px 0 var(--verde)} .mod.m2{box-shadow:8px 8px 0 var(--amarillo)} .mod.m3{box-shadow:8px 8px 0 var(--azul)}
+@media(max-width:820px){.modalidades{grid-template-columns:1fr}}
+
+/* Tablas de productos */
+.linea-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:38px;border-bottom:4px solid var(--tinta);padding-bottom:8px}
+.linea-head h3{font-size:clamp(24px,3.4vw,38px);margin:0}
+.linea-head .conteo{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;background:var(--tinta);color:var(--blanco);padding:5px 9px}
+.mod-head{font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:700;letter-spacing:.06em;margin:18px 0 0;padding:8px 12px;border:2px solid var(--tinta);border-bottom:none;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mod-head.listo{background:var(--verde);color:var(--blanco);border-color:var(--verde)}
+.mod-head.medida{background:var(--amarillo)}
+table{width:100%;border-collapse:collapse;border:2px solid var(--tinta);font-size:14.5px}
+th{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.06em;text-align:left;background:var(--gris);border-bottom:2px solid var(--tinta);padding:9px 12px}
+td{padding:9px 12px;border-bottom:1px solid #d8d8d2;vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.precio{font-family:'IBM Plex Mono',monospace;font-weight:700;white-space:nowrap;text-align:right}
+td.tiempo{font-family:'IBM Plex Mono',monospace;font-size:12.5px;white-space:nowrap}
+td.tiempo.alerta{color:var(--rojo);font-weight:700}
+td .nota-prod{display:block;font-size:12.5px;color:#55554f;font-weight:500}
+.chip-nuevo{display:inline-block;background:var(--azul);color:var(--blanco);font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:700;padding:2px 7px;margin-left:6px;vertical-align:middle}
+@media(max-width:640px){
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{border-bottom:2px solid var(--tinta);padding:8px 0}
+  tr:last-child{border-bottom:none}
+  td{border-bottom:none;padding:3px 12px}
+  td.precio{text-align:left;font-size:16px}
+  td.precio::before{content:"PRECIO · ";font-size:11px;color:#55554f}
+  td.tiempo::before{content:"TIEMPO · ";font-size:11px;color:#55554f}
+  td.tiempo.alerta::before{color:var(--rojo)}
+}
+.leyenda{font-family:'IBM Plex Mono',monospace;font-size:12px;margin-top:10px}
+.leyenda b{color:var(--rojo)}
+.ocultos{border:3px solid var(--tinta);background:var(--gris);padding:18px 20px;margin-top:30px}
+.ocultos h3{font-size:22px;margin:0 0 8px}
+.ocultos ul{margin:8px 0;padding-left:20px;font-size:14.5px}
+.ocultos .total{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;background:var(--tinta);color:var(--blanco);display:inline-block;padding:7px 11px;margin-top:8px}
+
+/* Estados §2 */
+.estado{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.04em;padding:4px 8px;white-space:nowrap;display:inline-block;border:2px solid var(--tinta)}
+.estado.parcial{background:var(--amarillo)}
+.estado.faltante{background:var(--rojo);color:var(--blanco);border-color:var(--rojo)}
+.estado.clave{background:var(--tinta);color:var(--amarillo)}
+.estado.noimp{background:var(--blanco)}
+.decisiones{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0}
+.dec{border:3px solid var(--tinta);padding:14px 16px;font-size:15px}
+.dec b{font-family:'Anton',sans-serif;font-size:22px;display:block;margin-bottom:2px}
+@media(max-width:700px){.decisiones{grid-template-columns:1fr}}
+.sistema{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.sis{padding:16px;border:3px solid var(--tinta)}
+.sis h3{font-size:19px;margin:0 0 4px}
+.sis p{font-size:14px;margin:0}
+.sis.s1{background:var(--rosa)} .sis.s2{background:var(--amarillo)} .sis.s3{background:var(--azul);color:var(--blanco)}
+@media(max-width:820px){.sistema{grid-template-columns:1fr}}
+
+/* Fichas §3 */
+.ficha-linea{border:3px solid var(--tinta);margin:22px 0}
+.ficha-linea>h3{font-size:24px;margin:0;padding:14px 18px;border-bottom:3px solid var(--tinta);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}
+.ficha-linea.despedida>h3{background:var(--rojo);color:var(--blanco)}
+.ficha-linea.perrito>h3{background:var(--verde);color:var(--blanco)}
+.ficha-linea.perso>h3{background:var(--azul);color:var(--blanco)}
+.ficha-linea .cuerpo{padding:6px 18px 16px}
+.ficha-linea dl{display:grid;grid-template-columns:170px 1fr;gap:0;margin:10px 0}
+.ficha-linea dt{font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:700;letter-spacing:.05em;padding:10px 10px 10px 0;border-bottom:1px solid #d8d8d2}
+.ficha-linea dd{margin:0;padding:10px 0;border-bottom:1px solid #d8d8d2;font-size:14.5px}
+.ficha-linea dl>div{display:contents}
+@media(max-width:640px){.ficha-linea dl{grid-template-columns:1fr}.ficha-linea dt{border-bottom:none;padding-bottom:0}.ficha-linea dd{padding-top:2px}}
+.alerta-caja{border:3px solid var(--rojo);background:#FFF1EC;padding:12px 16px;font-weight:700;margin:12px 0}
+
+/* Precios §4 */
+.precios-grid{columns:3;column-gap:26px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;border:3px solid var(--tinta);padding:16px 18px}
+.precios-grid div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dotted #bdbdb4;break-inside:avoid}
+.precios-grid b{white-space:nowrap}
+.precios-grid h4{font-family:'Anton',sans-serif;font-size:16px;margin:10px 0 4px;break-inside:avoid}
+.precios-grid h4:first-child{margin-top:0}
+@media(max-width:900px){.precios-grid{columns:2}}
+@media(max-width:560px){.precios-grid{columns:1}}
+.tag-propuesto{background:var(--naranja);border:2px solid var(--tinta);font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:700;padding:3px 7px;white-space:nowrap;display:inline-block}
+.abiertas{counter-reset:ab;border:3px solid var(--tinta);margin-top:24px}
+.abiertas h3{font-size:22px;margin:0;padding:14px 18px;background:var(--amarillo);border-bottom:3px solid var(--tinta)}
+.abiertas ol{list-style:none;margin:0;padding:0}
+.abiertas li{counter-increment:ab;display:grid;grid-template-columns:52px 1fr;border-bottom:1px solid #d8d8d2;padding:12px 18px 12px 0;font-size:15px}
+.abiertas li:last-child{border-bottom:none}
+.abiertas li::before{content:counter(ab);font-family:'Anton',sans-serif;font-size:26px;text-align:center;color:var(--rojo)}
+
+/* Reglas §5 */
+.reglas{background:var(--tinta);color:var(--blanco);padding:24px 26px;font-family:'IBM Plex Mono',monospace;font-size:13.5px;line-height:1.75}
+.reglas .r{padding:10px 0;border-bottom:1px dashed #4a4a44}
+.reglas .r:last-child{border-bottom:none}
+.reglas b{color:var(--amarillo)}
+.reglas .verde{color:#7BD88F}.reglas .rosa{color:var(--rosa)}
+
+/* Cierre §6 */
+.cierre-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+@media(max-width:820px){.cierre-grid{grid-template-columns:1fr}}
+.bloque{border:3px solid var(--tinta);padding:18px 20px}
+.bloque h3{font-size:24px;margin:0 0 8px}
+.bloque.sobra h3{color:var(--naranja)} .bloque.falta h3{color:var(--rojo)}
+.bloque p,.bloque li{font-size:14.5px}
+.bloque ul{margin:6px 0;padding-left:20px}
+.contra{border:3px solid var(--tinta);margin:22px 0}
+.contra>h3{font-size:24px;margin:0;padding:14px 18px;background:var(--tinta);color:var(--blanco)}
+.contra article{padding:16px 18px;border-bottom:2px solid var(--tinta)}
+.contra article:last-child{border-bottom:none}
+.contra h4{font-family:'Archivo',sans-serif;font-weight:800;font-size:16.5px;margin:0 0 4px;text-transform:none}
+.contra h4 .n{font-family:'Anton',sans-serif;color:var(--rojo);font-size:20px;margin-right:8px}
+.contra p{font-size:14.5px;margin:4px 0}
+.contra .prevalece{font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:700;background:var(--amarillo);display:inline-block;padding:5px 9px;margin-top:6px}
+.reco{background:var(--rojo);color:var(--blanco);border:3px solid var(--tinta);padding:24px 26px;margin:26px 0;box-shadow:10px 10px 0 var(--tinta)}
+.reco h3{font-size:clamp(24px,3.4vw,36px);margin:0 0 10px}
+.reco p{font-size:16.5px;max-width:85ch}
+footer{margin-top:56px;border-top:6px solid var(--tinta);padding-top:16px}
+footer .fuentes{font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.8}
+button,.topbar nav a{min-height:36px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-in">
+  <span class="brand">LA <em>LOCA</em></span>
+  <nav id="navTop" aria-label="Índice">
+    <a href="#portada">PORTADA</a><a href="#s0">§0 CÓMO SE LEE</a><a href="#s1">§1 MAPA ÚNICO</a><a href="#s2">§2 BRIDE CLUB</a><a href="#s3">§3 FICHA POR LÍNEA</a><a href="#s4">§4 PRECIOS</a><a href="#s5">§5 REGLAS</a><a href="#s6">§6 CIERRE</a>
+  </nav>
+</div></div>
+
+<div class="layout">
+<aside class="indice" aria-label="Índice lateral">
+  <div class="etq">ÍNDICE · DOCUMENTO VIGENTE</div>
+  <a href="#portada">Portada<small>La Loca · Arquitectura de productos</small></a>
+  <a href="#s0">§0 · Cómo se lee<small>Tres épocas, una regla de lectura</small></a>
+  <a href="#s1">§1 · Mapa único<small>60 productos: línea → modalidad</small></a>
+  <a href="#s2">§2 · Capa Bride Club<small>Arquitectura 15-dic vs. tienda viva</small></a>
+  <a href="#s3">§3 · Ficha por línea<small>Contenido, empaque, ruta</small></a>
+  <a href="#s4">§4 · Tabla de precios<small>Reales y propuestos, separados</small></a>
+  <a href="#s5">§5 · Reglas que ya rigen<small>Ficha de producción</small></a>
+  <a href="#s6">§6 · Cierre<small>Sobra · falta · contradice · prevalece</small></a>
+  <div class="nota">CATÁLOGO TOTAL<br><b>60 productos</b><br>47 visibles · 13 ocultos<br><br>FOCO 19-DIC-2026<br>Despedida · Perrito · Personalización</div>
+</aside>
+
+<main>
+
+<!-- ============ PORTADA ============ -->
+<div class="portada" id="portada">
+  <div class="ficha-top">
+    <span class="tag rojo">DOCUMENTO VIGENTE</span>
+    <span class="tag amarillo">CONSOLIDADO · 19-DIC-2026</span>
+    <span class="tag azul">IDENTIDAD «LA PRODUCTORA»</span>
+  </div>
+  <h1>LA <span class="rojo">LOCA</span></h1>
+  <h2>Arquitectura<br>de productos</h2>
+  <p class="firma">Tú celebra. <span>La Loca produce.</span></p>
+
+  <div class="ficha" role="table" aria-label="Ficha del documento">
+    <div class="fila"><div class="k">ESTADO</div><div class="v">Documento vigente — manda sobre las piezas anteriores</div></div>
+    <div class="fila"><div class="k">CONSOLIDADO EL</div><div class="v">19-dic-2026 · Aprobado por Robin</div></div>
+    <div class="fila"><div class="k">FUENTES</div><div class="v">Catálogo vivo de loca.customerhouse.mx (60 productos) · Arquitectura comercial THE BRIDE CLUB (Notion, 15-dic-2026) · Expediente maestro «La Productora» (19-dic-2026)</div></div>
+    <div class="fila"><div class="k">ALCANCE</div><div class="v">Líneas Despedida, Perrito y Personalización · Modalidades, niveles, fichas, precios y decisiones abiertas</div></div>
+  </div>
+
+  <div class="aviso">Este documento manda sobre las dos piezas anteriores: donde se contradicen, aquí se dice cuál prevalece.</div>
+
+  <div class="tira" aria-label="Cifras del catálogo">
+    <div><b>60</b><span>PRODUCTOS EN CATÁLOGO</span></div>
+    <div class="c-verde"><b>47</b><span>VISIBLES EN TIENDA</span></div>
+    <div><b>13</b><span>OCULTOS POR EL FOCO</span></div>
+    <div class="c-rojo"><b>3</b><span>LÍNEAS DEL FOCO</span></div>
+    <div class="c-azul"><b>3</b><span>MODALIDADES OFICIALES</span></div>
+    <div class="c-rosa"><b>7</b><span>DECISIONES ABIERTAS · §4</span></div>
+  </div>
+</div>
+
+<!-- ============ §0 ============ -->
+<section id="s0">
+  <div class="sec-head">
+    <div class="num">SECCIÓN 0</div>
+    <h2>Cómo se lee</h2>
+    <p>Tres épocas conviven en La Loca. Este documento no las mezcla: las pone en orden y dice, en cada tema, cuál de las tres manda.</p>
+  </div>
+
+  <div class="epocas">
+    <div class="epoca a"><div class="letra">A</div><h3>La tienda viva</h3><p>Lo que hoy se vende y se cobra en loca.customerhouse.mx: 60 productos con precio y tiempo reales, tal cual están en el código. Es la única de las tres épocas que mueve dinero.</p></div>
+    <div class="epoca b"><div class="letra">B</div><h3>THE BRIDE CLUB · 15-dic</h3><p>La arquitectura comercial de despedidas: niveles, variantes novia/dama, Build Your Bride Club y add-ons. Se dibujó con la identidad ya retirada y sus precios nunca se validaron.</p></div>
+    <div class="epoca c"><div class="letra">C</div><h3>Expediente «La Productora» · 19-dic</h3><p>Identidad y modalidades vigentes. Declaró que los precios «todavía no existen»… mientras la tienda ya vendía 60 productos con precio.</p></div>
+  </div>
+
+  <div class="regla"><b>REGLA DE LECTURA —</b> Precios y operación = <b>la tienda</b>. Identidad y modalidades = <b>el expediente</b>. Niveles y sistema de kits de despedida = <b>Bride Club</b>, como capa por implementar.</div>
+</section>
+
+<!-- ============ §1 ============ -->
+<section id="s1">
+  <div class="sec-head">
+    <div class="num">SECCIÓN 1</div>
+    <h2>Mapa único</h2>
+    <p>Línea → modalidad → productos reales. Cada producto lleva su nombre, su precio real en MXN y el tiempo publicado en el sitio. Los tiempos marcados con <strong>⚠</strong> rompen la promesa de la marca: entrega en menos de una semana.</p>
+  </div>
+
+  <h3 class="sub">Las 3 modalidades oficiales <span class="mono">(Expediente «La Productora»)</span></h3>
+  <div class="modalidades">
+    <div class="mod m1"><div class="n">1</div><h3>Listo para festejar</h3><p>Prearmado: se compra y sale. Sin datos del cliente, sin espera de producción personalizada.</p></div>
+    <div class="mod m2"><div class="n">2</div><h3>A tu medida</h3><p>Base producida + nombre, fecha o diseño del cliente. Es la modalidad de la personalización.</p></div>
+    <div class="mod m3"><div class="n">3</div><h3>Producido desde cero</h3><p>La clienta arma pieza por pieza. En la tienda <strong>no es un producto</strong>: se resuelve por Personalizador, cotizador o WhatsApp, con una sola ficha.</p></div>
+  </div>
+
+  <!-- DESPEDIDA -->
+  <div class="linea-head"><h3>Línea Despedida</h3><span class="conteo">20 PRODUCTOS · TODOS VISIBLES</span></div>
+
+  <div class="mod-head listo"><span>MODALIDAD 1 · LISTO PARA FESTEJAR</span><span>8 PRODUCTOS</span></div>
+  <table><thead><tr><th>Producto</th><th style="text-align:right">Precio MXN</th><th>Tiempo del sitio</th></tr></thead><tbody>
+    <tr><td>Banda Team Bride</td><td class="precio">$49</td><td class="tiempo">Bajo pedido</td></tr>
+    <tr><td>Bata de satín</td><td class="precio">$399</td><td class="tiempo">1 a 3 días hábiles</td></tr>
+    <tr><td>Diadema Bride</td><td class="precio">$39</td><td class="tiempo">Bajo pedido</td></tr>
+    <tr><td>Velo de fiesta con peineta</td><td class="precio">$39</td><td class="tiempo">Bajo pedido</td></tr>
+    <tr><td>Globo metálico corazón 45 cm</td><td class="precio">$19</td><td class="tiempo">Bajo pedido</td></tr>
+    <tr><td>Globo metálico anillo 32″</td><td class="precio">$69</td><td class="tiempo">5 a 6 días</td></tr>
+    <tr><td>Sombrero vaquero Bride</td><td class="precio">$299</td><td class="tiempo">Bajo pedido</td></tr>
+    <tr><td>Set de props para fotos, 12 pzs</td><td class="precio">$249</td><td class="tiempo">Bajo pedido</td></tr>
+  </tbody></table>
+
+  <div class="mod-head medida"><span>MODALIDAD 2 · A TU MEDIDA</span><span>12 PRODUCTOS</span></div>
+  <table><thead><tr><th>Producto</th><th style="text-align:right">Precio MXN</th><th>Tiempo del sitio</th></tr></thead><tbody>
+    <tr><td>Tote The Bride, copas</td><td class="precio">$149</td><td class="tiempo">1 día hábil</td></tr>
+    <tr><td>Playera personalizada de despedida</td><td class="precio">$199</td><td class="tiempo">1 día hábil</td></tr>
+    <tr><td>Sudadera personalizada de despedida</td><td class="precio">$479</td><td class="tiempo">1 día hábil</td></tr>
+    <tr><td>Kit Despedida</td><td class="precio">$299</td><td class="tiempo">2 a 4 días</td></tr>
+    <tr><td>Banda con el nombre de la novia</td><td class="precio">$99</td><td class="tiempo">1 a 2 días</td></tr>
+    <tr><td>Bata de satín personalizada</td><td class="precio">$599</td><td class="tiempo alerta">1 a 3 semanas ⚠</td></tr>
+    <tr><td>Cilindro personalizado</td><td class="precio">$69</td><td class="tiempo">3 a 5 días hábiles</td></tr>
+    <tr><td>Tequileros personalizados del set</td><td class="precio">$69</td><td class="tiempo alerta">3 a 4 semanas ⚠</td></tr>
+    <tr><td>Planilla de tatuajes temporales</td><td class="precio">$399</td><td class="tiempo">Bajo pedido</td></tr>
+    <tr><td>Juegos de despedida para imprimir, 5 juegos</td><td class="precio">$249</td><td class="tiempo">Digital, al momento</td></tr>
+    <tr><td>Montón de stickers de tu despedida, 50 pzs</td><td class="precio">$449</td><td class="tiempo">3 a 5 días + envío</td></tr>
+    <tr><td>Planilla de stickers con foto de la novia</td><td class="precio">$149</td><td class="tiempo">Bajo pedido</td></tr>
+  </tbody></table>
+
+  <!-- PERRITO -->
+  <div class="linea-head"><h3>Línea Perrito</h3><span class="conteo">10 PRODUCTOS · TODOS VISIBLES</span></div>
+
+  <div class="mod-head listo"><span>MODALIDAD 1 · LISTO PARA FESTEJAR</span><span>4 PRODUCTOS</span></div>
+  <table><thead><tr><th>Producto</th><th style="text-align:right">Precio MXN</th><th>Tiempo del sitio</th></tr></thead><tbody>
+    <tr><td>Tote bag con diseño de perrito<span class="nota-prod">Diseño de catálogo, sin personalizar</span></td><td class="precio">$149</td><td class="tiempo">1 día hábil</td></tr>
+    <tr><td>Gorrito de fiesta para perro</td><td class="precio">$79</td><td class="tiempo">Bajo pedido</td></tr>
+    <tr><td>Juguete chillón para perro</td><td class="precio">$39</td><td class="tiempo">Bajo pedido</td></tr>
+    <tr><td>Montón de stickers de tu perrito, 50 pzs</td><td class="precio">$99</td><td class="tiempo">Bajo pedido</td></tr>
+  </tbody></table>
+
+  <div class="mod-head medida"><span>MODALIDAD 2 · A TU MEDIDA</span><span>6 PRODUCTOS</span></div>
+  <table><thead><tr><th>Producto</th><th style="text-align:right">Precio MXN</th><th>Tiempo del sitio</th></tr></thead><tbody>
+    <tr><td>Sudadera con la foto de tu perrito<span class="chip-nuevo">NUEVO · 19-DIC</span><span class="nota-prod">Antes de este producto, la misión «una sudadera con la foto de mi perrito» era imposible en la tienda.</span></td><td class="precio">$479</td><td class="tiempo">3 a 5 días</td></tr>
+    <tr><td>Bandana personalizada con su nombre</td><td class="precio">$199</td><td class="tiempo">Bajo pedido</td></tr>
+    <tr><td>Kit Cumpleaños Perruno</td><td class="precio">$299</td><td class="tiempo">2 a 7 días</td></tr>
+    <tr><td>Pastel para perro 700 g<span class="nota-prod">⚠ Ver contradicción nº 3 en §6: el expediente fija «sin comida».</span></td><td class="precio">$449</td><td class="tiempo">2 a 7 días</td></tr>
+    <tr><td>Montón personalizado con su foto, 50 pzs</td><td class="precio">$449</td><td class="tiempo">3 a 5 días + envío</td></tr>
+    <tr><td>Planilla de stickers con foto del perro</td><td class="precio">$149</td><td class="tiempo">Bajo pedido</td></tr>
+  </tbody></table>
+
+  <!-- PERSONALIZACIÓN -->
+  <div class="linea-head"><h3>Línea Personalización <span class="mono" style="font-size:13px">(transversal)</span></h3><span class="conteo">17 VISIBLES · BODA + CUMPLEAÑOS</span></div>
+  <p>Todos personalizables. Sus momentos —boda y cumpleaños— están en pausa, pero la personalización sigue vendiendo: es la modalidad «A tu medida» operando sobre esas dos líneas.</p>
+
+  <div class="mod-head medida"><span>ORIGEN · BODA</span><span>11 PRODUCTOS</span></div>
+  <table><thead><tr><th>Producto</th><th style="text-align:right">Precio MXN</th><th>Tiempo del sitio</th></tr></thead><tbody>
+    <tr><td>Tote bag personalizada</td><td class="precio">$149</td><td class="tiempo">1 día hábil</td></tr>
+    <tr><td>Playera personalizada</td><td class="precio">$199</td><td class="tiempo">1 día hábil</td></tr>
+    <tr><td>Sudadera personalizada</td><td class="precio">$479</td><td class="tiempo">1 día hábil</td></tr>
+    <tr><td>Vela recuerdito con etiqueta de los novios</td><td class="precio">$69</td><td class="tiempo alerta">7 a 10 días hábiles ⚠</td></tr>
+    <tr><td>Jabón artesanal mini con etiqueta</td><td class="precio">$39</td><td class="tiempo">4 a 10 días</td></tr>
+    <tr><td>Pantuflas personalizadas, par en set</td><td class="precio">$99</td><td class="tiempo alerta">Aprox. 4 semanas ⚠</td></tr>
+    <tr><td>Flats para invitadas, par en set</td><td class="precio">$119</td><td class="tiempo alerta">6 a 8 semanas ⚠</td></tr>
+    <tr><td>Abanico personalizado</td><td class="precio">$49</td><td class="tiempo">Bajo pedido</td></tr>
+    <tr><td>Cilindro personalizado 500 ml</td><td class="precio">$49</td><td class="tiempo">3 a 5 días hábiles</td></tr>
+    <tr><td>Papel de regalo personalizado, pliego 60×90</td><td class="precio">$299</td><td class="tiempo">Bajo pedido</td></tr>
+    <tr><td>Montón de stickers de tu boda, 100 pzs</td><td class="precio">$399</td><td class="tiempo">2 a 3 días hábiles</td></tr>
+  </tbody></table>
+
+  <div class="mod-head medida"><span>ORIGEN · CUMPLEAÑOS</span><span>6 PRODUCTOS</span></div>
+  <table><thead><tr><th>Producto</th><th style="text-align:right">Precio MXN</th><th>Tiempo del sitio</th></tr></thead><tbody>
+    <tr><td>Tote bag personalizada</td><td class="precio">$149</td><td class="tiempo">1 día hábil</td></tr>
+    <tr><td>Playera personalizada</td><td class="precio">$199</td><td class="tiempo">1 día hábil</td></tr>
+    <tr><td>Sudadera personalizada</td><td class="precio">$479</td><td class="tiempo">1 día hábil</td></tr>
+    <tr><td>Papel picado personalizado, 8 tiras × 5 m</td><td class="precio">$499</td><td class="tiempo">4 a 6 días</td></tr>
+    <tr><td>Piñata personalizada</td><td class="precio">$599</td><td class="tiempo alerta">7 a 15 días ⚠</td></tr>
+    <tr><td>Montón de stickers personalizado, 50 pzs</td><td class="precio">$449</td><td class="tiempo">3 a 5 días + envío</td></tr>
+  </tbody></table>
+
+  <p class="leyenda"><b>⚠ = rompe la promesa.</b> La promesa de la marca es entrega en menos de una semana (§5). Hoy la rompen 6 productos visibles: bata personalizada, tequileros, vela recuerdito, pantuflas, flats y piñata personalizada.</p>
+
+  <div class="ocultos">
+    <h3>Ocultos por el foco · 19-dic</h3>
+    <p style="margin:0;font-size:14.5px">13 productos con datos intactos que ya no se muestran. Ocultar no es borrar: todo sigue en el catálogo y se puede reactivar.</p>
+    <p style="margin:12px 0 0"><strong>Boda (4):</strong></p>
+    <ul>
+      <li>Abanico de palma — $39</li>
+      <li>Bolsitas de organza, paquete de 100 — $249</li>
+      <li>Burbujeros corazón, paquete de 48 — $9</li>
+      <li>Papel de regalo temático, 5 pliegos — $89</li>
+    </ul>
+    <p style="margin:10px 0 0"><strong>Cumpleaños (9):</strong></p>
+    <ul>
+      <li>Piñata mini dulcero — $79 · Globo metálico de letra o número — $19 · Globos látex #12, bolsa de 50 — $89 · Banner Feliz Cumpleaños — $29 · Velitas de cumpleaños, blíster de 6 — $25 · Confeti, sobre grande — $15 · Cajitas para dulces, docena — $89 · Gorritos de fiesta — $15 · Montón de stickers de cumpleaños, 50 pzs — $99</li>
+    </ul>
+    <p style="font-size:14.5px">Las subpáginas <span class="mono">/boda</span> y <span class="mono">/cumpleanos</span> quedaron «en pausa»: redirigen a despedida, perrito, personalizar y WhatsApp. <span class="mono">/despedida</span> y <span class="mono">/perrito</span> siguen vivas.</p>
+    <span class="total">TOTAL DEL CATÁLOGO: 60 PRODUCTOS · 47 VISIBLES · 13 OCULTOS</span>
+  </div>
+</section>
+
+<!-- ============ §2 ============ -->
+<section id="s2">
+  <div class="sec-head">
+    <div class="num">SECCIÓN 2 · 15-DIC-2026</div>
+    <h2>Capa THE BRIDE CLUB contra la tienda viva</h2>
+    <p>La arquitectura comercial de despedidas de diciembre, mapeada pieza por pieza contra lo que hoy existe en la tienda. Es una capa <strong>por implementar</strong>: casi nada de ella se vende todavía como fue pensada.</p>
+  </div>
+
+  <h3 class="sub">El sistema</h3>
+  <div class="sistema">
+    <div class="sis s1"><h3>LA LOCA</h3><p>Crea el universo: la marca que produce la fiesta completa.</p></div>
+    <div class="sis s2"><h3>THE BRIDE</h3><p>La protagonista. Tiene edición propia y la llave dorada del club — solo suya.</p></div>
+    <div class="sis s3"><h3>THE BRIDE CLUB</h3><p>El círculo de damas que celebra con ella.</p></div>
+  </div>
+  <p><strong>4 formas de compra:</strong> individual (punto de entrada) · kits prediseñados en 3 niveles, por persona · Build Your Bride Club · add-ons.</p>
+
+  <h3 class="sub">4 decisiones fijas de Robin</h3>
+  <div class="decisiones">
+    <div class="dec"><b>1 · LA ENTRADA</b>El producto individual es el punto de entrada al sistema.</div>
+    <div class="dec"><b>2 · EL ESTRELLA</b>El kit intermedio (Nivel 2) es el producto estrella.</div>
+    <div class="dec"><b>3 · LA EXPERIENCIA</b>El kit completo (Nivel 3) vende la experiencia, no piezas.</div>
+    <div class="dec"><b>4 · CANTIDADES MIXTAS</b>Libres: 1 de novia + N de damas, sin paquetes idénticos forzados.</div>
+  </div>
+
+  <h3 class="sub">Mapeo pieza por pieza</h3>
+  <table><thead><tr><th>Pieza de la arquitectura</th><th>Qué hay hoy en la tienda</th><th>Estado</th></tr></thead><tbody>
+    <tr><td><strong>Tote THE BRIDE</strong> — novia, con la llave en el diseño</td><td>Tote The Bride, copas $149: un solo diseño, sin la llave ni variante de novia diferenciada.</td><td><span class="estado parcial">PARCIAL</span></td></tr>
+    <tr><td><strong>Tote THE BRIDE CLUB</strong> — damas, tipográfica</td><td>No existe como diseño.</td><td><span class="estado faltante">FALTANTE</span></td></tr>
+    <tr><td><strong>Sudadera THE BRIDE</strong> — crema, espalda varsity</td><td>Sudadera personalizada de despedida $479, genérica: sin diseño varsity, sin variante novia.</td><td><span class="estado parcial">PARCIAL</span></td></tr>
+    <tr><td><strong>Sudadera CLUB</strong> — borgoña, espalda country club</td><td>No existe.</td><td><span class="estado faltante">FALTANTE</span></td></tr>
+    <tr><td><strong>Banda THE BRIDE</strong> — satín marfil, caligrafía</td><td>Banda con el nombre de la novia $99: personaliza el nombre; no es el diseño marfil.</td><td><span class="estado parcial">PARCIAL</span></td></tr>
+    <tr><td><strong>Banda CLUB</strong> — satín borgoña</td><td>Banda Team Bride $49, genérica.</td><td><span class="estado parcial">PARCIAL</span></td></tr>
+    <tr><td><strong>Scrunchies</strong> — de la novia (borgoña con moño) y del club (rojo)</td><td>No existen en la tienda.</td><td><span class="estado faltante">FALTANTE</span></td></tr>
+    <tr><td><strong>Sticker pack Drop 001</strong> — sobre de novia con exclusivos / sobre de dama, numerados</td><td>La tienda vende stickers por foto o genéricos (Planilla $149, Montón $449), no el sobre Drop 001. La colección existe como asset documentado en Notion, con depuración pendiente.</td><td><span class="estado faltante">FALTANTE COMO PRODUCTO</span></td></tr>
+    <tr><td><strong>La Llave del Club</strong> — pin-llavero dorado, solo la novia; incluida en kits, suelta solo reposición</td><td>No existe. Es el distintivo de la novia en todo el sistema.</td><td><span class="estado clave">FALTANTE CLAVE</span></td></tr>
+    <tr><td><strong>Tarjeta de edición</strong> — nombre + fecha + ciudad + nº de edición, incluida sin costo</td><td>No existe como pieza ni como paso del checkout.</td><td><span class="estado faltante">FALTANTE</span></td></tr>
+    <tr><td><strong>Nivel 1 · LA PREVIA</strong> — banda + tote + sticker pack + scrunchie + tarjeta, por persona</td><td>No se vende como nivel. Armado con piezas de hoy: $49 + $149 + $149 = <strong>$347</strong> — y aun así faltan scrunchie y tarjeta.</td><td><span class="estado noimp">NO IMPLEMENTADO</span></td></tr>
+    <tr><td><strong>Nivel 2 · THE BRIDE CLUB EXPERIENCE</strong> — el estrella: tote + sudadera + banda + sticker pack completo + scrunchie + tarjeta; presentación: la caja del evento</td><td>No se vende como nivel. En piezas sueltas suma $149 + $479 + $49 + $149 = <strong>$826</strong>, por encima del rango propuesto y sin scrunchie, tarjeta ni caja.</td><td><span class="estado noimp">NO IMPLEMENTADO</span></td></tr>
+    <tr><td><strong>Nivel 3 · THE ULTIMATE BRIDE EXPERIENCE</strong> — todo el N2 + stickers ampliados, vaso, abanico, parche, pin, tarjeta de juego y tarjeta de bienvenida</td><td>Vaso ≈ Cilindro personalizado $69 y tarjeta de juego ≈ Juegos para imprimir $249 (digital). Abanico no existe en la línea despedida; parche, pin, tarjeta de bienvenida y llave no existen.</td><td><span class="estado noimp">NO IMPLEMENTADO</span></td></tr>
+    <tr><td><strong>El Kit Despedida de la tienda</strong> — $299 por persona: banda Team Bride + velo + diadema + planilla de stickers</td><td>No corresponde a <strong>ningún</strong> nivel Bride Club: es un cuarto armado, propio de la tienda. Su precio cae en el rango propuesto del Nivel 1, pero su contenido es otro.</td><td><span class="estado parcial">ARMADO PROPIO</span></td></tr>
+    <tr><td><strong>Build Your Bride Club</strong> — armar por categorías con cantidades mixtas novia/damas, resumen visual con desglose por persona y precio confirmado antes de pagar. Reglas: personalizado de damas desde 3 piezas · 6+ piezas iguales −5% · 10+ −10% · urgente &lt;72 h +20% · plazo = la pieza más lenta</td><td>La tienda no tiene el constructor. Lo más cercano: Personalizador de prendas + cotizador (tote.customerhouse.mx) + WhatsApp — sin cantidades mixtas por variante, sin resumen visual ni reglas publicadas.</td><td><span class="estado noimp">NO IMPLEMENTADO</span></td></tr>
+    <tr><td><strong>Add-ons</strong> — vaso, abanico, parche, pin, identificador de vaso, tarjeta de juego</td><td>Solo el cilindro/vaso y los juegos digitales existen, como productos sueltos de otras líneas.</td><td><span class="estado parcial">PARCIAL</span></td></tr>
+  </tbody></table>
+</section>
+
+<!-- ============ §3 ============ -->
+<section id="s3">
+  <div class="sec-head">
+    <div class="num">SECCIÓN 3</div>
+    <h2>Ficha por línea</h2>
+    <p>Contenido tipo, empaque y ruta de compra de cada línea del foco — con las tres definiciones de «kit» que hoy conviven, dichas en voz alta.</p>
+  </div>
+
+  <div class="ficha-linea despedida">
+    <h3>Despedida <span class="mono" style="font-size:12px">20 PRODUCTOS · LÍNEA PRINCIPAL</span></h3>
+    <div class="cuerpo"><dl>
+      <div><dt>CONTENIDO TIPO · HOY (TIENDA)</dt><dd>El Kit Despedida por persona — banda + velo + diadema + planilla, $299, 2 a 4 días — y piezas sueltas.</dd></div>
+      <div><dt>CONTENIDO TIPO · BRIDE CLUB</dt><dd>Por implementar: niveles por persona N1 / N2 / N3 (§2).</dd></div>
+      <div><dt>CONTENIDO TIPO · EXPEDIENTE</dt><dd>Otra definición más: base cerrada para 8 personas — stickers de rol en español, cotillón en color de evento, tarjetas y sobres, tote de la novia.</dd></div>
+      <div><dt>EMPAQUE (BRIDE CLUB)</dt><dd>N1 en su tote + papel china + sello. N2 y N3 en la caja del evento (N3 suma listón y tarjeta de bienvenida). La tote del club es producto y empaque a la vez.</dd></div>
+      <div><dt>PERSONALIZACIÓN (BRIDE CLUB)</dt><dd>Cinco datos, una edición: nombre, fecha, ciudad, nº de edición y frase interna. Vive solo en la tarjeta de edición, el boleto de stickers, la manga de la sudadera y el vaso.</dd></div>
+      <div><dt>RUTAS DE COMPRA</dt><dd>Tienda (carrito y pago con Stripe) · <span class="mono">/despedida</span> · Personalizador · cotizador · WhatsApp.</dd></div>
+    </dl>
+    <div class="alerta-caja">Conviven TRES definiciones de «kit de despedida»: la de la tienda, la de niveles y la del expediente. Contradicción nº 2 — ver §6.</div>
+    </div>
+  </div>
+
+  <div class="ficha-linea perrito">
+    <h3>Perrito <span class="mono" style="font-size:12px">10 PRODUCTOS · HUECO DE MERCADO</span></h3>
+    <div class="cuerpo"><dl>
+      <div><dt>CONTENIDO TIPO · HOY (TIENDA)</dt><dd>Kit Cumpleaños Perruno — bandana + gorrito + banner + juguete, $299, 2 a 7 días. Ojo: el banner no se vende suelto; solo vive dentro del kit.</dd></div>
+      <div><dt>CONTENIDO TIPO · EXPEDIENTE</dt><dd>Base cerrada <strong>no comestible</strong>: banderín con nombre, gorro del festejado, set de stickers, tarjetas para invitados y papel china coordinado. La versión «A tu medida» suma la tote de su humano y la tarjeta del festejado con su foto; «desde cero» abre versión gato y «gotcha day».</dd></div>
+      <div><dt>EMPAQUE</dt><dd>El del kit, con su ficha.</dd></div>
+      <div><dt>RUTAS DE COMPRA</dt><dd>Tienda · <span class="mono">/perrito</span> · WhatsApp.</dd></div>
+      <div><dt>POSICIÓN</dt><dd>La línea es el hueco de mercado del expediente: nadie más vende el kit de fiesta no comestible personalizado para mascotas como producto central.</dd></div>
+    </dl></div>
+  </div>
+
+  <div class="ficha-linea perso">
+    <h3>Personalización <span class="mono" style="font-size:12px">TRANSVERSAL · 17 VISIBLES</span></h3>
+    <div class="cuerpo"><dl>
+      <div><dt>CONTENIDO TIPO</dt><dd>La pieza base del cliente (prenda o papel) con su diseño en DTF/vinil. Prendas base a 1 día hábil en las tres líneas: tote $149 · playera $199 · sudadera $479.</dd></div>
+      <div><dt>EMPAQUE</dt><dd>El de la pieza: faja, sobre o bolsa con etiqueta-ficha.</dd></div>
+      <div><dt>RUTAS DE COMPRA</dt><dd>Personalizador (ruta madre) · cotizador en tote.customerhouse.mx · WhatsApp con Nº de ficha.</dd></div>
+      <div><dt>ROL EN EL SISTEMA</dt><dd>La personalización es transversal: es la modalidad «A tu medida» y la puerta a «Producido desde cero».</dd></div>
+    </dl></div>
+  </div>
+</section>
+
+<!-- ============ §4 ============ -->
+<section id="s4">
+  <div class="sec-head">
+    <div class="num">SECCIÓN 4</div>
+    <h2>Tabla de precios</h2>
+    <p>Dos partes que nunca se mezclan: los precios <strong>reales</strong> de la tienda —los que cobran hoy— y los precios de la arquitectura Bride Club, marcados <span class="tag-propuesto">PROPUESTO — SIN VALIDAR</span> en cada renglón.</p>
+  </div>
+
+  <h3 class="sub">Parte A · Precios reales de la tienda <span class="mono">(detalle completo en §1)</span></h3>
+  <div class="precios-grid" aria-label="Lista de precios reales">
+    <h4>DESPEDIDA · LISTO</h4>
+    <div><span>Banda Team Bride</span><b>$49</b></div>
+    <div><span>Bata de satín</span><b>$399</b></div>
+    <div><span>Diadema Bride</span><b>$39</b></div>
+    <div><span>Velo de fiesta con peineta</span><b>$39</b></div>
+    <div><span>Globo metálico corazón 45 cm</span><b>$19</b></div>
+    <div><span>Globo metálico anillo 32″</span><b>$69</b></div>
+    <div><span>Sombrero vaquero Bride</span><b>$299</b></div>
+    <div><span>Set de props para fotos, 12 pzs</span><b>$249</b></div>
+    <h4>DESPEDIDA · A TU MEDIDA</h4>
+    <div><span>Tote The Bride, copas</span><b>$149</b></div>
+    <div><span>Playera personalizada de despedida</span><b>$199</b></div>
+    <div><span>Sudadera personalizada de despedida</span><b>$479</b></div>
+    <div><span>Kit Despedida</span><b>$299</b></div>
+    <div><span>Banda con el nombre de la novia</span><b>$99</b></div>
+    <div><span>Bata de satín personalizada</span><b>$599</b></div>
+    <div><span>Cilindro personalizado</span><b>$69</b></div>
+    <div><span>Tequileros personalizados del set</span><b>$69</b></div>
+    <div><span>Planilla de tatuajes temporales</span><b>$399</b></div>
+    <div><span>Juegos para imprimir, 5 juegos</span><b>$249</b></div>
+    <div><span>Montón de stickers de tu despedida, 50 pzs</span><b>$449</b></div>
+    <div><span>Planilla de stickers con foto de la novia</span><b>$149</b></div>
+    <h4>PERRITO · LISTO</h4>
+    <div><span>Tote bag con diseño de perrito</span><b>$149</b></div>
+    <div><span>Gorrito de fiesta para perro</span><b>$79</b></div>
+    <div><span>Juguete chillón para perro</span><b>$39</b></div>
+    <div><span>Montón de stickers de tu perrito, 50 pzs</span><b>$99</b></div>
+    <h4>PERRITO · A TU MEDIDA</h4>
+    <div><span>Sudadera con la foto de tu perrito</span><b>$479</b></div>
+    <div><span>Bandana personalizada con su nombre</span><b>$199</b></div>
+    <div><span>Kit Cumpleaños Perruno</span><b>$299</b></div>
+    <div><span>Pastel para perro 700 g</span><b>$449</b></div>
+    <div><span>Montón personalizado con su foto, 50 pzs</span><b>$449</b></div>
+    <div><span>Planilla de stickers con foto del perro</span><b>$149</b></div>
+    <h4>PERSONALIZACIÓN · BODA</h4>
+    <div><span>Tote bag personalizada</span><b>$149</b></div>
+    <div><span>Playera personalizada</span><b>$199</b></div>
+    <div><span>Sudadera personalizada</span><b>$479</b></div>
+    <div><span>Vela recuerdito con etiqueta de los novios</span><b>$69</b></div>
+    <div><span>Jabón artesanal mini con etiqueta</span><b>$39</b></div>
+    <div><span>Pantuflas personalizadas, par en set</span><b>$99</b></div>
+    <div><span>Flats para invitadas, par en set</span><b>$119</b></div>
+    <div><span>Abanico personalizado</span><b>$49</b></div>
+    <div><span>Cilindro personalizado 500 ml</span><b>$49</b></div>
+    <div><span>Papel de regalo personalizado, pliego 60×90</span><b>$299</b></div>
+    <div><span>Montón de stickers de tu boda, 100 pzs</span><b>$399</b></div>
+    <h4>PERSONALIZACIÓN · CUMPLEAÑOS</h4>
+    <div><span>Tote bag personalizada</span><b>$149</b></div>
+    <div><span>Playera personalizada</span><b>$199</b></div>
+    <div><span>Sudadera personalizada</span><b>$479</b></div>
+    <div><span>Papel picado personalizado, 8 tiras × 5 m</span><b>$499</b></div>
+    <div><span>Piñata personalizada</span><b>$599</b></div>
+    <div><span>Montón de stickers personalizado, 50 pzs</span><b>$449</b></div>
+  </div>
+
+  <h3 class="sub">Parte B · Precios de la arquitectura Bride Club</h3>
+  <p>Ninguno de estos precios cobra hoy. Son la propuesta del 15-dic, sin validar con cotizaciones.</p>
+  <table><thead><tr><th>Concepto</th><th>Precio propuesto</th><th>Costo estimado</th><th>Etiqueta</th></tr></thead><tbody>
+    <tr><td><strong>Nivel 1 · LA PREVIA</strong>, por persona</td><td class="precio">$299–349</td><td class="precio">$125–200</td><td><span class="tag-propuesto">PROPUESTO — SIN VALIDAR</span></td></tr>
+    <tr><td><strong>Nivel 2 · EXPERIENCE</strong>, por persona</td><td class="precio">$649–749</td><td class="precio">$320–490</td><td><span class="tag-propuesto">PROPUESTO — SIN VALIDAR</span></td></tr>
+    <tr><td><strong>Nivel 3 · ULTIMATE</strong>, por persona</td><td class="precio">$999–1,199</td><td class="precio">$470–740</td><td><span class="tag-propuesto">PROPUESTO — SIN VALIDAR</span></td></tr>
+    <tr><td>Personalización en manga de sudadera</td><td class="precio">+$49</td><td class="precio">—</td><td><span class="tag-propuesto">PROPUESTO — SIN VALIDAR</span></td></tr>
+    <tr><td>Personalización en vaso</td><td class="precio">+$39</td><td class="precio">—</td><td><span class="tag-propuesto">PROPUESTO — SIN VALIDAR</span></td></tr>
+    <tr><td>Tarjeta de edición y boleto de stickers</td><td class="precio">Incluidos · +$0</td><td class="precio">—</td><td><span class="tag-propuesto">PROPUESTO — SIN VALIDAR</span></td></tr>
+    <tr><td>Add-ons sueltos</td><td class="precio">≈ 2× costo · por definir</td><td class="precio">—</td><td><span class="tag-propuesto">PROPUESTO — SIN VALIDAR</span></td></tr>
+    <tr><td>Llave suelta (reposición)</td><td class="precio">Por definir</td><td class="precio">—</td><td><span class="tag-propuesto">PROPUESTO — SIN VALIDAR</span></td></tr>
+  </tbody></table>
+
+  <p style="margin-top:18px"><strong>Lógica propuesta de dic-15:</strong> kit = suma de individuales −10% (N1), −12% (N2), −15% (N3). La novia paga el mismo nivel que su grupo y su llave va incluida.</p>
+  <p><strong>Costos unitarios estimados dic-15</strong> (sin cotización verificada), en MXN: tote $45–70 · sudadera $180–260 · banda $35–60 · scrunchie $15–30 · sobre de stickers $35–55 · tarjeta $8–15 · llave $45–80 · vaso $45–70 · abanico $40–65 · parche $35–60 · empaque del evento $60–90 por evento.</p>
+
+  <div class="abiertas">
+    <h3>Precios por validar y decisiones abiertas para Robin</h3>
+    <ol>
+      <li>Los 3 precios de nivel por persona de Bride Club (rangos propuestos arriba).</li>
+      <li>Los 6 precios cerrados que el expediente dejó en blanco en su §14: Kit Despedida y Kit Mascota, cada uno en Listo para festejar, A tu medida y Producido desde cero.</li>
+      <li>Los recargos de personalización (+$49 manga, +$39 vaso) y si tarjeta/boleto quedan incluidos en $0.</li>
+      <li>Precios de add-ons sueltos (vaso, abanico, parche, pin, identificador de vaso, tarjeta de juego) y de la llave de reposición.</li>
+      <li>Si se adoptan las reglas Build Your Bride Club: mínimo 3 piezas de damas en personalizado, −5% desde 6 piezas iguales, −10% desde 10, +20% urgente (&lt;72 h).</li>
+      <li>Los costos unitarios estimados: falta cotización real de cada pieza antes de fijar precios — regla del propio expediente: ningún precio se fija antes de tener las cotizaciones.</li>
+      <li>Qué pasa con el Kit Despedida de $299 de la tienda cuando existan los niveles: ¿se convierte en el Nivel 1, coexiste o se retira?</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ §5 ============ -->
+<section id="s5">
+  <div class="sec-head">
+    <div class="num">SECCIÓN 5</div>
+    <h2>Reglas que ya rigen</h2>
+    <p>No son propuestas: son la ficha de producción vigente. Lo demás en este documento se mide contra estas reglas.</p>
+  </div>
+  <div class="reglas">
+    <div class="r"><b>FOCO VIGENTE · DESDE EL 19-DIC-2026</b><br>Solo se venden despedida, perrito y personalización. 47 visibles · 13 ocultos · <span class="rosa">/boda</span> y <span class="rosa">/cumpleanos</span> en pausa.</div>
+    <div class="r"><b>PROMESA DE LA MARCA</b><br>Entrega en menos de una semana, con precio cerrado y fecha, contra ficha de producción.</div>
+    <div class="r"><b>ENVÍO</b><br>$99 MXN · Gratis desde $999. <span class="verde">(Así está en el código de la tienda.)</span></div>
+    <div class="r"><b>PRESUPUESTO DE ARRANQUE</b><br>$2,000 MXN revolventes: lo que se vende repone el siguiente lote.</div>
+    <div class="r"><b>PRECIO CERRADO</b><br>Prohibido «precio desde», cotización abierta y «pregunta por inbox» (expediente). El cotizador solo opera la ruta «desde cero».</div>
+    <div class="r"><b>WHATSAPP</b><br>No cotiza: confirma producción con Nº de ficha.</div>
+    <div class="r"><b>NADA DE DATOS INVENTADOS</b><br>Todo precio sin fuente en este documento está marcado <span class="rosa">PROPUESTO — SIN VALIDAR</span>.</div>
+  </div>
+</section>
+
+<!-- ============ §6 ============ -->
+<section id="s6">
+  <div class="sec-head">
+    <div class="num">SECCIÓN 6 · CIERRE</div>
+    <h2>Qué sobra, qué falta, qué se contradice, qué prevalece</h2>
+  </div>
+
+  <div class="cierre-grid">
+    <div class="bloque sobra"><h3>Qué sobra</h3>
+      <ul>
+        <li><strong>Los 13 productos ocultos:</strong> insumos genéricos de boda/cumpleaños que compiten contra mayoristas y no aportan a ninguna de las tres líneas del foco.</li>
+        <li><strong>La doble documentación:</strong> este documento la sustituye.</li>
+        <li><strong>Los diseños Bride Club dibujados con la paleta retirada</strong> (rojo quemado, crema, borgoña, fucsia), si Robin no los manda rediseñar.</li>
+      </ul>
+    </div>
+    <div class="bloque falta"><h3>Qué falta</h3>
+      <ul>
+        <li><strong>En producto:</strong> scrunchie, la Llave del Club, pin, parche, tarjeta de edición, tarjeta de bienvenida, el sobre Sticker Drop 001 como producto vendible, las variantes novia/dama de tote, sudadera y banda, y el abanico en la línea despedida.</li>
+        <li><strong>En sistema:</strong> los 3 niveles como producto comprable, Build Your Bride Club funcional, las reglas de volumen/urgencia y los 6 precios cerrados del expediente.</li>
+        <li><strong>En operación:</strong> que los tiempos del catálogo cumplan la promesa de menos de una semana.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="contra">
+    <h3>Qué se contradice — con su resolución propuesta</h3>
+    <article><h4><span class="n">1</span>Precios</h4>
+      <p>El expediente dice «los precios de venta todavía no existen» y la tienda vende 60 productos con precio.</p>
+      <span class="prevalece">PREVALECE LA TIENDA — LOS PRECIOS REALES SON LOS DEL §1</span></article>
+    <article><h4><span class="n">2</span>Kit de despedida: tres definiciones</h4>
+      <p>Tienda: $299 por persona con banda + velo + diadema + planilla. Bride Club: niveles por persona. Expediente: base para 8 personas.</p>
+      <span class="prevalece">SE PROPONE: PREVALECEN LOS NIVELES BRIDE CLUB COMO SISTEMA; EL KIT ACTUAL SE REDEFINE O SE RETIRA CUANDO ROBIN VALIDE PRECIOS</span></article>
+    <article><h4><span class="n">3</span>Mascotas y comida</h4>
+      <p>El expediente fija «sin comida: el pastel lo pone la clienta» y el kit no comestible como producto central, pero la tienda vende Pastel para perro $449. Contradicción viva.</p>
+      <span class="prevalece">DECISIÓN DE ROBIN: O EL PASTEL SALE DE LA TIENDA O EL EXPEDIENTE SE ENMIENDA — LA REGLA DEL FUNDADOR: LO NUEVO FUERA DEL MANUAL NUTRE EL MANUAL</span></article>
+    <article><h4><span class="n">4</span>Tiempos contra la promesa</h4>
+      <p>La promesa es «menos de una semana» y el catálogo visible ofrece piezas de 1 a 3 semanas (bata personalizada), 3 a 4 semanas (tequileros), 4 semanas (pantuflas), 6 a 8 semanas (flats) y 7 a 15 días (piñata).</p>
+      <span class="prevalece">PREVALECE LA PROMESA — ESAS PIEZAS SE RENEGOCIAN, SE MARCAN COMO EXCEPCIÓN EXPLÍCITA O SALEN DEL FOCO</span></article>
+    <article><h4><span class="n">5</span>Piezas sueltas</h4>
+      <p>El expediente dice «La Loca no vende piezas sueltas con moño», pero la tienda vende 60 piezas sueltas y la decisión fija nº 1 de Bride Club es que el producto individual es el punto de entrada.</p>
+      <span class="prevalece">PREVALECE LA PRÁCTICA (TIENDA + BRIDE CLUB) — LA FRASE DEL EXPEDIENTE SE LEE COMO POSICIONAMIENTO, NO COMO REGLA DE CATÁLOGO</span></article>
+    <article><h4><span class="n">6</span>Identidad de los diseños</h4>
+      <p>Los diseños definitivos Bride Club se dibujaron con la identidad retirada.</p>
+      <span class="prevalece">PREVALECE «LA PRODUCTORA» — EL CONCEPTO (LLAVE, VARIANTES, CLUB) SE CONSERVA; LA PALETA DE LOS DISEÑOS SE REHACE ANTES DE PRODUCIR</span></article>
+  </div>
+
+  <div class="reco">
+    <h3>Recomendación final</h3>
+    <p>Prevalece el Expediente «La Productora» en identidad, modalidades y promesa; prevalece la tienda en precios y operación diaria; y THE BRIDE CLUB prevalece como arquitectura comercial de la línea Despedida — es el único sistema de kits con niveles, variantes y add-ons ya pensado — a condición de: <strong>validar sus precios con cotizaciones reales, rediseñar sus piezas a la paleta vigente e implementarlo en la tienda por niveles, empezando por el estrella (Nivel 2)</strong>, como ya recomendaba el arranque de dic-15: una muestra de novia + una de dama del nivel estrella, foto real y a la tienda.</p>
+  </div>
+
+  <div class="contra">
+    <h3>Bitácora · Decisiones estructurales de Robin (2026-12-19)</h3>
+    <article>
+      <p style="margin-top:0">Decisiones aprobadas por Robin el 2026-12-19 para la arquitectura maestra — la página de Notion «Arquitectura de productos — La Loca». Quedan asentadas aquí como registro de la decisión; no alteran precios, mapa ni las demás secciones de este documento.</p>
+    </article>
+    <article><h4><span class="n">1</span>«Momentos», no «etapas»</h4>
+      <p>En la arquitectura maestra los eventos ya no se dividen en etapas con nombre logístico (pre-evento / evento / post-evento); tienen <strong>momentos</strong> con nombre de marca.</p>
+      <p><strong>Despedida de soltera:</strong> La previa · La fiesta · El recuerdo.</p>
+      <p><strong>Cumpleaños de perrito</strong>, con la misma voz: La invitación · La fiesta · El recuerdo — nombres oficiales desde esta fecha.</p>
+      <p>Los universos de estilo de vida conservan sus momentos de uso.</p>
+      <p>Los códigos <span class="mono">PRE / EVE / POS</span> no cambian y ninguna ficha se renumera: se redefine su significado — <span class="mono">PRE</span> = La previa en DS y La invitación en CP · <span class="mono">EVE</span> = La fiesta · <span class="mono">POS</span> = El recuerdo.</p>
+      <p>La casilla de todo producto es <strong>Universo &gt; Momento &gt; Función</strong>, y en la plantilla de ficha el campo «etapa» pasa a llamarse «momento».</p>
+      <span class="prevalece">APROBADA POR ROBIN · 2026-12-19 · APLICA EN LA ARQUITECTURA MAESTRA</span></article>
+    <article><h4><span class="n">2</span>Decisión 2 · Boda y After</h4>
+      <p><strong>Boda (BO)</strong> y <strong>After de la boda (AB)</strong> quedan registrados como universos propios <strong>EN ESPERA</strong>.</p>
+      <p>Despedida, Boda y After son universos hermanos — eventos distintos, con compradoras distintas — y su presentación conjunta como ciclo («Todo para la boda») es un agrupador comercial de la tienda, no un nivel de la arquitectura.</p>
+      <p>Los 15 productos vivos del día de la boda quedan registrados en el universo BO, en espera.</p>
+      <span class="prevalece">APROBADA POR ROBIN · 2026-12-19 · BO Y AB EN ESPERA</span></article>
+    <article><h4><span class="n">3</span>Decisión 3 · Bride Club como capa temática</h4>
+      <p>Robin aprobó que Bride Club queda adoptado como <strong>CAPA TEMÁTICA</strong>, no como arquitectura ni como niveles. En la arquitectura maestra (Notion) la estructura se expresa como matriz: Universo &gt; Momentos (eje vertical) × Temáticas (eje horizontal) — los productos se definen desde el momento (la necesidad del momento) y la temática los viste.</p>
+      <p>Bride Club es la primera temática oficial de Despedida (club exclusivo, fancy, premium). Como temáticas de ejemplo, sin desarrollar productos, quedan registradas: Vaqueras, Noche de copas y Harry Potter — esta última con bandera de riesgo por derechos de imagen/franquicia.</p>
+      <p>Los niveles por persona del desarrollo Bride Club anterior (La Previa / Experience / Ultimate, con precios propuestos) quedan <strong>SUPERADOS</strong> por la matriz momentos × temáticas; sus piezas útiles (kit de novia, drop de stickers, etc.) se registran como productos/historial bajo la temática Bride Club, no como niveles vigentes.</p>
+      <p>Esto precisa la recomendación anterior de esta misma §6: Bride Club no prevalece como arquitectura comercial de la línea; prevalece como su primera temática.</p>
+      <span class="prevalece">APROBADA POR ROBIN · 2026-12-19 · BRIDE CLUB = PRIMERA TEMÁTICA DE DESPEDIDA</span></article>
+  </div>
+
+  <footer>
+    <p class="fuentes">FUENTES: catálogo vivo de loca.customerhouse.mx (deploy-loca-v13, 60 productos, precios y tiempos tal cual están en el código) · Notion: THE BRIDE CLUB — Sistema y arquitectura comercial (437d2dc2795581039aa3f02203a60e1d) · Expediente maestro La Loca «La Productora» (GitHub, desarrollos-de-marca/la-loca) · Consolidado el 19-dic-2026. Lo que aquí se genere fuera del expediente debe nutrir el expediente.</p>
+    <p class="fuentes" style="margin-top:10px">LA LOCA · TÚ CELEBRA. LA LOCA PRODUCE.</p>
+  </footer>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var links = document.querySelectorAll('#navTop a, aside.indice a');
+  var map = {};
+  links.forEach(function(a){ var h=a.getAttribute('href'); if(h && h.charAt(0)==='#'){ (map[h]=map[h]||[]).push(a); } });
+  var ids = Object.keys(map);
+  function onScroll(){
+    var pos = window.scrollY + 140, current = ids[0];
+    ids.forEach(function(id){ var el=document.querySelector(id); if(el && el.getBoundingClientRect().top + window.scrollY <= pos) current=id; });
+    links.forEach(function(a){ a.classList.remove('activa'); });
+    (map[current]||[]).forEach(function(a){ a.classList.add('activa'); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
